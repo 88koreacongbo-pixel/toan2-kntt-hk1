@@ -363,10 +363,21 @@
         <div class="card">
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
             <div>
-              <h2 style="font-size:18px; font-weight:800; color:var(--primary-dark);">🔺 Mô Hình 3D Đếm Hình Siêu Chuẩn</h2>
-              <p style="font-size:12.5px; color:var(--muted);">Kéo để xoay 3D • Bấm từng nhóm mảnh ghép để nâng nổi trong không gian!</p>
+              <h2 style="font-size:18px; font-weight:800; color:var(--primary-dark);">🔺 Lò Đếm Hình 2D ↔ 3D Siêu Chuẩn (10 Hình Từ Cơ Bản Đến Phức Tạp)</h2>
+              <p style="font-size:12.5px; color:var(--muted);">Đối chiếu trực tiếp <b>Hình 2D chuẩn đề thi</b> ở trên và <b>Mô hình 3D xoay 360°</b> ở dưới!</p>
             </div>
             <div style="display:flex; gap:5px; flex-wrap:wrap;" id="shapePresetBtns"></div>
+          </div>
+
+          <!-- 2D COMPARISON PANEL SYNCED WITH 3D -->
+          <div style="background:#f8fafc; border:2px solid #cbd5e1; border-radius:14px; padding:10px 14px; margin-bottom:12px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:6px;">
+              <span style="font-size:13px; font-weight:800; color:#1e293b;" id="shape2dLabel">📐 Hình 2D Chuẩn Đề Thi (Đối chiếu với 3D bên dưới)</span>
+              <label style="display:inline-flex; align-items:center; gap:5px; font-size:12.5px; font-weight:700; cursor:pointer; background:#fff; padding:3px 9px; border-radius:8px; border:1px solid #cbd5e1;">
+                <input type="checkbox" id="chkShow2dNumbers" checked onchange="renderShape2D()" /> Hiện số (1, 2, 3...) trên hình 2D
+              </label>
+            </div>
+            <div id="shape2dCompare" style="display:flex; justify-content:center; align-items:center; min-height:135px; background:#fff; border-radius:10px; border:1px dashed #94a3b8; padding:8px;"></div>
           </div>
 
           <div class="viewport-wrap" id="shapeViewportWrap">
@@ -1156,6 +1167,88 @@
           { ids: [2, 3], type: 'quad', title: 'Ghép (2+3)', desc: 'Ghép mảnh (2+3) có 4 cạnh ngoài → 1 Hình Tứ Giác!' },
           { ids: [1, 2, 3], type: 'quad', title: 'Cả hình (1+2+3)', desc: 'Ghép cả 3 mảnh thành hình thang lớn → 1 Hình Tứ Giác! (Đáp án SGK Bài 5 tr.137: C. 4 hình tứ giác!)' }
         ]
+      },
+      {
+        id: 'tri4', name: 'Hình 7 (Khó): Tam giác chia 4 phần', triAnswer: 10, quadAnswer: 0,
+        pieces: [
+          { id: 1, color: '#f43f5e', label: '1', pts: [[-2.6, -1.2], [-1.3, -1.2], [0, 1.45]], center: [-1.4, -0.45] },
+          { id: 2, color: '#f59e0b', label: '2', pts: [[-1.3, -1.2], [0, -1.2], [0, 1.45]], center: [-0.45, -0.45] },
+          { id: 3, color: '#10b981', label: '3', pts: [[0, -1.2], [1.3, -1.2], [0, 1.45]], center: [0.45, -0.45] },
+          { id: 4, color: '#3b82f6', label: '4', pts: [[1.3, -1.2], [2.6, -1.2], [0, 1.45]], center: [1.4, -0.45] }
+        ],
+        combos: [
+          { ids: [1], type: 'tri', title: '(1)', desc: 'Tam giác đơn (1).' },
+          { ids: [2], type: 'tri', title: '(2)', desc: 'Tam giác đơn (2).' },
+          { ids: [3], type: 'tri', title: '(3)', desc: 'Tam giác đơn (3).' },
+          { ids: [4], type: 'tri', title: '(4)', desc: 'Tam giác đơn (4).' },
+          { ids: [1, 2], type: 'tri', title: '(1+2)', desc: 'Tam giác ghép đôi (1+2).' },
+          { ids: [2, 3], type: 'tri', title: '(2+3)', desc: 'Tam giác ghép đôi (2+3).' },
+          { ids: [3, 4], type: 'tri', title: '(3+4)', desc: 'Tam giác ghép đôi (3+4).' },
+          { ids: [1, 2, 3], type: 'tri', title: '(1+2+3)', desc: 'Tam giác ghép 3 mảnh (1+2+3).' },
+          { ids: [2, 3, 4], type: 'tri', title: '(2+3+4)', desc: 'Tam giác ghép 3 mảnh (2+3+4).' },
+          { ids: [1, 2, 3, 4], type: 'tri', title: 'Cả hình (1+2+3+4)', desc: 'Tam giác to nhất! Tổng = 4 + 3 + 2 + 1 = 10 hình tam giác!' }
+        ]
+      },
+      {
+        id: 'tri2tier', name: 'Hình 8 (Phức tạp): Tam giác 2 tầng', triAnswer: 6, quadAnswer: 3,
+        pieces: [
+          { id: 1, color: '#f43f5e', label: '1', pts: [[-1.3, 0.1], [0, 0.1], [0, 1.5]], center: [-0.48, 0.55] },
+          { id: 2, color: '#f59e0b', label: '2', pts: [[0, 0.1], [1.3, 0.1], [0, 1.5]], center: [0.48, 0.55] },
+          { id: 3, color: '#0ea5e9', label: '3', pts: [[-2.6, -1.3], [0, -1.3], [0, 0.1], [-1.3, 0.1]], center: [-1.0, -0.6] },
+          { id: 4, color: '#10b981', label: '4', pts: [[0, -1.3], [2.6, -1.3], [1.3, 0.1], [0, 0.1]], center: [1.0, -0.6] }
+        ],
+        combos: [
+          { ids: [1], type: 'tri', title: 'Tầng trên (1)', desc: 'Tam giác nhỏ bên trái tầng trên (1).' },
+          { ids: [2], type: 'tri', title: 'Tầng trên (2)', desc: 'Tam giác nhỏ bên phải tầng trên (2).' },
+          { ids: [1, 2], type: 'tri', title: 'Ghép (1+2)', desc: 'Cả tầng trên ghép lại thành 1 Hình Tam Giác!' },
+          { ids: [1, 3], type: 'tri', title: 'Cột trái (1+3)', desc: 'Ghép tầng trên và dưới bên trái (1+3) thành 1 Tam Giác lớn!' },
+          { ids: [2, 4], type: 'tri', title: 'Cột phải (2+4)', desc: 'Ghép tầng trên và dưới bên phải (2+4) thành 1 Tam Giác lớn!' },
+          { ids: [1, 2, 3, 4], type: 'tri', title: 'Cả hình (1+2+3+4)', desc: 'Cả 4 mảnh ghép thành 1 Tam Giác to nhất! (Tổng 6 tam giác!)' },
+          { ids: [3], type: 'quad', title: 'Tầng dưới (3)', desc: 'Mảnh (3) có 4 cạnh → 1 Hình Tứ Giác!' },
+          { ids: [4], type: 'quad', title: 'Tầng dưới (4)', desc: 'Mảnh (4) có 4 cạnh → 1 Hình Tứ Giác!' },
+          { ids: [3, 4], type: 'quad', title: 'Ghép (3+4)', desc: 'Cả tầng dưới (3+4) ghép thành hình thang có 4 cạnh → 1 Hình Tứ Giác nữa! (Tổng 3 tứ giác!)' }
+        ]
+      },
+      {
+        id: 'grid2x2', name: 'Hình 9 (Phức tạp): Lưới 2×2 ô vuông', triAnswer: 0, quadAnswer: 9,
+        pieces: [
+          { id: 1, color: '#f43f5e', label: '1', pts: [[-2.0, 0], [0, 0], [0, 1.3], [-2.0, 1.3]], center: [-1.0, 0.65] },
+          { id: 2, color: '#f59e0b', label: '2', pts: [[0, 0], [2.0, 0], [2.0, 1.3], [0, 1.3]], center: [1.0, 0.65] },
+          { id: 3, color: '#0ea5e9', label: '3', pts: [[-2.0, -1.3], [0, -1.3], [0, 0], [-2.0, 0]], center: [-1.0, -0.65] },
+          { id: 4, color: '#10b981', label: '4', pts: [[0, -1.3], [2.0, -1.3], [2.0, 0], [0, 0]], center: [1.0, -0.65] }
+        ],
+        combos: [
+          { ids: [1], type: 'quad', title: 'Ô (1)', desc: 'Tứ giác đơn (1).' },
+          { ids: [2], type: 'quad', title: 'Ô (2)', desc: 'Tứ giác đơn (2).' },
+          { ids: [3], type: 'quad', title: 'Ô (3)', desc: 'Tứ giác đơn (3).' },
+          { ids: [4], type: 'quad', title: 'Ô (4)', desc: 'Tứ giác đơn (4).' },
+          { ids: [1, 2], type: 'quad', title: 'Hàng trên (1+2)', desc: 'Ghép hàng trên (1+2) thành hình chữ nhật ngang (tứ giác)!' },
+          { ids: [3, 4], type: 'quad', title: 'Hàng dưới (3+4)', desc: 'Ghép hàng dưới (3+4) thành hình chữ nhật ngang (tứ giác)!' },
+          { ids: [1, 3], type: 'quad', title: 'Cột trái (1+3)', desc: 'Ghép cột trái (1+3) thành hình chữ nhật dọc (tứ giác)!' },
+          { ids: [2, 4], type: 'quad', title: 'Cột phải (2+4)', desc: 'Ghép cột phải (2+4) thành hình chữ nhật dọc (tứ giác)!' },
+          { ids: [1, 2, 3, 4], type: 'quad', title: 'Cả hình (1+2+3+4)', desc: 'Cả 4 ô ghép thành hình lớn ngoài cùng → Tổng cộng 4 + 4 + 1 = 9 hình tứ giác!' }
+        ]
+      },
+      {
+        id: 'rectV4', name: 'Hình 10 (Siêu khó): Chữ nhật chữ V (5 TG & 5 Tứ giác)', triAnswer: 5, quadAnswer: 5,
+        pieces: [
+          { id: 1, color: '#f43f5e', label: '1', pts: [[-2.4, -1.2], [0, -1.2], [-2.4, 1.2]], center: [-1.55, -0.35] },
+          { id: 2, color: '#f59e0b', label: '2', pts: [[-2.4, 1.2], [0, -1.2], [0, 1.2]], center: [-0.75, 0.4] },
+          { id: 3, color: '#10b981', label: '3', pts: [[0, 1.2], [0, -1.2], [2.4, 1.2]], center: [0.75, 0.4] },
+          { id: 4, color: '#3b82f6', label: '4', pts: [[2.4, 1.2], [0, -1.2], [2.4, -1.2]], center: [1.55, -0.35] }
+        ],
+        combos: [
+          { ids: [1], type: 'tri', title: 'Mảnh (1)', desc: 'Tam giác đơn (1).' },
+          { ids: [2], type: 'tri', title: 'Mảnh (2)', desc: 'Tam giác đơn (2).' },
+          { ids: [3], type: 'tri', title: 'Mảnh (3)', desc: 'Tam giác đơn (3).' },
+          { ids: [4], type: 'tri', title: 'Mảnh (4)', desc: 'Tam giác đơn (4).' },
+          { ids: [2, 3], type: 'tri', title: 'Ghép giữa (2+3)', desc: 'Ghép (2+3) ở giữa tạo thành 1 Tam Giác ngược to! (Tổng 5 tam giác!)' },
+          { ids: [1, 2], type: 'quad', title: 'Nửa trái (1+2)', desc: 'Ghép (1+2) thành hình chữ nhật nửa trái → 1 Tứ Giác!' },
+          { ids: [3, 4], type: 'quad', title: 'Nửa phải (3+4)', desc: 'Ghép (3+4) thành hình chữ nhật nửa phải → 1 Tứ Giác!' },
+          { ids: [1, 2, 3], type: 'quad', title: 'Hình thang (1+2+3)', desc: 'Bẫy cực khó! Ghép 3 mảnh (1+2+3) tạo thành Hình Thang có 4 cạnh → 1 Tứ Giác!' },
+          { ids: [2, 3, 4], type: 'quad', title: 'Hình thang (2+3+4)', desc: 'Ghép 3 mảnh (2+3+4) cũng tạo thành Hình Thang có 4 cạnh → 1 Tứ Giác!' },
+          { ids: [1, 2, 3, 4], type: 'quad', title: 'Cả hình (1+2+3+4)', desc: 'Cả 4 mảnh ghép thành hình chữ nhật lớn ngoài cùng → Tổng cộng 5 Tứ Giác!' }
+        ]
       }
     ];
 
@@ -1220,10 +1313,38 @@
       document.getElementById('inputQuadCount').value = '';
       document.getElementById('shapeQuizFeedback').innerHTML = '';
       document.getElementById('shapeQuizStatus').textContent = 'Chưa kiểm tra';
+      renderShape2D();
+    }
+
+    function renderShape2D() {
+      const box = document.getElementById('shape2dCompare');
+      if (!box) return;
+      const preset = SHAPE_PRESETS[currentShapeIdx];
+      const showNums = document.getElementById('chkShow2dNumbers') ? document.getElementById('chkShow2dNumbers').checked : true;
+      // Map 3D coordinates x in [-3, 3], y in [-1.6, 1.8] to SVG 320x140
+      const mapX = x => (160 + x * 46).toFixed(1);
+      const mapY = y => (74 - y * 36).toFixed(1);
+      let polys = '', labels = '';
+      preset.pieces.forEach(p => {
+        const isSel = activeComboIds.length > 0 && activeComboIds.includes(p.id);
+        const isDim = activeComboIds.length > 0 && !isSel;
+        const ptsStr = p.pts.map(pt => `${mapX(pt[0])},${mapY(pt[1])}`).join(' ');
+        const fill = isSel ? p.color : (isDim ? '#f1f5f9' : '#ffffff');
+        const fillOp = isSel ? '0.55' : '1';
+        const stroke = isSel ? '#1e1b4b' : '#0f172a';
+        const sw = isSel ? '3.2' : '2.2';
+        polys += `<polygon points="${ptsStr}" fill="${fill}" fill-opacity="${fillOp}" stroke="${stroke}" stroke-width="${sw}"/>`;
+        if (showNums) {
+          const lx = mapX(p.center[0]), ly = mapY(p.center[1]);
+          labels += `<circle cx="${lx}" cy="${ly}" r="11" fill="#ffffff" stroke="${p.color}" stroke-width="2.2"/><text x="${lx}" y="${parseFloat(ly)+4.2}" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">${p.label}</text>`;
+        }
+      });
+      box.innerHTML = `<svg width="320" height="136" viewBox="0 0 320 136" xmlns="http://www.w3.org/2000/svg">${polys}${labels}</svg>`;
     }
 
     function selectCombo(ids, comboObj, btnEl) {
       activeComboIds = ids;
+      renderShape2D();
       document.querySelectorAll('#shapeComboButtons .combo-btn').forEach(b => b.classList.remove('active'));
       if (btnEl) btnEl.classList.add('active');
       if (comboObj) {
