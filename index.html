@@ -210,10 +210,74 @@
 
     .summary-banner {
       color: #fff; border-radius: 14px; padding: 18px; margin-bottom: 16px;
-      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px;
     }
     .summary-banner.mastered { background: linear-gradient(135deg, #059669, #10b981); }
     .summary-banner.needs-retry { background: linear-gradient(135deg, #dc2626, #f59e0b); }
+    .score-box-10 {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      min-width: 112px; padding: 10px 14px; border-radius: 14px;
+      background: rgba(255, 255, 255, 0.2); border: 2px solid rgba(255, 255, 255, 0.55);
+      backdrop-filter: blur(4px); text-align: center; flex-shrink: 0;
+    }
+    .score-box-10 .score-val { font-size: 30px; font-weight: 900; line-height: 1.05; }
+    .score-box-10 .score-max { font-size: 12px; font-weight: 800; opacity: 0.95; }
+    .score-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: #fef3c7; border: 2px solid #f59e0b; color: #92400e;
+      padding: 4px 11px; border-radius: 10px; font-size: 13px; font-weight: 800;
+    }
+    .score-pill.is-perfect { background: #d1fae5; border-color: #10b981; color: #065f46; }
+    .score-bar-track {
+      width: 100%; max-width: 340px; height: 10px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.28); overflow: hidden; margin-top: 8px;
+    }
+    .score-bar-fill {
+      height: 100%; border-radius: 999px; background: #fde047; transition: width 0.4s ease;
+    }
+    .q-pts-badge {
+      font-size: 12px; font-weight: 800; padding: 2px 9px; border-radius: 999px;
+      background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1;
+    }
+    .q-pts-badge.earned { background: #d1fae5; color: #065f46; border-color: #6ee7b7; }
+    .q-pts-badge.missed { background: #fee2e2; color: #991b1b; border-color: #fca5a5; }
+    .exam-best-badge {
+      display: inline-block; margin-top: 4px; padding: 1px 7px; border-radius: 999px;
+      font-size: 11px; font-weight: 800; background: #fef3c7; color: #92400e; border: 1px solid #f59e0b;
+    }
+    .exam-best-badge.perfect { background: #d1fae5; color: #065f46; border-color: #10b981; }
+
+    .shape-stage-banner {
+      position: absolute; top: 46px; left: 50%; transform: translate(-50%, -8px);
+      padding: 8px 16px; border-radius: 999px; font-size: 13.5px; font-weight: 800;
+      color: #fff; text-align: center; pointer-events: none; z-index: 6;
+      opacity: 0; transition: opacity 0.25s ease, transform 0.25s ease;
+      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.35); max-width: calc(100% - 24px);
+    }
+    .shape-stage-banner.show { opacity: 1; transform: translate(-50%, 0); }
+    .shape-stage-banner.stage-tri {
+      background: linear-gradient(135deg, #e11d48, #f43f5e);
+      border: 2px solid #fecdd3;
+    }
+    .shape-stage-banner.stage-quad {
+      background: linear-gradient(135deg, #0284c7, #2563eb);
+      border: 2.5px solid #fde047;
+      animation: quadAlertPulse 0.7s ease-in-out 2;
+    }
+    .shape-stage-banner.stage-done {
+      background: linear-gradient(135deg, #059669, #10b981);
+      border: 2px solid #a7f3d0;
+    }
+    @keyframes quadAlertPulse {
+      0%, 100% { transform: translate(-50%, 0) scale(1); }
+      50% { transform: translate(-50%, 0) scale(1.07); }
+    }
+    .combo-group-label {
+      width: 100%; font-size: 12px; font-weight: 800; color: var(--muted);
+      margin-top: 4px; display: flex; align-items: center; gap: 6px;
+    }
+    .combo-group-label.tri { color: #be123c; }
+    .combo-group-label.quad { color: #0369a1; }
 
     .slider-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 8px 0; font-weight: 700; font-size: 13.5px; }
     .slider-row input[type=range] { flex: 1; accent-color: var(--primary); }
@@ -416,12 +480,14 @@
               <div class="hud-pill" id="shapeHudTitle">📐 Hình 1: Câu 22 Đề Ôn Thêm</div>
               <div class="hud-pill" id="shapeHudCount">Đang xem: Toàn bộ hình</div>
             </div>
+            <div class="shape-stage-banner" id="shapeStageBanner"></div>
             <div class="viewport-controls">
               <button class="ctrl-chip" onclick="shapeResetView()">🔄 Góc 3D chuẩn</button>
               <button class="ctrl-chip" onclick="shapeTopView()">📐 Nhìn thẳng từ trên</button>
               <button class="ctrl-chip" id="btnExplode" onclick="toggleExplode()">💥 Tách rời mảnh</button>
-              <button class="ctrl-chip" onclick="autoPlayShapeDemo()">▶️ Hoạt ảnh đếm</button>
-              <button class="ctrl-chip" id="btnSpeakShape" onclick="speakShapeGuide()">🔊 Nghe giảng đếm hình</button>
+              <button class="ctrl-chip" id="btnAutoPlayShape" onclick="autoPlayShapeDemo()">▶️ Hoạt ảnh đếm</button>
+              <button class="ctrl-chip active" id="btnToggleShapeVoice" onclick="toggleShapeVoice()">🔊 Giọng đọc: Bật</button>
+              <button class="ctrl-chip" id="btnSpeakShape" onclick="speakShapeGuide()">📢 Nghe hướng dẫn</button>
             </div>
           </div>
 
@@ -468,13 +534,14 @@
     <section id="tab-exam" class="tab-panel">
       <div class="card" style="margin-bottom:16px;">
         <h2 style="font-size:19px; font-weight:800; color:var(--primary-dark);">📝 Kho 13 Bộ Đề Toán Lớp 2 HK1 (Bám Sát SGK KNTT & 2 File Ôn Tập)</h2>
-        <p style="font-size:13px; color:var(--muted);">Làm online chấm điểm ngay, giải thích rõ <b>tại sao sai</b> và yêu cầu bé <b>làm lại các câu sai đến khi hiểu 100%</b>!</p>
+        <p style="font-size:13px; color:var(--muted);">Làm online <b>chấm theo thang điểm 10</b> ngay lập tức, giải thích rõ <b>tại sao sai</b> và yêu cầu bé <b>làm lại các câu sai đến khi đạt 10/10</b>!</p>
 
         <div class="exam-grid-btns" id="examPickerGrid"></div>
 
         <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:space-between; border-top:1px solid var(--border); padding-top:12px; margin-top:8px;">
           <div style="display:flex; flex-wrap:wrap; align-items:center; gap:10px;">
             <div style="font-size:13.5px; font-weight:800; color:#1e293b;" id="examProgressText">Đang làm: Đề 1</div>
+            <div class="score-pill" id="examScorePill">🎯 Thang điểm 10</div>
             <div style="display:inline-flex; align-items:center; gap:6px; background:#eff6ff; border:2px solid #93c5fd; padding:4px 10px; border-radius:10px; font-size:13px; font-weight:800; color:#1d4ed8;">
               <span>⏱️</span>
               <span id="timerDisplay" style="font-variant-numeric:tabular-nums; min-width:46px;">40:00</span>
@@ -536,6 +603,7 @@
     document.getElementById('starCount').textContent = stars;
 
     function switchTab(tabId, btn) {
+      if (tabId !== 'tab-shapes' && typeof stopShapeAutoDemo === 'function') stopShapeAutoDemo();
       document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
       document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
       document.getElementById(tabId).classList.add('active');
@@ -749,7 +817,7 @@
         else if (qid.includes('e7_6')) idx = 3;
         else if (qid.includes('e7_5') || qid.includes('e7_8') || qid.includes('e12_11')) idx = 4;
         loadShapePreset(idx);
-        setTimeout(() => { autoPlayShapeDemo(); speakShapeGuide(); }, 350);
+        setTimeout(() => { autoPlayShapeDemo(); }, 350);
       } else {
         let ch = 'ch1';
         if (t.includes('qua 10') || t.includes('bảng cộng') || t.includes('bảng trừ')) ch = 'ch2';
@@ -769,6 +837,7 @@
 
     function returnToExamQuestion() {
       stopLessonVideo3D();
+      if (typeof stopShapeAutoDemo === 'function') stopShapeAutoDemo();
       stopVoice();
       document.getElementById('returnExamBar').classList.remove('show');
       switchTab('tab-exam', document.querySelectorAll('.nav-btn')[2]);
@@ -1315,9 +1384,139 @@
       requestAnimationFrame(drawShapeLoop);
     }
 
+    let shapeVoiceEnabled = true;
+    let shapeDemoRunning = false;
+    let shapeDemoRunId = 0;
+    let lastSelectedShapeType = null;
+    let currentOrderedCombos = [];
+    let shapeComboBtnRefs = [];
+
+    function getOrderedCombos(preset) {
+      const tris = preset.combos.filter(c => c.type === 'tri');
+      const quads = preset.combos.filter(c => c.type === 'quad');
+      const ordered = [];
+      tris.forEach((c, i) => ordered.push({ ...c, groupIndex: i + 1, groupTotal: tris.length }));
+      quads.forEach((c, i) => ordered.push({ ...c, groupIndex: i + 1, groupTotal: quads.length }));
+      return { ordered, triCount: tris.length, quadCount: quads.length };
+    }
+
+    function formatComboTitleForSpeech(title) {
+      return String(title || '')
+        .replace(/\(([^)]+)\)/g, (_, inner) => {
+          const parts = inner.split('+').map(s => s.trim()).filter(Boolean);
+          if (parts.length <= 1) return inner;
+          if (parts.length === 2) return `${parts[0]} và ${parts[1]}`;
+          return parts.slice(0, -1).join(', ') + ' và ' + parts[parts.length - 1];
+        })
+        .replace(/\+/g, ' và ')
+        .trim();
+    }
+
+    function playTransitionChime(kind = 'quad') {
+      if (!shapeVoiceEnabled) return;
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const now = ctx.currentTime;
+        const notes = kind === 'quad' ? [523.25, 659.25, 783.99] : [587.33, 880];
+        notes.forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now + idx * 0.13);
+          gain.gain.setValueAtTime(0.001, now + idx * 0.13);
+          gain.gain.exponentialRampToValueAtTime(0.16, now + idx * 0.13 + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.13 + 0.24);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + idx * 0.13);
+          osc.stop(now + idx * 0.13 + 0.26);
+        });
+        setTimeout(() => { try { ctx.close(); } catch (e) {} }, 1000);
+      } catch (e) {}
+    }
+
+    function showShapeStageBanner(text, stageClass) {
+      const el = document.getElementById('shapeStageBanner');
+      if (!el) return;
+      el.className = 'shape-stage-banner';
+      void el.offsetWidth; // trigger reflow so pulse animation replays on transition
+      el.textContent = text;
+      el.className = 'shape-stage-banner show ' + (stageClass || 'stage-tri');
+    }
+
+    function hideShapeStageBanner() {
+      const el = document.getElementById('shapeStageBanner');
+      if (el) el.className = 'shape-stage-banner';
+    }
+
+    function toggleShapeVoice() {
+      shapeVoiceEnabled = !shapeVoiceEnabled;
+      const btn = document.getElementById('btnToggleShapeVoice');
+      if (btn) {
+        btn.classList.toggle('active', shapeVoiceEnabled);
+        btn.textContent = shapeVoiceEnabled ? '🔊 Giọng đọc: Bật' : '🔇 Giọng đọc: Tắt';
+      }
+      if (!shapeVoiceEnabled && 'speechSynthesis' in window) window.speechSynthesis.cancel();
+    }
+
+    function stopShapeAutoDemo() {
+      shapeDemoRunId++;
+      shapeDemoRunning = false;
+      if (shapeAutoTimer) { clearInterval(shapeAutoTimer); clearTimeout(shapeAutoTimer); shapeAutoTimer = null; }
+      const btn = document.getElementById('btnAutoPlayShape');
+      if (btn) { btn.textContent = '▶️ Hoạt ảnh đếm'; btn.classList.remove('active'); }
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    }
+
+    function waitMs(ms, runId) {
+      return new Promise(resolve => {
+        const t = setTimeout(() => resolve(runId === shapeDemoRunId), ms);
+        shapeAutoTimer = t;
+      });
+    }
+
+    function speakShapeAsync(text, runId, silentDelayMs = 1500) {
+      return new Promise(resolve => {
+        if (runId !== shapeDemoRunId) { resolve(false); return; }
+        if (!shapeVoiceEnabled || !('speechSynthesis' in window)) {
+          shapeAutoTimer = setTimeout(() => resolve(runId === shapeDemoRunId), silentDelayMs);
+          return;
+        }
+        window.speechSynthesis.cancel();
+        let settled = false;
+        const done = () => {
+          if (settled) return;
+          settled = true;
+          clearTimeout(fallbackTimer);
+          if (runId !== shapeDemoRunId) { resolve(false); return; }
+          shapeAutoTimer = setTimeout(() => resolve(runId === shapeDemoRunId), 450);
+        };
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = 'vi-VN';
+        utter.rate = 0.96;
+        utter.pitch = 1.05;
+        const voices = window.speechSynthesis.getVoices();
+        const viVoice = voices.find(v => v.lang && v.lang.toLowerCase().includes('vi'));
+        if (viVoice) utter.voice = viVoice;
+        utter.onend = done;
+        utter.onerror = done;
+        // Fallback timeout in case browser speech engine does not fire onend
+        const estMs = Math.max(silentDelayMs, Math.min(7500, text.length * 85 + 1200));
+        const fallbackTimer = setTimeout(done, estMs);
+        try {
+          window.speechSynthesis.speak(utter);
+        } catch (e) {
+          done();
+        }
+      });
+    }
+
     function loadShapePreset(idx) {
-      if (shapeAutoTimer) { clearInterval(shapeAutoTimer); shapeAutoTimer = null; }
-      currentShapeIdx = idx; activeComboIds = []; isExploded = false;
+      stopShapeAutoDemo();
+      hideShapeStageBanner();
+      currentShapeIdx = idx; activeComboIds = []; isExploded = false; lastSelectedShapeType = null;
       document.getElementById('btnExplode').classList.remove('active');
       const btns = document.getElementById('shapePresetBtns').children;
       for (let i = 0; i < btns.length; i++) btns[i].className = 'btn btn-sm ' + (i === idx ? 'btn-primary' : 'btn-outline');
@@ -1326,19 +1525,44 @@
       preset.pieces.forEach(p => { pieceAnim[p.id] = { y: 0, ox: 0, oz: 0, alpha: 1 }; });
       document.getElementById('shapeHudTitle').textContent = '📐 ' + preset.name;
       document.getElementById('shapeHudCount').textContent = 'Đang xem: Toàn bộ hình';
+
+      const { ordered, triCount, quadCount } = getOrderedCombos(preset);
+      currentOrderedCombos = ordered;
+      shapeComboBtnRefs = [];
+
       const comboWrap = document.getElementById('shapeComboButtons');
       comboWrap.innerHTML = '';
       const allBtn = document.createElement('button');
-      allBtn.className = 'combo-btn active'; allBtn.textContent = '👁️ Xem tất cả';
-      allBtn.onclick = () => selectCombo([], null, allBtn);
+      allBtn.className = 'combo-btn active'; allBtn.id = 'btnComboViewAll';
+      allBtn.textContent = '👁️ Xem tất cả';
+      allBtn.onclick = () => selectCombo([], null, allBtn, false);
       comboWrap.appendChild(allBtn);
-      preset.combos.forEach(c => {
+
+      let addedTriHeader = false, addedQuadHeader = false;
+      ordered.forEach((c) => {
+        if (c.type === 'tri' && !addedTriHeader) {
+          addedTriHeader = true;
+          const lbl = document.createElement('div');
+          lbl.className = 'combo-group-label tri';
+          lbl.textContent = `🔺 Nhóm Hình Tam Giác (${triCount} hình):`;
+          comboWrap.appendChild(lbl);
+        }
+        if (c.type === 'quad' && !addedQuadHeader) {
+          addedQuadHeader = true;
+          const lbl = document.createElement('div');
+          lbl.className = 'combo-group-label quad';
+          lbl.textContent = `🟦 Nhóm Hình Tứ Giác (${quadCount} hình):`;
+          comboWrap.appendChild(lbl);
+        }
         const b = document.createElement('button');
         b.className = 'combo-btn ' + (c.type === 'tri' ? 'is-tri' : 'is-quad');
-        b.textContent = (c.type === 'tri' ? '🔺 ' : '🟦 ') + c.title;
-        b.onclick = () => selectCombo(c.ids, c, b);
+        b.textContent = (c.type === 'tri' ? `🔺 #${c.groupIndex} ` : `🟦 #${c.groupIndex} `) + c.title;
+        b.onclick = () => selectCombo(c.ids, c, b, false);
         comboWrap.appendChild(b);
+        shapeComboBtnRefs.push(b);
       });
+
+      document.getElementById('shapeStepExplanation').innerHTML = `<strong>💡 Bí kíp 3 bước:</strong> Hình này có <b>${triCount} hình tam giác</b> và <b>${quadCount} hình tứ giác</b>. Bấm <b>▶️ Hoạt ảnh đếm</b> để nghe đọc từng hình và báo hiệu khi chuyển sang tứ giác nhé!`;
       document.getElementById('inputTriCount').value = '';
       document.getElementById('inputQuadCount').value = '';
       document.getElementById('shapeQuizFeedback').innerHTML = '';
@@ -1372,34 +1596,115 @@
       box.innerHTML = `<svg width="320" height="136" viewBox="0 0 320 136" xmlns="http://www.w3.org/2000/svg">${polys}${labels}</svg>`;
     }
 
-    function selectCombo(ids, comboObj, btnEl) {
+    function selectCombo(ids, comboObj, btnEl, fromAutoDemo = false) {
+      if (!fromAutoDemo && shapeDemoRunning) stopShapeAutoDemo();
       activeComboIds = ids;
       renderShape2D();
       document.querySelectorAll('#shapeComboButtons .combo-btn').forEach(b => b.classList.remove('active'));
       if (btnEl) btnEl.classList.add('active');
       if (comboObj) {
-        document.getElementById('shapeHudCount').textContent = (comboObj.type === 'tri' ? '🔺 Tam giác: ' : '🟦 Tứ giác: ') + comboObj.title;
-        document.getElementById('shapeStepExplanation').innerHTML = `<strong>${comboObj.type === 'tri' ? '🔺' : '🟦'} ${comboObj.title}:</strong> ${comboObj.desc}`;
+        const isTri = comboObj.type === 'tri';
+        const numLabel = comboObj.groupIndex ? ` số ${comboObj.groupIndex}/${comboObj.groupTotal}` : '';
+        document.getElementById('shapeHudCount').textContent = (isTri ? `🔺 Tam giác${numLabel}: ` : `🟦 Tứ giác${numLabel}: `) + comboObj.title;
+        document.getElementById('shapeStepExplanation').innerHTML = `<strong>${isTri ? '🔺 Hình tam giác' : '🟦 Hình tứ giác'}${numLabel} (${comboObj.title}):</strong> ${comboObj.desc}`;
+        if (!fromAutoDemo) {
+          const switchedToQuad = lastSelectedShapeType === 'tri' && comboObj.type === 'quad';
+          const spokenTitle = formatComboTitleForSpeech(comboObj.title);
+          if (switchedToQuad) {
+            playTransitionChime('quad');
+            showShapeStageBanner(`🔔 Chuyển sang Hình Tứ Giác! (${comboObj.groupIndex}/${comboObj.groupTotal}) — ${comboObj.title}`, 'stage-quad');
+            if (shapeVoiceEnabled) speakText(`Chuyển sang hình tứ giác số ${comboObj.groupIndex}: ${spokenTitle}`);
+          } else {
+            showShapeStageBanner(`${isTri ? '🔺 Hình tam giác' : '🟦 Hình tứ giác'}${numLabel}: ${comboObj.title}`, isTri ? 'stage-tri' : 'stage-quad');
+            if (shapeVoiceEnabled) speakText(`${isTri ? 'Hình tam giác' : 'Hình tứ giác'} số ${comboObj.groupIndex || ''}: ${spokenTitle}`);
+          }
+        }
+        lastSelectedShapeType = comboObj.type;
       } else {
         document.getElementById('shapeHudCount').textContent = 'Đang xem: Toàn bộ hình';
-        document.getElementById('shapeStepExplanation').innerHTML = `<strong>💡 Bí kíp 3 bước:</strong> Đánh số <b>1, 2, 3...</b> → Đếm <b>hình đơn</b> → Ghép <b>2 mảnh</b> → Ghép <b>3 mảnh</b>!`;
+        if (!fromAutoDemo) {
+          hideShapeStageBanner();
+          document.getElementById('shapeStepExplanation').innerHTML = `<strong>💡 Bí kíp 3 bước:</strong> Đánh số <b>1, 2, 3...</b> → Đếm <b>hình đơn</b> → Ghép <b>2 mảnh</b> → Ghép <b>3 mảnh</b>!`;
+        }
+        lastSelectedShapeType = null;
       }
     }
     function toggleExplode() { isExploded = !isExploded; document.getElementById('btnExplode').classList.toggle('active', isExploded); }
     function shapeResetView() { shapeRotX = 1.05; shapeRotY = 0.0; }
     function shapeTopView() { shapeRotX = 1.48; shapeRotY = 0.0; }
-    function autoPlayShapeDemo() {
-      if (shapeAutoTimer) { clearInterval(shapeAutoTimer); shapeAutoTimer = null; }
-      const preset = SHAPE_PRESETS[currentShapeIdx];
-      const btns = document.querySelectorAll('#shapeComboButtons .combo-btn');
-      let step = 0;
-      const run = () => {
-        if (step >= preset.combos.length) { clearInterval(shapeAutoTimer); shapeAutoTimer = null; selectCombo([], null, btns[0]); return; }
-        selectCombo(preset.combos[step].ids, preset.combos[step], btns[step + 1]);
-        step++;
-      };
-      run();
-      shapeAutoTimer = setInterval(run, 1800);
+
+    async function autoPlayShapeDemo() {
+      if (shapeDemoRunning) {
+        stopShapeAutoDemo();
+        hideShapeStageBanner();
+        return;
+      }
+      stopShapeAutoDemo();
+      const runId = ++shapeDemoRunId;
+      shapeDemoRunning = true;
+      const playBtn = document.getElementById('btnAutoPlayShape');
+      if (playBtn) { playBtn.textContent = '⏹️ Dừng hoạt ảnh'; playBtn.classList.add('active'); }
+
+      const allBtn = document.getElementById('btnComboViewAll');
+      const triItems = currentOrderedCombos.map((c, idx) => ({ c, idx })).filter(x => x.c.type === 'tri');
+      const quadItems = currentOrderedCombos.map((c, idx) => ({ c, idx })).filter(x => x.c.type === 'quad');
+      const triCount = triItems.length;
+      const quadCount = quadItems.length;
+
+      // 1. Nhóm Hình Tam Giác
+      if (triCount > 0) {
+        selectCombo([], null, allBtn, true);
+        showShapeStageBanner(`🔺 BẮT ĐẦU: Có ${triCount} hình tam giác!`, 'stage-tri');
+        document.getElementById('shapeStepExplanation').innerHTML = `<strong>🔺 Đang đếm Hình Tam Giác:</strong> Hình này có tất cả <b>${triCount} hình tam giác</b>. Con cùng quan sát từng hình tam giác nổi lên nhé!`;
+        if (!(await speakShapeAsync(`Hình này có ${triCount} hình tam giác. Mình cùng đếm ${triCount} hình tam giác nhé!`, runId, 1800))) return;
+
+        for (const item of triItems) {
+          if (runId !== shapeDemoRunId) return;
+          const c = item.c;
+          selectCombo(c.ids, c, shapeComboBtnRefs[item.idx], true);
+          showShapeStageBanner(`🔺 Hình tam giác số ${c.groupIndex} / ${triCount}: ${c.title}`, 'stage-tri');
+          const spoken = formatComboTitleForSpeech(c.title);
+          if (!(await speakShapeAsync(`Hình tam giác số ${c.groupIndex}: ${spoken}.`, runId, 1600))) return;
+        }
+      }
+
+      // 2. Báo hiệu chuyển sang Hình Tứ Giác
+      if (quadCount > 0) {
+        if (runId !== shapeDemoRunId) return;
+        selectCombo([], null, allBtn, true);
+        playTransitionChime('quad');
+        if (triCount > 0) {
+          showShapeStageBanner(`🔔 CHUYỂN SANG HÌNH TỨ GIÁC! (Có ${quadCount} hình tứ giác)`, 'stage-quad');
+          document.getElementById('shapeStepExplanation').innerHTML = `<strong>🔔 Chuyển sang Hình Tứ Giác:</strong> Đã đếm xong <b>${triCount} hình tam giác</b>! Bây giờ mình chuyển sang đếm <b>${quadCount} hình tứ giác</b> nhé!`;
+          if (!(await speakShapeAsync(`Đã đếm xong ${triCount} hình tam giác! Bây giờ chuyển sang hình tứ giác nhé! Hình này có ${quadCount} hình tứ giác.`, runId, 2400))) return;
+        } else {
+          showShapeStageBanner(`🟦 BẮT ĐẦU: Có ${quadCount} hình tứ giác!`, 'stage-quad');
+          document.getElementById('shapeStepExplanation').innerHTML = `<strong>🟦 Đang đếm Hình Tứ Giác:</strong> Hình này không có tam giác, có tất cả <b>${quadCount} hình tứ giác</b>!`;
+          if (!(await speakShapeAsync(`Hình này không có hình tam giác, chỉ có ${quadCount} hình tứ giác. Mình cùng đếm ${quadCount} hình tứ giác nhé!`, runId, 2000))) return;
+        }
+
+        for (const item of quadItems) {
+          if (runId !== shapeDemoRunId) return;
+          const c = item.c;
+          selectCombo(c.ids, c, shapeComboBtnRefs[item.idx], true);
+          showShapeStageBanner(`🟦 Hình tứ giác số ${c.groupIndex} / ${quadCount}: ${c.title}`, 'stage-quad');
+          const spoken = formatComboTitleForSpeech(c.title);
+          if (!(await speakShapeAsync(`Hình tứ giác số ${c.groupIndex}: ${spoken}.`, runId, 1600))) return;
+        }
+      }
+
+      // 3. Tổng kết
+      if (runId !== shapeDemoRunId) return;
+      selectCombo([], null, allBtn, true);
+      playTransitionChime('done');
+      showShapeStageBanner(`✅ Hoàn thành: ${triCount} hình tam giác & ${quadCount} hình tứ giác!`, 'stage-done');
+      document.getElementById('shapeStepExplanation').innerHTML = `<strong>🎉 Tổng kết:</strong> Hình này có tất cả <b>${triCount} hình tam giác</b> và <b>${quadCount} hình tứ giác</b>!`;
+      await speakShapeAsync(`Hoàn thành! Hình này có tất cả ${triCount} hình tam giác và ${quadCount} hình tứ giác.`, runId, 1800);
+
+      if (runId === shapeDemoRunId) {
+        shapeDemoRunning = false;
+        if (playBtn) { playBtn.textContent = '▶️ Hoạt ảnh đếm'; playBtn.classList.remove('active'); }
+      }
     }
 
     function drawShapeLoop() {
@@ -2194,16 +2499,73 @@
     }
     function toggleTimer() { if (timerRunning) stopTimer(); else startTimer(); }
 
+    const EXAM_BEST_STORAGE_KEY = 'toan2_kntt_best_scores_v1';
+    function getBestExamScores() {
+      try { return JSON.parse(localStorage.getItem(EXAM_BEST_STORAGE_KEY) || '{}'); }
+      catch (e) { return {}; }
+    }
+    function saveBestExamScore(examKey, scoreNum) {
+      try {
+        const best = getBestExamScores();
+        if (best[examKey] === undefined || scoreNum > best[examKey]) {
+          best[examKey] = scoreNum;
+          localStorage.setItem(EXAM_BEST_STORAGE_KEY, JSON.stringify(best));
+        }
+      } catch (e) {}
+    }
+    function formatPts(val) {
+      const r = Math.round(val * 100) / 100;
+      return Number.isInteger(r) ? String(r) : r.toFixed(2).replace(/0$/, '');
+    }
+    function formatScore10(scoreNum) {
+      return scoreNum === 10 ? '10' : scoreNum.toFixed(1);
+    }
+    function getScoreRank(scoreNum) {
+      if (scoreNum >= 9.0) return '🏆 Xuất sắc';
+      if (scoreNum >= 8.0) return '🌟 Giỏi lắm';
+      if (scoreNum >= 6.5) return '👍 Khá tốt';
+      if (scoreNum >= 5.0) return '💪 Trung bình — Cố gắng thêm nhé!';
+      return '📖 Cần ôn kỹ lại nhé!';
+    }
+    function calcExamMetrics(exam) {
+      const total = exam.questions.length || 1;
+      const right = exam.questions.filter(q => gradedState[q.id] === true).length;
+      const gradedCount = exam.questions.filter(q => gradedState[q.id] !== undefined).length;
+      const wrong = total - right;
+      const ptsPerQ = 10 / total;
+      const scoreNum = right === total ? 10 : Math.round(((right / total) * 10) * 10) / 10;
+      return { total, right, wrong, gradedCount, ptsPerQ, scoreNum, scoreStr: formatScore10(scoreNum) };
+    }
+    function updateExamScorePill() {
+      const pill = document.getElementById('examScorePill');
+      if (!pill) return;
+      const exam = EXAMS[currentExamKey];
+      const m = calcExamMetrics(exam);
+      if (m.gradedCount === 0) {
+        pill.className = 'score-pill';
+        pill.textContent = `🎯 Thang điểm 10 (${formatPts(m.ptsPerQ)}đ/câu)`;
+      } else {
+        pill.className = 'score-pill' + (m.scoreNum === 10 ? ' is-perfect' : '');
+        pill.textContent = `🎯 Điểm: ${m.scoreStr} / 10 (${m.right}/${m.total} câu đúng)`;
+      }
+    }
+
     function buildExamPicker() {
       const grid = document.getElementById('examPickerGrid');
       const printSel = document.getElementById('printExamSelect');
+      const prevPrintVal = printSel.value;
+      const bestScores = getBestExamScores();
       grid.innerHTML = ''; printSel.innerHTML = '';
       Object.keys(EXAMS).forEach(k => {
         const ex = EXAMS[k];
         const b = document.createElement('button');
         b.className = 'exam-pick' + (k === currentExamKey ? ' active' : '');
         b.id = 'pick_' + k;
-        b.innerHTML = `<strong>${ex.short}</strong><span>${ex.desc}</span>`;
+        const bestVal = bestScores[k];
+        const bestHtml = bestVal !== undefined
+          ? `<div class="exam-best-badge${bestVal === 10 ? ' perfect' : ''}">${bestVal === 10 ? '🏆' : '📊'} Cao nhất: ${formatScore10(bestVal)}/10</div>`
+          : '';
+        b.innerHTML = `<strong>${ex.short}</strong><span>${ex.desc}</span>${bestHtml}`;
         b.onclick = () => loadExam(k);
         grid.appendChild(b);
         const opt = document.createElement('option');
@@ -2213,6 +2575,7 @@
       const csOpt = document.createElement('option');
       csOpt.value = 'cheatsheet'; csOpt.textContent = '🔺 Phiếu Bí Kíp 7 Chủ Đề SGK & Đếm Hình';
       printSel.appendChild(csOpt);
+      if (prevPrintVal) printSel.value = prevPrintVal;
     }
 
     function loadExam(key) {
@@ -2225,6 +2588,7 @@
       document.getElementById('btnRetryWrong').style.display = 'none';
       document.getElementById('btnRegenRandom').style.display = key === 'exam13' ? 'inline-flex' : 'none';
       document.getElementById('examSummaryArea').innerHTML = '';
+      updateExamScorePill();
       renderExamQuestions();
     }
     function resetCurrentExam() { loadExam(currentExamKey); }
@@ -2233,9 +2597,12 @@
       const exam = EXAMS[currentExamKey];
       const container = document.getElementById('examQuestionsContainer');
       const qs = retryWrongMode ? exam.questions.filter(q => gradedState[q.id] === false) : exam.questions;
+      const metrics = calcExamMetrics(exam);
+      const ptsLabel = formatPts(metrics.ptsPerQ);
       document.getElementById('examProgressText').textContent = retryWrongMode
-        ? `🔁 ĐANG LÀM LẠI CÂU SAI: Còn ${qs.length} câu cần hiểu 100%!`
+        ? `🔁 ĐANG LÀM LẠI CÂU SAI: Còn ${qs.length} câu để đạt 10/10!`
         : `Đang làm: ${exam.title} (${exam.questions.length} câu)`;
+      updateExamScorePill();
       container.innerHTML = '';
       qs.forEach(q => {
         const st = gradedState[q.id];
@@ -2262,14 +2629,17 @@
         let feedbackHtml = '';
         const btn3DExplain = `<button class="btn btn-primary btn-sm" style="margin-top:8px;" onclick="open3DExplanationForQuestion('${q.id}', '${q.topic.replace(/'/g,'')}')">🧊 Xem Giải Thích 3D + Giọng Đọc Cho Câu Này</button>`;
         const numVisualHtml = q.explainVisual ? `<div style="display:flex; flex-direction:column; align-items:center; margin:8px 0; background:#fff; padding:8px; border-radius:10px; border:1px solid #cbd5e1;"><div style="font-size:12px; font-weight:800; color:#4f46e5; margin-bottom:4px;">🔢 Hình đã đánh số mảnh ghép để bé dễ đối chiếu:</div>${q.explainVisual()}</div>` : '';
-        if (st === true) feedbackHtml = `<div class="explain-box ok">${numVisualHtml}<b>✅ Chính xác!</b> ${q.explain}<div>${btn3DExplain}</div></div>`;
+        if (st === true) feedbackHtml = `<div class="explain-box ok">${numVisualHtml}<b>✅ Chính xác! (+${ptsLabel} điểm)</b> ${q.explain}<div>${btn3DExplain}</div></div>`;
         else if (st === false) {
           let specific = '';
           if (q.type === 'mcq' && q.wrongHints && q.wrongHints[userAnswers[q.id]]) specific = `<div style="color:#991b1b; margin-bottom:4px;"><b>🔍 Tại sao sai?</b> ${q.wrongHints[userAnswers[q.id]]}</div>`;
           else if (userAnswers[q.id] === undefined) specific = `<div style="color:#991b1b; margin-bottom:4px;"><b>⚠️ Con chưa làm câu này!</b></div>`;
           feedbackHtml = `<div class="explain-box">${specific}${numVisualHtml}<div><b>💡 Giải thích chuẩn:</b> ${q.explain}</div><div style="margin-top:6px; font-weight:800; color:#b45309;">👉 Hãy xem mô hình 3D nếu chưa hiểu, rồi sửa lại đáp án và bấm "Chấm câu này" nhé!</div><div>${btn3DExplain}</div></div>`;
         }
-        card.innerHTML = `<div class="q-meta"><span class="q-tag">📌 ${q.topic}</span><div style="display:flex; gap:6px; align-items:center;">${st===true?'<span class="q-status ok">✅ Đã hiểu</span>':(st===false?'<span class="q-status err">❌ Cần làm lại</span>':'')}<button class="btn btn-outline btn-sm" onclick="gradeSingleQuestion('${q.id}')">✔️ Chấm câu này</button></div></div><div class="q-title">${q.text}</div>${visualHtml}${inputHtml}${feedbackHtml}`;
+        const ptsBadgeHtml = st === true
+          ? `<span class="q-pts-badge earned">+${ptsLabel}/${ptsLabel}đ</span>`
+          : (st === false ? `<span class="q-pts-badge missed">0/${ptsLabel}đ</span>` : `<span class="q-pts-badge">${ptsLabel} điểm</span>`);
+        card.innerHTML = `<div class="q-meta"><div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;"><span class="q-tag">📌 ${q.topic}</span>${ptsBadgeHtml}</div><div style="display:flex; gap:6px; align-items:center;">${st===true?'<span class="q-status ok">✅ Đã hiểu</span>':(st===false?'<span class="q-status err">❌ Cần làm lại</span>':'')}<button class="btn btn-outline btn-sm" onclick="gradeSingleQuestion('${q.id}')">✔️ Chấm câu này</button></div></div><div class="q-title">${q.text}</div>${visualHtml}${inputHtml}${feedbackHtml}`;
         container.appendChild(card);
       });
     }
@@ -2286,6 +2656,24 @@
       userAnswers[qid][idx] = val.trim();
     }
 
+    function renderExamSummaryBanner() {
+      const exam = EXAMS[currentExamKey];
+      const m = calcExamMetrics(exam);
+      const rank = getScoreRank(m.scoreNum);
+      const pct = Math.round((m.scoreNum / 10) * 100);
+      const timeStr = timerElapsed > 0 ? ` • ⏱️ Thời gian: ${Math.floor(timerElapsed/60)} phút ${timerElapsed%60} giây` : '';
+      const summary = document.getElementById('examSummaryArea');
+      saveBestExamScore(currentExamKey, m.scoreNum);
+      buildExamPicker();
+      if (m.wrong === 0) {
+        retryWrongMode = false; document.getElementById('btnRetryWrong').style.display = 'none';
+        summary.innerHTML = `<div class="summary-banner mastered"><div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap;"><div class="score-box-10"><div class="score-val">10</div><div class="score-max">/ 10 ĐIỂM</div></div><div><h3 style="font-size:19px;">🏆 XUẤT SẮC! ĐẠT 10/10 ĐIỂM — ${rank}</h3><p style="font-size:13.5px;">Đúng trọn vẹn ${m.right}/${m.total} câu (${formatPts(m.ptsPerQ)} điểm/câu)${timeStr}. Bé đã làm chủ đề này!</p><div class="score-bar-track"><div class="score-bar-fill" style="width:100%;"></div></div></div></div><button class="btn" style="background:#fff; color:#059669;" onclick="resetCurrentExam()">🔄 Làm lại</button></div>`;
+      } else {
+        document.getElementById('btnRetryWrong').style.display = 'inline-flex';
+        summary.innerHTML = `<div class="summary-banner needs-retry"><div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap;"><div class="score-box-10"><div class="score-val">${m.scoreStr}</div><div class="score-max">/ 10 ĐIỂM</div></div><div><h3 style="font-size:18px;">📊 KẾT QUẢ: ${m.scoreStr} / 10 ĐIỂM (${rank})</h3><p style="font-size:13.5px;">Đúng ${m.right}/${m.total} câu • Còn ${m.wrong} câu sai (${formatPts(m.ptsPerQ)}đ/câu)${timeStr}. Đọc kỹ giải thích rồi bấm "Làm Lại Các Câu Sai" nhé!</p><div class="score-bar-track"><div class="score-bar-fill" style="width:${pct}%;"></div></div></div></div><button class="btn" style="background:#fff; color:#dc2626;" onclick="startRetryWrongOnly()">🔁 Làm Lại ${m.wrong} Câu Sai</button></div>`;
+      }
+    }
+
     function gradeSingleQuestion(qid) {
       const exam = EXAMS[currentExamKey];
       const q = exam.questions.find(item => item.id === qid);
@@ -2295,6 +2683,8 @@
       else ok = q.fields.every((f, i) => ((userAnswers[q.id] || [])[i] || '').trim() === f.answer);
       if (ok && gradedState[q.id] !== true) addStars(1);
       gradedState[q.id] = ok;
+      const m = calcExamMetrics(exam);
+      if (m.gradedCount === m.total) renderExamSummaryBanner();
       renderExamQuestions();
       const el = document.getElementById('card_' + qid);
       if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -2313,17 +2703,7 @@
         gradedState[q.id] = ok;
       });
       if (gained > 0) addStars(gained);
-      const total = exam.questions.length, right = exam.questions.filter(q => gradedState[q.id] === true).length, wrong = total - right;
-      const score = ((right / total) * 10).toFixed(1);
-      const timeStr = timerElapsed > 0 ? ` • ⏱️ Thời gian: ${Math.floor(timerElapsed/60)} phút ${timerElapsed%60} giây` : '';
-      const summary = document.getElementById('examSummaryArea');
-      if (wrong === 0) {
-        retryWrongMode = false; document.getElementById('btnRetryWrong').style.display = 'none';
-        summary.innerHTML = `<div class="summary-banner mastered"><div><h3 style="font-size:20px;">🏆 XUẤT SẮC! BÉ ĐÃ HIỂU BÀI 100% (10.0 điểm)!</h3><p style="font-size:13.5px;">Đúng hết ${right}/${total} câu${timeStr}. Bé đã làm chủ đề này!</p></div><button class="btn" style="background:#fff; color:#059669;" onclick="resetCurrentExam()">🔄 Làm lại</button></div>`;
-      } else {
-        document.getElementById('btnRetryWrong').style.display = 'inline-flex';
-        summary.innerHTML = `<div class="summary-banner needs-retry"><div><h3 style="font-size:18px;">📊 Đúng ${right}/${total} câu (${score} điểm) — Còn ${wrong} câu sai!</h3><p style="font-size:13.5px;">${timeStr ? timeStr.slice(3) + ' • ' : ''}Đọc kỹ giải thích (có hình đánh số) ở khung đỏ rồi bấm "Làm Lại Các Câu Sai" nhé!</p></div><button class="btn" style="background:#fff; color:#dc2626;" onclick="startRetryWrongOnly()">🔁 Làm Lại ${wrong} Câu Sai</button></div>`;
-      }
+      renderExamSummaryBanner();
       renderExamQuestions();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
