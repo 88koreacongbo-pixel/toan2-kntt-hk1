@@ -366,7 +366,37 @@
               <h2 style="font-size:18px; font-weight:800; color:var(--primary-dark);">🔺 Lò Đếm Hình 2D ↔ 3D Siêu Chuẩn (10 Hình Từ Cơ Bản Đến Phức Tạp)</h2>
               <p style="font-size:12.5px; color:var(--muted);">Đối chiếu trực tiếp <b>Hình 2D chuẩn đề thi</b> ở trên và <b>Mô hình 3D xoay 360°</b> ở dưới!</p>
             </div>
-            <div style="display:flex; gap:5px; flex-wrap:wrap;" id="shapePresetBtns"></div>
+            <div style="display:flex; gap:5px; flex-wrap:wrap; align-items:center;" id="shapePresetBtns"></div>
+          </div>
+
+          <!-- CUSTOM 2D INPUT -> AUTO 3D CONVERTER PANEL -->
+          <div style="margin-bottom:12px;">
+            <button class="btn btn-warning btn-sm" id="btnToggle2dBuilder" onclick="toggle2dBuilder()" style="width:100%; justify-content:space-between; padding:10px 14px; font-size:13.5px;">
+              <span>✏️ Nhập / Vẽ Hình 2D Tự Do (Hoặc Tải Ảnh Đề Thi) → Tự Động Chuyển 3D & Đếm Hình!</span>
+              <span id="builderArrow">▼ Mở xưởng vẽ 2D</span>
+            </button>
+            <div id="custom2dBuilderPanel" style="display:none; background:#fffbeb; border:2px solid #f59e0b; border-top:none; border-radius:0 0 14px 14px; padding:12px;">
+              <div style="font-size:13px; font-weight:700; color:#92400e; margin-bottom:8px;">
+                👉 <b>Cách dùng siêu dễ:</b> (1) Có thể <b>Tải ảnh hình 2D</b> từ đề thi lên làm nền mờ (tùy chọn). (2) Bấm nối các chấm lưới để vẽ từng <b>Mảnh 1, Mảnh 2, Mảnh 3...</b> (bấm lại điểm đầu hoặc bấm <b>"Xong mảnh này"</b>). (3) Bấm <b>"🧊 Chuyển Sang 3D & Tự Đếm Hình"</b>!
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin-bottom:8px;">
+                <label class="btn btn-outline btn-sm" style="cursor:pointer;">
+                  🖼️ Tải ảnh 2D làm nền
+                  <input type="file" accept="image/*" style="display:none;" onchange="loadTraceImage(event)" />
+                </label>
+                <button class="btn btn-outline btn-sm" onclick="clearTraceImage()">🗑️ Xóa ảnh nền</button>
+                <button class="btn btn-primary btn-sm" onclick="finishCurrentPiece()">✅ Xong mảnh đang vẽ (<span id="curPtsCount">0</span> đỉnh)</button>
+                <button class="btn btn-outline btn-sm" onclick="undoLastPiece()">↩️ Xóa mảnh vừa vẽ</button>
+                <button class="btn btn-outline btn-sm" onclick="clearAllCustomPieces()">🧹 Xóa trắng</button>
+              </div>
+              <div style="display:flex; justify-content:center; background:#fff; border:2px dashed #f59e0b; border-radius:10px; padding:6px; margin-bottom:8px;">
+                <canvas id="builder2dCanvas" width="480" height="260" style="max-width:100%; height:auto; cursor:crosshair; touch-action:none;"></canvas>
+              </div>
+              <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px;">
+                <span id="builderStatusText" style="font-size:12.5px; font-weight:800; color:#1e293b;">Đã vẽ: 0 mảnh. Bấm các chấm lưới để tạo mảnh 1!</span>
+                <button class="btn btn-success" onclick="convertCustom2dTo3d()">🧊 Chuyển Hình 2D Này Sang 3D & Tự Đếm Hình!</button>
+              </div>
+            </div>
           </div>
 
           <!-- 2D COMPARISON PANEL SYNCED WITH 3D -->
@@ -1439,6 +1469,306 @@
       }
     }
     function nextShapePreset() { loadShapePreset((currentShapeIdx + 1) % SHAPE_PRESETS.length); }
+
+    /* =========================================================================
+       CUSTOM 2D SHAPE INPUT -> AUTO 3D CONVERTER & EXACT TRI/QUAD SOLVER
+       ========================================================================= */
+    const B_COLS = 12, B_ROWS = 6, B_PAD = 28;
+    const B_COLORS = ['#f43f5e', '#f59e0b', '#0ea5e9', '#10b981', '#8b5cf6', '#ec4899'];
+    let customPieces = []; // array of arrays of {gx, gy}
+    let currentPts = [];
+    let traceImg = null;
+    let builderInited = false;
+
+    function toggle2dBuilder() {
+      const p = document.getElementById('custom2dBuilderPanel');
+      const arr = document.getElementById('builderArrow');
+      const show = p.style.display === 'none';
+      p.style.display = show ? 'block' : 'none';
+      arr.textContent = show ? '▲ Thu gọn' : '▼ Mở xưởng vẽ 2D';
+      if (show && !builderInited) {
+        builderInited = true;
+        initBuilder2DCanvas();
+      }
+      if (show) drawBuilder2D();
+    }
+
+    function initBuilder2DCanvas() {
+      const c = document.getElementById('builder2dCanvas');
+      c.addEventListener('pointerdown', e => {
+        const rect = c.getBoundingClientRect();
+        const scaleX = c.width / rect.width, scaleY = c.height / rect.height;
+        const px = (e.clientX - rect.left) * scaleX, py = (e.clientY - rect.top) * scaleY;
+        const stepX = (c.width - B_PAD * 2) / B_COLS;
+        const stepY = (c.height - B_PAD * 2) / B_ROWS;
+        const gx = Math.max(0, Math.min(B_COLS, Math.round((px - B_PAD) / stepX)));
+        const gy = Math.max(0, Math.min(B_ROWS, Math.round((py - B_PAD) / stepY)));
+
+        // If clicking back on first point and >= 3 points, close the piece!
+        if (currentPts.length >= 3 && currentPts[0].gx === gx && currentPts[0].gy === gy) {
+          finishCurrentPiece();
+          return;
+        }
+        // Prevent duplicate consecutive point
+        if (currentPts.some(p => p.gx === gx && p.gy === gy)) return;
+        currentPts.push({ gx, gy });
+        updateBuilderStatus();
+        drawBuilder2D();
+      });
+    }
+
+    function loadTraceImage(ev) {
+      const file = ev.target.files && ev.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => { traceImg = img; drawBuilder2D(); };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    }
+    function clearTraceImage() { traceImg = null; drawBuilder2D(); }
+
+    function finishCurrentPiece() {
+      if (currentPts.length < 3) {
+        alert('Một mảnh hình cần ít nhất 3 đỉnh (ví dụ 3 đỉnh là hình tam giác, 4 đỉnh là hình tứ giác)!');
+        return;
+      }
+      if (customPieces.length >= 6) {
+        alert('Tối đa 6 mảnh để mô hình 3D rõ nét nhất cho học sinh lớp 2 nhé!');
+        return;
+      }
+      // Ensure consistent CCW orientation in math coords (y up)
+      let area = 0;
+      for (let i = 0; i < currentPts.length; i++) {
+        const a = currentPts[i], b = currentPts[(i + 1) % currentPts.length];
+        const ay = B_ROWS - a.gy, by = B_ROWS - b.gy;
+        area += (a.gx * by - b.gx * ay);
+      }
+      const pts = area < 0 ? currentPts.slice().reverse() : currentPts.slice();
+      customPieces.push(pts);
+      currentPts = [];
+      updateBuilderStatus();
+      drawBuilder2D();
+    }
+
+    function undoLastPiece() {
+      if (currentPts.length > 0) currentPts.pop();
+      else if (customPieces.length > 0) customPieces.pop();
+      updateBuilderStatus();
+      drawBuilder2D();
+    }
+
+    function clearAllCustomPieces() {
+      customPieces = []; currentPts = [];
+      updateBuilderStatus();
+      drawBuilder2D();
+    }
+
+    function updateBuilderStatus() {
+      const cnt = document.getElementById('curPtsCount');
+      if (cnt) cnt.textContent = currentPts.length;
+      const st = document.getElementById('builderStatusText');
+      if (st) st.textContent = `Đã hoàn thành: ${customPieces.length} mảnh | Đang chấm mảnh ${customPieces.length + 1}: ${currentPts.length} đỉnh.`;
+    }
+
+    function drawBuilder2D() {
+      const c = document.getElementById('builder2dCanvas');
+      if (!c) return;
+      const ctx = c.getContext('2d');
+      ctx.clearRect(0, 0, c.width, c.height);
+      const stepX = (c.width - B_PAD * 2) / B_COLS;
+      const stepY = (c.height - B_PAD * 2) / B_ROWS;
+
+      // Optional trace image background
+      if (traceImg) {
+        ctx.save();
+        ctx.globalAlpha = 0.35;
+        const scale = Math.min((c.width - 40) / traceImg.width, (c.height - 20) / traceImg.height);
+        const w = traceImg.width * scale, h = traceImg.height * scale;
+        ctx.drawImage(traceImg, (c.width - w) / 2, (c.height - h) / 2, w, h);
+        ctx.restore();
+      }
+
+      // Draw grid lines & snap dots
+      ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 1;
+      for (let x = 0; x <= B_COLS; x++) {
+        const px = B_PAD + x * stepX;
+        ctx.beginPath(); ctx.moveTo(px, B_PAD); ctx.lineTo(px, c.height - B_PAD); ctx.stroke();
+      }
+      for (let y = 0; y <= B_ROWS; y++) {
+        const py = B_PAD + y * stepY;
+        ctx.beginPath(); ctx.moveTo(B_PAD, py); ctx.lineTo(c.width - B_PAD, py); ctx.stroke();
+      }
+
+      // Draw completed pieces
+      customPieces.forEach((pts, idx) => {
+        const col = B_COLORS[idx % B_COLORS.length];
+        ctx.save();
+        ctx.beginPath();
+        pts.forEach((p, i) => {
+          const px = B_PAD + p.gx * stepX, py = B_PAD + p.gy * stepY;
+          if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        });
+        ctx.closePath();
+        ctx.fillStyle = col; ctx.globalAlpha = 0.42; ctx.fill();
+        ctx.globalAlpha = 1; ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 2.4; ctx.stroke();
+        // Number label at centroid
+        const cx = pts.reduce((s, p) => s + (B_PAD + p.gx * stepX), 0) / pts.length;
+        const cy = pts.reduce((s, p) => s + (B_PAD + p.gy * stepY), 0) / pts.length;
+        ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(cx, cy, 11, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = col; ctx.lineWidth = 2; ctx.stroke();
+        ctx.fillStyle = '#0f172a'; ctx.font = 'bold 13px Segoe UI'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText(String(idx + 1), cx, cy + 0.5);
+        ctx.restore();
+      });
+
+      // Draw current in-progress polyline
+      if (currentPts.length > 0) {
+        ctx.save();
+        ctx.strokeStyle = '#4f46e5'; ctx.lineWidth = 2.5; ctx.setLineDash([5, 4]);
+        ctx.beginPath();
+        currentPts.forEach((p, i) => {
+          const px = B_PAD + p.gx * stepX, py = B_PAD + p.gy * stepY;
+          if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        });
+        ctx.stroke();
+        ctx.setLineDash([]);
+        currentPts.forEach((p, i) => {
+          const px = B_PAD + p.gx * stepX, py = B_PAD + p.gy * stepY;
+          ctx.fillStyle = i === 0 ? '#10b981' : '#4f46e5';
+          ctx.beginPath(); ctx.arc(px, py, 5.5, 0, Math.PI * 2); ctx.fill();
+        });
+        ctx.restore();
+      }
+
+      // Draw snap dots on top
+      for (let x = 0; x <= B_COLS; x++) {
+        for (let y = 0; y <= B_ROWS; y++) {
+          ctx.fillStyle = '#94a3b8';
+          ctx.beginPath(); ctx.arc(B_PAD + x * stepX, B_PAD + y * stepY, 2.3, 0, Math.PI * 2); ctx.fill();
+        }
+      }
+    }
+
+    // Exact geometric solver: cancels shared internal edges of a subset of pieces & counts merged outer sides!
+    function solveSubsetPolygonSides(piecesSubset) {
+      const edgeMap = new Map();
+      let cancelled = 0;
+      const keyPt = p => `${p.gx},${p.gy}`;
+      piecesSubset.forEach(pts => {
+        for (let i = 0; i < pts.length; i++) {
+          const a = pts[i], b = pts[(i + 1) % pts.length];
+          const rev = `${keyPt(b)}->${keyPt(a)}`;
+          const fwd = `${keyPt(a)}->${keyPt(b)}`;
+          if (edgeMap.has(rev)) {
+            edgeMap.delete(rev);
+            cancelled++;
+          } else {
+            edgeMap.set(fwd, { a, b });
+          }
+        }
+      });
+      if (piecesSubset.length > 1 && cancelled < piecesSubset.length - 1) return 0; // disconnected
+      if (edgeMap.size < 3) return 0;
+
+      // Trace single closed boundary loop
+      const nextByStart = new Map();
+      for (const e of edgeMap.values()) {
+        const k = keyPt(e.a);
+        if (nextByStart.has(k)) return 0; // figure-8 / pinch vertex
+        nextByStart.set(k, e);
+      }
+      const firstEdge = edgeMap.values().next().value;
+      const loop = [];
+      let cur = firstEdge;
+      const visited = new Set();
+      while (cur && !visited.has(keyPt(cur.a))) {
+        visited.add(keyPt(cur.a));
+        loop.push(cur.a);
+        cur = nextByStart.get(keyPt(cur.b));
+      }
+      if (visited.size !== edgeMap.size || !cur || keyPt(cur.a) !== keyPt(firstEdge.a)) return 0;
+
+      // Merge collinear consecutive edges
+      let sides = 0;
+      const n = loop.length;
+      for (let i = 0; i < n; i++) {
+        const p0 = loop[(i - 1 + n) % n], p1 = loop[i], p2 = loop[(i + 1) % n];
+        const cross = (p1.gx - p0.gx) * (p2.gy - p1.gy) - (p1.gy - p0.gy) * (p2.gx - p1.gx);
+        if (cross !== 0) sides++;
+      }
+      return sides;
+    }
+
+    function convertCustom2dTo3d() {
+      if (currentPts.length >= 3) finishCurrentPiece();
+      if (customPieces.length === 0) {
+        alert('Con hãy bấm các chấm lưới để vẽ ít nhất 1 mảnh hình trước khi chuyển sang 3D nhé!');
+        return;
+      }
+
+      // Map grid [0..12, 0..6] -> 3D [-2.6..2.6, -1.3..1.3]
+      const pieces3D = customPieces.map((pts, idx) => {
+        const mapped = pts.map(p => [((p.gx / B_COLS) - 0.5) * 5.2, (0.5 - (p.gy / B_ROWS)) * 2.6]);
+        const cx = mapped.reduce((s, p) => s + p[0], 0) / mapped.length;
+        const cy = mapped.reduce((s, p) => s + p[1], 0) / mapped.length;
+        return { id: idx + 1, color: B_COLORS[idx % B_COLORS.length], label: String(idx + 1), pts: mapped, center: [cx, cy] };
+      });
+
+      // Auto-discover all valid single & combined triangles and quadrilaterals!
+      const combos = [];
+      const N = customPieces.length;
+      let triCount = 0, quadCount = 0;
+      const subsets = [];
+      for (let mask = 1; mask < (1 << N); mask++) {
+        const ids = [], sub = [];
+        for (let i = 0; i < N; i++) if (mask & (1 << i)) { ids.push(i + 1); sub.push(customPieces[i]); }
+        subsets.push({ ids, sub });
+      }
+      subsets.sort((a, b) => a.ids.length - b.ids.length);
+      subsets.forEach(({ ids, sub }) => {
+        const sides = solveSubsetPolygonSides(sub);
+        const label = ids.length === 1 ? `Mảnh (${ids[0]})` : `Ghép (${ids.join('+')})`;
+        if (sides === 3) {
+          triCount++;
+          combos.push({ ids, type: 'tri', title: label, desc: `${label} có đúng 3 cạnh ngoài → 1 Hình Tam Giác!` });
+        } else if (sides === 4) {
+          quadCount++;
+          combos.push({ ids, type: 'quad', title: label, desc: `${label} có đúng 4 cạnh ngoài → 1 Hình Tứ Giác!` });
+        }
+      });
+
+      const customPreset = {
+        id: 'custom_' + Date.now(),
+        name: `Hình Tự Nhập (${N} mảnh: ${triCount} TG, ${quadCount} Tứ giác)`,
+        triAnswer: triCount,
+        quadAnswer: quadCount,
+        pieces: pieces3D,
+        combos
+      };
+
+      // Replace existing custom preset or append as new button
+      const existingIdx = SHAPE_PRESETS.findIndex(p => p.id.startsWith('custom_'));
+      let targetIdx;
+      if (existingIdx >= 0) {
+        SHAPE_PRESETS[existingIdx] = customPreset;
+        targetIdx = existingIdx;
+      } else {
+        SHAPE_PRESETS.push(customPreset);
+        targetIdx = SHAPE_PRESETS.length - 1;
+        const b = document.createElement('button');
+        b.className = 'btn btn-sm btn-primary';
+        b.textContent = '✏️ Hình Tự Nhập';
+        b.onclick = () => loadShapePreset(targetIdx);
+        document.getElementById('shapePresetBtns').appendChild(b);
+      }
+
+      loadShapePreset(targetIdx);
+      toggle2dBuilder(); // collapse builder so user sees 2D + 3D immediately
+      document.getElementById('shape2dCompare').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
 
     /* =========================================================================
        SVG GENERATORS
