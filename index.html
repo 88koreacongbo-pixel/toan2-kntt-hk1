@@ -1,0 +1,1952 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Toán Lớp 2 Tập 1 — Kết Nối Tri Thức (7 Chủ Đề SGK + 3D + 10 Đề Thi)</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --primary: #4f46e5;
+      --primary-dark: #3730a3;
+      --primary-soft: #eef2ff;
+      --accent: #f59e0b;
+      --accent-soft: #fef3c7;
+      --success: #10b981;
+      --success-soft: #d1fae5;
+      --danger: #ef4444;
+      --danger-soft: #fee2e2;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+    .topbar {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(255, 255, 255, 0.96);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 18px;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; flex-wrap: wrap;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-logo {
+      width: 40px; height: 40px; border-radius: 12px;
+      background: linear-gradient(135deg, #4f46e5, #0ea5e9);
+      color: #fff; display: grid; place-items: center;
+      font-size: 20px; font-weight: 900;
+    }
+    .brand h1 { font-size: 16px; font-weight: 800; color: var(--primary-dark); }
+    .brand p { font-size: 12px; color: var(--muted); }
+
+    .nav-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+    .nav-btn {
+      border: 2px solid transparent; background: #e2e8f0; color: #1e293b;
+      padding: 8px 13px; border-radius: 10px; font-family: inherit;
+      font-size: 13px; font-weight: 700; cursor: pointer; transition: all 0.15s;
+    }
+    .nav-btn:hover { background: #cbd5e1; }
+    .nav-btn.active { background: var(--primary); color: #fff; }
+
+    .star-pill {
+      background: var(--accent-soft); color: #92400e;
+      border: 2px solid #fbbf24; padding: 5px 12px;
+      border-radius: 999px; font-weight: 800; font-size: 13px;
+    }
+
+    .container { max-width: 1300px; margin: 0 auto; padding: 16px; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    .card {
+      background: var(--card); border-radius: var(--radius);
+      border: 1px solid var(--border); padding: 18px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+    }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 9px 15px; border-radius: 10px; border: none;
+      font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-warning { background: var(--accent); color: #fff; }
+    .btn-outline { background: #fff; color: var(--text); border: 2px solid var(--border); }
+    .btn-outline:hover { border-color: var(--primary); color: var(--primary); background: var(--primary-soft); }
+    .btn-sm { padding: 6px 11px; font-size: 12px; }
+
+    .shape-lab-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 16px; align-items: start; }
+    .studio-grid { display: grid; grid-template-columns: 270px 1fr 330px; gap: 16px; align-items: start; }
+    @media (max-width: 1040px) { .shape-lab-grid, .studio-grid { grid-template-columns: 1fr; } }
+
+    .viewport-wrap {
+      position: relative;
+      background: linear-gradient(180deg, #0f172a 0%, #1e293b 100%);
+      border-radius: 14px; overflow: hidden; height: 400px;
+      border: 2px solid #334155; user-select: none; touch-action: none;
+    }
+    .viewport-wrap.light-sky {
+      background: linear-gradient(180deg, #e0f2fe 0%, #f8fafc 100%);
+      border-color: #94a3b8;
+    }
+    .viewport-canvas { width: 100%; height: 100%; display: block; cursor: grab; }
+    .viewport-canvas:active { cursor: grabbing; }
+    .viewport-hud {
+      position: absolute; top: 10px; left: 10px; right: 10px;
+      display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; pointer-events: none;
+    }
+    .hud-pill {
+      background: rgba(15, 23, 42, 0.84); color: #fff;
+      padding: 5px 11px; border-radius: 999px; font-size: 12px; font-weight: 700;
+    }
+    .viewport-controls {
+      position: absolute; bottom: 10px; left: 10px; right: 10px;
+      display: flex; flex-wrap: wrap; gap: 6px; justify-content: center;
+    }
+    .ctrl-chip {
+      background: rgba(255, 255, 255, 0.94); color: var(--text);
+      border: 2px solid transparent; padding: 6px 11px; border-radius: 9px;
+      font-family: inherit; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .ctrl-chip.active { background: var(--primary); color: #fff; }
+
+    .combo-grid { display: flex; flex-wrap: wrap; gap: 7px; margin: 8px 0 12px; }
+    .combo-btn {
+      padding: 7px 11px; border-radius: 9px; border: 2px solid var(--border);
+      background: #fff; font-family: inherit; font-size: 12.5px; font-weight: 700; cursor: pointer;
+    }
+    .combo-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .combo-btn.is-tri { border-left: 4px solid #f43f5e; }
+    .combo-btn.is-quad { border-left: 4px solid #0ea5e9; }
+
+    .lesson-list { display: flex; flex-direction: column; gap: 7px; }
+    .lesson-item {
+      text-align: left; padding: 9px 11px; border-radius: 11px;
+      border: 2px solid var(--border); background: #fff; cursor: pointer; font-family: inherit;
+    }
+    .lesson-item.active { border-color: var(--primary); background: var(--primary-soft); }
+    .lesson-item .ch-tag { font-size: 11px; font-weight: 800; color: var(--primary); text-transform: uppercase; }
+    .lesson-item h4 { font-size: 13px; font-weight: 800; margin-top: 1px; }
+    .lesson-item p { font-size: 11.5px; color: var(--muted); }
+
+    .tip-box {
+      background: #fffbeb; border-left: 4px solid var(--accent);
+      border-radius: 10px; padding: 10px 12px; font-size: 13.5px;
+    }
+    .explain-box {
+      background: #fef2f2; border: 2px solid #fca5a5;
+      border-radius: 12px; padding: 12px; margin-top: 10px; font-size: 13.5px;
+    }
+    .explain-box.ok { background: #ecfdf5; border-color: #6ee7b7; }
+
+    .exam-grid-btns {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
+      gap: 8px; margin: 12px 0;
+    }
+    .exam-pick {
+      text-align: left; padding: 10px 12px; border-radius: 11px;
+      border: 2px solid var(--border); background: #fff; cursor: pointer; font-family: inherit;
+    }
+    .exam-pick:hover { border-color: var(--primary); background: #fafbff; }
+    .exam-pick.active { border-color: var(--primary); background: var(--primary-soft); }
+    .exam-pick strong { display: block; font-size: 13px; color: var(--primary-dark); }
+    .exam-pick span { font-size: 11.5px; color: var(--muted); }
+
+    .q-card {
+      background: #fff; border: 2px solid var(--border); border-radius: 14px;
+      padding: 16px; margin-bottom: 14px;
+    }
+    .q-card.q-correct { border-color: var(--success); background: #f0fdf4; }
+    .q-card.q-wrong { border-color: var(--danger); background: #fef2f2; }
+    .q-card.q-retry-highlight { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.22); }
+    .q-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; gap: 8px; flex-wrap: wrap; }
+    .q-tag { font-size: 12px; font-weight: 700; padding: 2px 9px; border-radius: 999px; background: var(--primary-soft); color: var(--primary-dark); }
+    .q-status { font-size: 12px; font-weight: 800; padding: 2px 9px; border-radius: 999px; }
+    .q-status.ok { background: var(--success-soft); color: #065f46; }
+    .q-status.err { background: var(--danger-soft); color: #991b1b; }
+    .q-title { font-size: 15px; font-weight: 800; margin-bottom: 10px; }
+    .q-visual {
+      margin: 8px 0 12px; display: flex; justify-content: center; flex-wrap: wrap;
+      background: #f8fafc; border: 1px dashed #cbd5e1; border-radius: 10px; padding: 10px;
+    }
+    .options-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 8px; }
+    .opt-btn {
+      text-align: left; padding: 10px 12px; border-radius: 10px; border: 2px solid var(--border);
+      background: #fff; font-family: inherit; font-size: 14px; font-weight: 700;
+      cursor: pointer; display: flex; align-items: center; gap: 8px;
+    }
+    .opt-btn:hover { border-color: var(--primary); background: var(--primary-soft); }
+    .opt-btn.selected { border-color: var(--primary); background: #e0e7ff; color: var(--primary-dark); }
+    .opt-btn.opt-correct { border-color: var(--success); background: var(--success-soft); color: #065f46; }
+    .opt-btn.opt-wrong { border-color: var(--danger); background: var(--danger-soft); color: #991b1b; }
+    .opt-letter {
+      width: 26px; height: 26px; border-radius: 7px; background: #e2e8f0;
+      display: grid; place-items: center; font-weight: 800; flex-shrink: 0;
+    }
+    .opt-btn.selected .opt-letter { background: var(--primary); color: #fff; }
+
+    .fill-inputs { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .fill-group {
+      display: flex; align-items: center; gap: 8px; background: #f8fafc;
+      padding: 8px 12px; border-radius: 10px; border: 2px solid var(--border); font-weight: 700; font-size: 14px;
+    }
+    .fill-group input, .fill-group select {
+      width: 82px; padding: 6px 8px; border: 2px solid #94a3b8; border-radius: 8px;
+      font-family: inherit; font-size: 15px; font-weight: 800; text-align: center; color: var(--primary-dark);
+    }
+
+    .summary-banner {
+      color: #fff; border-radius: 14px; padding: 18px; margin-bottom: 16px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+    }
+    .summary-banner.mastered { background: linear-gradient(135deg, #059669, #10b981); }
+    .summary-banner.needs-retry { background: linear-gradient(135deg, #dc2626, #f59e0b); }
+
+    .slider-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 8px 0; font-weight: 700; font-size: 13.5px; }
+    .slider-row input[type=range] { flex: 1; accent-color: var(--primary); }
+
+    .video-subtitle {
+      position: absolute; bottom: 10px; left: 12px; right: 12px;
+      background: rgba(15, 23, 42, 0.88); color: #fff;
+      padding: 9px 14px; border-radius: 12px; font-size: 13px; font-weight: 700;
+      display: none; text-align: center; border: 1px solid rgba(255,255,255,0.2);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.35);
+    }
+    .video-subtitle.show { display: block; }
+    .return-exam-bar {
+      display: none; background: #fef3c7; border: 2px solid #f59e0b;
+      border-radius: 12px; padding: 8px 14px; margin-bottom: 12px;
+      align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      font-weight: 800; font-size: 13.5px; color: #92400e;
+    }
+    .return-exam-bar.show { display: flex; }
+
+    /* Print A4 */
+    .a4-sheet {
+      background: #fff; max-width: 820px; margin: 0 auto; padding: 32px 38px;
+      border-radius: 10px; border: 1px solid #cbd5e1; color: #000;
+      font-family: 'Times New Roman', Times, serif; font-size: 15px; line-height: 1.5;
+    }
+    .a4-sheet h2, .a4-sheet h3 { text-align: center; font-weight: bold; }
+    .a4-header-box { display: flex; justify-content: space-between; border-bottom: 2px solid #000; padding-bottom: 8px; margin-bottom: 14px; font-size: 14px; }
+    .a4-q { margin-bottom: 11px; page-break-inside: avoid; }
+    .a4-opts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 4px; padding-left: 14px; }
+    .a4-opts.cols-2 { grid-template-columns: repeat(2, 1fr); }
+    .oly-grid {
+      width: 100%; height: 78px; margin-top: 6px; border: 1px solid #94a3b8;
+      background-image: linear-gradient(to right, #cbd5e1 1px, transparent 1px), linear-gradient(to bottom, #cbd5e1 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+    .a4-ans-box { margin-top: 22px; padding-top: 12px; border-top: 2px dashed #334155; page-break-before: always; }
+
+    @media print {
+      body { background: #fff !important; }
+      .topbar, .no-print, #tab-3d, #tab-shapes, #tab-exam { display: none !important; }
+      #tab-print { display: block !important; }
+      .container { max-width: 100%; padding: 0; }
+      .a4-sheet { border: none !important; max-width: 100% !important; padding: 8mm !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar no-print">
+    <div class="brand">
+      <div class="brand-logo">2</div>
+      <div>
+        <h1>Toán Lớp 2 Tập 1 — Kết Nối Tri Thức (3D)</h1>
+        <p>Đủ 7 Chủ đề SGK + 2 File Ôn Tập • 10 Bộ Đề + Tạo Đề Vô Hạn • Không Cần Đăng Nhập</p>
+      </div>
+    </div>
+    <nav class="nav-tabs">
+      <button class="nav-btn active" onclick="switchTab('tab-3d', this)">📚 7 Chủ Đề SGK (3D)</button>
+      <button class="nav-btn" onclick="switchTab('tab-shapes', this)">🔺 Lò Đếm Hình 3D</button>
+      <button class="nav-btn" onclick="switchTab('tab-exam', this)">📝 Kho 13 Đề Online</button>
+      <button class="nav-btn" onclick="switchTab('tab-print', this)">🖨️ In & Tải Đề A4</button>
+    </nav>
+    <div class="star-pill">⭐ <span id="starCount">0</span> sao</div>
+  </header>
+
+  <main class="container">
+
+    <div id="returnExamBar" class="return-exam-bar no-print">
+      <span id="returnExamMsg">🧊 Đang xem giải thích 3D cho câu hỏi trong đề thi!</span>
+      <button class="btn btn-warning btn-sm" onclick="returnToExamQuestion()">🔙 Quay lại câu vừa làm để sửa lỗi</button>
+    </div>
+
+    <!-- TAB 1: 7 CHỦ ĐỀ SGK TOÁN 2 TẬP 1 — KẾT NỐI TRI THỨC (3D) -->
+    <section id="tab-3d" class="tab-panel active">
+      <div class="studio-grid">
+        <div class="card">
+          <h3 style="font-size:15px; font-weight:800; margin-bottom:10px; color:var(--primary-dark);">📖 7 Chủ Đề SGK Toán 2 Tập 1</h3>
+          <div class="lesson-list" id="lessonMenu">
+            <button class="lesson-item active" onclick="selectLesson('ch1', this)">
+              <div class="ch-tag">Chủ đề 1 (Bài 1–6)</div>
+              <h4>🧱 Ôn tập số đến 100 & Tia số</h4>
+              <p>Chục, đơn vị, số liền trước/sau, thành phần phép tính</p>
+            </button>
+            <button class="lesson-item" onclick="selectLesson('ch2', this)">
+              <div class="ch-tag">Chủ đề 2 (Bài 7–14)</div>
+              <h4>🔟 Cộng, Trừ qua 10 (Phạm vi 20)</h4>
+              <p>Khung 10 3D: Tách số cộng đủ 10 (9+5, 13–5)</p>
+            </button>
+            <button class="lesson-item" onclick="selectLesson('ch3', this)">
+              <div class="ch-tag">Chủ đề 3 (Bài 15–18)</div>
+              <h4>⚖️ Ki-lô-gam (kg) & Lít (l)</h4>
+              <p>Cân đĩa, cân đồng hồ 3D & Đong dung tích</p>
+            </button>
+            <button class="lesson-item" onclick="selectLesson('ch4', this)">
+              <div class="ch-tag">Chủ đề 4 (Bài 19–24)</div>
+              <h4>➕ Cộng, Trừ có nhớ (Phạm vi 100)</h4>
+              <p>Đặt tính thẳng cột 3D: Nhớ 1 & Mượn 1 chục</p>
+            </button>
+            <button class="lesson-item" onclick="selectLesson('ch5', this)">
+              <div class="ch-tag">Chủ đề 5 (Bài 25–28)</div>
+              <h4>📏 Hình Phẳng, Thước cm & Gấp Khúc</h4>
+              <p>3 điểm thẳng hàng, đo AB, đường gấp khúc, tứ giác</p>
+            </button>
+            <button class="lesson-item" onclick="selectLesson('ch6', this)">
+              <div class="ch-tag">Chủ đề 6 (Bài 29–32)</div>
+              <h4>⏰ Ngày – Giờ, Giờ – Phút & Lịch</h4>
+              <p>Đồng hồ 3D 24h (18h = 6h chiều), 15p/30p, tuần +7</p>
+            </button>
+            <button class="lesson-item" onclick="selectLesson('ch7', this)">
+              <div class="ch-tag">Chủ đề 7 (Bài 33–36)</div>
+              <h4>🏆 Ôn Tập HK1 (Trang 126–137 SGK)</h4>
+              <p>Cột 3D chống bẫy toán lời văn & Tính nhanh</p>
+            </button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; flex-wrap:wrap; gap:8px;">
+            <h2 id="lessonTitle" style="font-size:18px; font-weight:800; color:var(--primary-dark);">🧱 Chủ đề 1: Ôn tập số đến 100 & Tia số</h2>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button class="btn btn-primary btn-sm" id="btnPlayVideo3D" onclick="toggleLessonVideo3D()">🎬 Phát Video Bài Giảng 3D</button>
+              <button class="btn btn-success btn-sm" id="btnSpeakLesson" onclick="toggleSpeakLesson()">🔊 Nghe Giảng</button>
+              <button class="btn btn-outline btn-sm" onclick="lessonResetView()">🔄 Góc chuẩn</button>
+            </div>
+          </div>
+          <div class="viewport-wrap light-sky" id="lessonViewportWrap">
+            <canvas id="lessonCanvas" class="viewport-canvas"></canvas>
+            <div class="viewport-hud">
+              <div class="hud-pill" id="lessonHud">Kéo chuột/tay để xoay mô hình 3D</div>
+            </div>
+            <div class="video-subtitle" id="lessonSubtitle"></div>
+          </div>
+          <div id="lessonInteractiveControls" style="margin-top:12px; background:#f8fafc; border:1px solid var(--border); border-radius:12px; padding:12px;"></div>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:12px;">
+          <div class="card" id="lessonNotesCard"></div>
+          <div class="card" id="lessonMiniQuizCard"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: LÒ LUYỆN ĐẾM HÌNH 3D -->
+    <section id="tab-shapes" class="tab-panel">
+      <div class="shape-lab-grid">
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+            <div>
+              <h2 style="font-size:18px; font-weight:800; color:var(--primary-dark);">🔺 Mô Hình 3D Đếm Hình Siêu Chuẩn</h2>
+              <p style="font-size:12.5px; color:var(--muted);">Kéo để xoay 3D • Bấm từng nhóm mảnh ghép để nâng nổi trong không gian!</p>
+            </div>
+            <div style="display:flex; gap:5px; flex-wrap:wrap;" id="shapePresetBtns"></div>
+          </div>
+
+          <div class="viewport-wrap" id="shapeViewportWrap">
+            <canvas id="shapeCanvas" class="viewport-canvas"></canvas>
+            <div class="viewport-hud">
+              <div class="hud-pill" id="shapeHudTitle">📐 Hình 1: Câu 22 Đề Ôn Thêm</div>
+              <div class="hud-pill" id="shapeHudCount">Đang xem: Toàn bộ hình</div>
+            </div>
+            <div class="viewport-controls">
+              <button class="ctrl-chip" onclick="shapeResetView()">🔄 Góc 3D chuẩn</button>
+              <button class="ctrl-chip" onclick="shapeTopView()">📐 Nhìn thẳng từ trên</button>
+              <button class="ctrl-chip" id="btnExplode" onclick="toggleExplode()">💥 Tách rời mảnh</button>
+              <button class="ctrl-chip" onclick="autoPlayShapeDemo()">▶️ Hoạt ảnh đếm</button>
+              <button class="ctrl-chip" id="btnSpeakShape" onclick="speakShapeGuide()">🔊 Nghe giảng đếm hình</button>
+            </div>
+          </div>
+
+          <div style="margin-top:12px;">
+            <div style="font-weight:800; font-size:14px;">👆 Bấm mảnh ghép để nâng nổi trong 3D:</div>
+            <div class="combo-grid" id="shapeComboButtons"></div>
+            <div id="shapeStepExplanation" class="tip-box">
+              <strong>💡 Bí kíp 3 bước:</strong> Đánh số <b>1, 2, 3...</b> → Đếm <b>hình đơn (1 mảnh)</b> → Ghép <b>2 mảnh</b> → Ghép <b>3 mảnh</b>!
+            </div>
+          </div>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:14px;">
+          <div class="card">
+            <h3 style="font-size:16px; font-weight:800; color:#be123c; margin-bottom:6px;">🎯 Quy Tắc Vàng SGK Toán 2 KNTT</h3>
+            <ul style="padding-left:18px; font-size:13.5px; display:flex; flex-direction:column; gap:6px;">
+              <li><b>Hình tam giác</b> = Hình có đúng <b>3 cạnh</b> thẳng khép kín.</li>
+              <li><b>Hình tứ giác</b> = Hình có đúng <b>4 cạnh</b> thẳng khép kín (hình vuông, chữ nhật, hình thang, hình bình hành đều là hình tứ giác!).</li>
+              <li><b>Bước 1:</b> Dùng bút chì đánh số <b>1, 2, 3...</b> vào giữa mỗi mảnh nhỏ.</li>
+              <li><b>Bước 2:</b> Đếm lần lượt: <i>1 mảnh → ghép 2 mảnh → ghép 3 mảnh → cả hình to</i>.</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+              <h3 style="font-size:16px; font-weight:800; color:var(--primary-dark);">✍️ Bé Tự Đếm Hình Đang Xem</h3>
+              <span class="q-tag" id="shapeQuizStatus">Chưa kiểm tra</span>
+            </div>
+            <div class="fill-inputs" style="margin-bottom:12px;">
+              <div class="fill-group"><span>🔺 Tam giác:</span><input type="number" id="inputTriCount" min="0" max="20" placeholder="?" /></div>
+              <div class="fill-group"><span>🟦 Tứ giác:</span><input type="number" id="inputQuadCount" min="0" max="20" placeholder="?" /></div>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="btn btn-primary" onclick="checkShapeQuiz()">✅ Kiểm tra</button>
+              <button class="btn btn-outline" onclick="nextShapePreset()">➡️ Hình tiếp theo</button>
+            </div>
+            <div id="shapeQuizFeedback"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: KHO 10 ĐỀ ONLINE & SỬA LỖI -->
+    <section id="tab-exam" class="tab-panel">
+      <div class="card" style="margin-bottom:16px;">
+        <h2 style="font-size:19px; font-weight:800; color:var(--primary-dark);">📝 Kho 13 Bộ Đề Toán Lớp 2 HK1 (Bám Sát SGK KNTT & 2 File Ôn Tập)</h2>
+        <p style="font-size:13px; color:var(--muted);">Làm online chấm điểm ngay, giải thích rõ <b>tại sao sai</b> và yêu cầu bé <b>làm lại các câu sai đến khi hiểu 100%</b>!</p>
+
+        <div class="exam-grid-btns" id="examPickerGrid"></div>
+
+        <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:space-between; border-top:1px solid var(--border); padding-top:12px; margin-top:8px;">
+          <div style="display:flex; flex-wrap:wrap; align-items:center; gap:10px;">
+            <div style="font-size:13.5px; font-weight:800; color:#1e293b;" id="examProgressText">Đang làm: Đề 1</div>
+            <div style="display:inline-flex; align-items:center; gap:6px; background:#eff6ff; border:2px solid #93c5fd; padding:4px 10px; border-radius:10px; font-size:13px; font-weight:800; color:#1d4ed8;">
+              <span>⏱️</span>
+              <span id="timerDisplay" style="font-variant-numeric:tabular-nums; min-width:46px;">40:00</span>
+              <select id="timerMode" onchange="resetTimer()" style="border:1px solid #93c5fd; border-radius:6px; padding:2px 4px; font-size:12px; font-weight:700; color:#1e3a8a; background:#fff;">
+                <option value="down40">Đếm ngược 40p</option>
+                <option value="up">Bấm giờ xuôi</option>
+              </select>
+              <button class="btn btn-primary btn-sm" id="btnTimerToggle" onclick="toggleTimer()" style="padding:3px 8px;">▶️ Bắt đầu</button>
+              <button class="btn btn-outline btn-sm" onclick="resetTimer()" style="padding:3px 7px;" title="Đặt lại đồng hồ">🔄</button>
+            </div>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-success" onclick="gradeExam()">✅ Nộp Cả Bài & Chấm Điểm</button>
+            <button class="btn btn-warning" id="btnRetryWrong" style="display:none;" onclick="startRetryWrongOnly()">🔁 Làm Lại Các Câu Sai</button>
+            <button class="btn btn-primary" id="btnRegenRandom" style="display:none;" onclick="generateRandomExam(true)">🎲 Tạo Đề Mới Khác</button>
+            <button class="btn btn-outline btn-sm" onclick="resetCurrentExam()">🔄 Làm lại từ đầu</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="examSummaryArea"></div>
+      <div id="examQuestionsContainer"></div>
+    </section>
+
+    <!-- TAB 4: IN & TẢI ĐỀ A4 -->
+    <section id="tab-print" class="tab-panel">
+      <div class="card no-print" style="margin-bottom:16px;">
+        <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between;">
+          <div>
+            <h2 style="font-size:19px; font-weight:800; color:var(--primary-dark);">🖨️ In Đề Trực Tiếp (A4) & Tải File Word (.doc)</h2>
+            <p style="font-size:13px; color:var(--muted);">In ra giấy A4 có sẵn hình vẽ và dòng ô ly cho bé viết tay, hoặc tải file Word (.doc).</p>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+            <select id="printExamSelect" onchange="renderPrintSheet()" style="padding:8px 10px; border-radius:9px; border:2px solid var(--border); font-family:inherit; font-weight:700;"></select>
+            <label style="display:flex; align-items:center; gap:6px; font-weight:700; font-size:13px; cursor:pointer; background:#f1f5f9; padding:7px 11px; border-radius:9px;">
+              <input type="checkbox" id="chkIncludeAnswers" onchange="renderPrintSheet()" /> Kèm Đáp Án
+            </label>
+            <button class="btn btn-primary" onclick="window.print()">🖨️ In A4 Ngay</button>
+            <button class="btn btn-success" onclick="downloadWordDoc()">⬇️ Tải Word (.doc)</button>
+          </div>
+        </div>
+      </div>
+      <div id="printSheetArea" class="a4-sheet"></div>
+    </section>
+
+  </main>
+
+  <script>
+    /* =========================================================================
+       PERSISTENCE & TABS
+       ========================================================================= */
+    let stars = 0;
+    try { stars = parseInt(localStorage.getItem('toan2_kntt_stars') || '0', 10) || 0; } catch(e) {}
+    function addStars(n) {
+      stars += n;
+      try { localStorage.setItem('toan2_kntt_stars', String(stars)); } catch(e) {}
+      document.getElementById('starCount').textContent = stars;
+    }
+    document.getElementById('starCount').textContent = stars;
+
+    function switchTab(tabId, btn) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(tabId).classList.add('active');
+      if (btn) btn.classList.add('active');
+      if (tabId === 'tab-shapes') setTimeout(resizeShapeCanvas, 40);
+      if (tabId === 'tab-3d') setTimeout(resizeLessonCanvas, 40);
+      if (tabId === 'tab-print') renderPrintSheet();
+    }
+
+    /* =========================================================================
+       ZERO-DEPENDENCY 3D ENGINE (CANVAS PERSPECTIVE + LIGHTING)
+       ========================================================================= */
+    function project3D(x, y, z, rotX, rotY, cx, cy, scale) {
+      const cosY = Math.cos(rotY), sinY = Math.sin(rotY);
+      const x1 = x * cosY - z * sinY;
+      const z1 = x * sinY + z * cosY;
+      const cosX = Math.cos(rotX), sinX = Math.sin(rotX);
+      const y2 = y * cosX - z1 * sinX;
+      const z2 = y * sinX + z1 * cosX;
+      const fov = 9.5;
+      const dist = fov / (fov + z2 + 4.5);
+      return { x: cx + x1 * scale * dist, y: cy - y2 * scale * dist, z: z2 };
+    }
+
+    function shadeColor(hex, factor) {
+      const num = parseInt(hex.slice(1), 16);
+      const r = Math.min(255, Math.max(0, Math.round(((num >> 16) & 255) * factor)));
+      const g = Math.min(255, Math.max(0, Math.round(((num >> 8) & 255) * factor)));
+      const b = Math.min(255, Math.max(0, Math.round((num & 255) * factor)));
+      return `rgb(${r},${g},${b})`;
+    }
+
+    function drawBox3D(faces, x, y, z, w, h, d, color, rotX, rotY, cx, cy, scale, label = '') {
+      const hw = w / 2, hh = h / 2, hd = d / 2;
+      const v = [
+        [x - hw, y - hh, z - hd], [x + hw, y - hh, z - hd], [x + hw, y + hh, z - hd], [x - hw, y + hh, z - hd],
+        [x - hw, y - hh, z + hd], [x + hw, y - hh, z + hd], [x + hw, y + hh, z + hd], [x - hw, y + hh, z + hd]
+      ].map(p => project3D(p[0], p[1], p[2], rotX, rotY, cx, cy, scale));
+      const quads = [
+        { idx: [4, 5, 6, 7], shade: 1.0 }, { idx: [0, 1, 2, 3], shade: 0.72 },
+        { idx: [3, 2, 6, 7], shade: 1.15 }, { idx: [0, 1, 5, 4], shade: 0.6 },
+        { idx: [1, 5, 6, 2], shade: 0.85 }, { idx: [0, 4, 7, 3], shade: 0.8 }
+      ];
+      quads.forEach(q => {
+        const pts = q.idx.map(i => v[i]);
+        faces.push({ pts, z: pts.reduce((s, p) => s + p.z, 0) / 4, fill: shadeColor(color, q.shade), stroke: 'rgba(15,23,42,0.32)' });
+      });
+      if (label) {
+        const topP = project3D(x, y + hh + 0.35, z, rotX, rotY, cx, cy, scale);
+        faces.push({ isLabel: true, x: topP.x, y: topP.y, z: topP.z - 0.5, text: label });
+      }
+    }
+
+    function renderFaces(ctx, faces) {
+      faces.sort((a, b) => b.z - a.z);
+      faces.forEach(f => {
+        if (f.isLabel) {
+          ctx.save();
+          ctx.font = 'bold 12.5px Segoe UI, sans-serif';
+          const tw = ctx.measureText(f.text).width + 14;
+          ctx.fillStyle = 'rgba(255,255,255,0.95)';
+          ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          if (ctx.roundRect) ctx.roundRect(f.x - tw / 2, f.y - 11, tw, 22, 7);
+          else ctx.rect(f.x - tw / 2, f.y - 11, tw, 22);
+          ctx.fill(); ctx.stroke();
+          ctx.fillStyle = '#0f172a'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+          ctx.fillText(f.text, f.x, f.y);
+          ctx.restore();
+          return;
+        }
+        ctx.save();
+        ctx.globalAlpha = f.alpha !== undefined ? f.alpha : 1;
+        ctx.beginPath();
+        f.pts.forEach((p, i) => i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y));
+        ctx.closePath();
+        ctx.fillStyle = f.fill; ctx.fill();
+        if (f.stroke) { ctx.strokeStyle = f.stroke; ctx.lineWidth = f.lineWidth || 1.3; ctx.stroke(); }
+        ctx.restore();
+      });
+    }
+
+    /* =========================================================================
+       VIETNAMESE VOICE TEACHER (WEB SPEECH API - ZERO DEPENDENCY)
+       ========================================================================= */
+    let isSpeaking = false;
+    const LESSON_VOICE_SCRIPTS = {
+      ch1: 'Chào con! Hôm nay cô trò mình ôn Chủ đề 1: Các số đến 100 và Tia số. Con nhìn vào mô hình 3D nhé: mỗi thanh màu xanh dương là một chục, mỗi khối màu cam là một đơn vị. Trên tia số, muốn tìm số liền trước ta bớt đi 1, muốn tìm số liền sau ta thêm 1. Con nhớ tên gọi nhé: trong phép cộng có Số hạng cộng Số hạng bằng Tổng. Trong phép trừ, số đứng đầu tiên gọi là Số bị trừ, số đứng sau dấu trừ là Số trừ, kết quả là Hiệu.',
+      ch2: 'Chủ đề 2: Phép cộng và phép trừ qua 10 trong phạm vi 20. Bí kíp siêu nhanh là tách số để cộng cho đủ tròn 10! Ví dụ 9 cộng 5: con nhìn vào Khung 10 trên hình nhé, khung xanh đang có 9 khối, chỉ thiếu 1 khối là đầy 10. Ta tách 5 thành 1 và 4, đưa 1 sang ghép với 9 thành 10, rồi 10 cộng 4 bằng 14! Rất dễ phải không nào?',
+      ch3: 'Chủ đề 3: Làm quen với Ki-lô-gam và Lít. Con nhớ phân biệt nhé: Ki-lô-gam viết tắt là k g, dùng để đo khối lượng nặng nhẹ như bao gạo, túi đường. Khi cân đĩa thăng bằng, hai bên nặng bằng nhau! Còn Lít viết tắt là l, dùng để đo dung tích chất lỏng như nước, sữa trong can. Đặc biệt chú ý bẫy đề thi: nếu sau chỗ chấm đã có sẵn chữ k g hoặc l rồi thì con chỉ điền số thôi nhé!',
+      ch4: 'Chủ đề 4: Phép cộng, phép trừ có nhớ trong phạm vi 100. Khi đặt tính, con nhớ viết hàng chục thẳng hàng chục, hàng đơn vị thẳng hàng đơn vị, và tính từ phải sang trái nhé. Ví dụ 47 cộng 39: 7 cộng 9 bằng 16, viết 6, nhớ 1 chục màu đỏ sang cột chục! Còn phép trừ có nhớ như 90 trừ 34: 0 không trừ được 4, ta lấy 10 trừ 4 bằng 6, viết 6 nhớ 1 sang 3 thành 4, 9 trừ 4 bằng 5, kết quả là 56.',
+      ch5: 'Chủ đề 5: Hình phẳng, Thước đo xăng-ti-mét và Đường gấp khúc. Ba điểm thẳng hàng là ba điểm cùng nằm trên một đường thẳng. Khi đo đoạn thẳng A B trên thước kẻ, con phải nhìn thật kỹ xem điểm A có đặt ở vạch 0 hay không! Nếu điểm A ở vạch 2 và điểm B ở vạch 9 thì độ dài A B phải lấy 9 trừ 2 bằng 7 xăng-ti-mét nhé. Còn độ dài đường gấp khúc thì ta cộng tất cả các đoạn thẳng lại với nhau.',
+      ch6: 'Chủ đề 6: Ngày giờ, giờ phút và xem lịch tháng. Một ngày có 24 giờ. Kim ngắn màu đỏ chỉ giờ, kim dài màu xanh chỉ phút. Kim dài chỉ số 12 là giờ đúng, chỉ số 3 là 15 phút, chỉ số 6 là 30 phút. Muốn đổi giờ buổi chiều tối như 18 giờ, con lấy 18 trừ 12 bằng 6 giờ chiều! Còn xem lịch, một tuần có 7 ngày, nên thứ Hai tuần sau con cứ lấy ngày hôm nay cộng thêm 7 nhé!',
+      ch7: 'Chủ đề 7: Ôn tập Học kì 1 và chống bẫy toán lời văn! Con nhìn biểu đồ cột 3D: Lớp 2C trồng 38 cây, lớp 2C nhiều hơn lớp 2B là 19 cây. Đừng vội thấy chữ nhiều hơn mà làm phép cộng nhé! Vì 2C nhiều hơn 2B, nên 2B phải ít hơn 2C. Muốn tìm lớp 2B ta phải làm phép trừ: 38 trừ 19 bằng 19 cây! Ngoài ra, khi gặp bài tính nhanh, con hãy ghép các cặp số cộng lại tròn chục để tính thật nhanh nhé!'
+    };
+
+    function stopVoice() {
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      isSpeaking = false;
+      const b1 = document.getElementById('btnSpeakLesson');
+      if (b1) b1.textContent = '🔊 Nghe Giảng';
+    }
+
+    /* =========================================================================
+       3D ANIMATED VIDEO LECTURE ENGINE (SYNCED MOTION + SUBTITLES + VOICE)
+       ========================================================================= */
+    let videoPlaying = false, videoTimer = null, videoStepIdx = 0;
+    const LESSON_VIDEO_SCENES = {
+      ch1: [
+        { sub: 'Bước 1/4: Số 53 gồm 5 thanh chục (màu xanh) và 3 khối đơn vị (màu cam).', voice: 'Bước 1: Con nhìn số 53 trên bàn 3D nhé! Có 5 thanh chục màu xanh và 3 khối đơn vị màu cam.', action: () => { blockNumber = 53; updateCh1Panel(); lessonRotY = -0.25; } },
+        { sub: 'Bước 2/4: Số "Tám mươi tư" viết là 84 (8 thanh chục và 4 khối đơn vị).', voice: 'Bước 2: Số tám mươi tư viết là 84, gồm 8 thanh chục và 4 khối đơn vị.', action: () => { blockNumber = 84; updateCh1Panel(); lessonRotY = 0.15; } },
+        { sub: 'Bước 3/4: Số 90 gồm 9 chục và 0 đơn vị — không có khối cam rời nào!', voice: 'Bước 3: Số 90 gồm 9 chục và 0 đơn vị, nên con thấy không có khối màu cam nào ở bên phải!', action: () => { blockNumber = 90; updateCh1Panel(); lessonRotY = -0.15; } },
+        { sub: 'Bước 4/4: Số lớn nhất có hai chữ số là 99 (9 chục, 9 đơn vị). Số liền trước 99 là 98!', voice: 'Bước 4: Số lớn nhất có hai chữ số là 99, gồm 9 chục và 9 đơn vị. Số liền trước của 99 là 98 nhé!', action: () => { blockNumber = 99; updateCh1Panel(); lessonRotY = 0.1; } }
+      ],
+      ch2: [
+        { sub: 'Bước 1/3: Phép tính 9 + 5 → Khung 10 đang có 9 khối xanh, chỉ thiếu 1 khối!', voice: 'Bước 1: Tính 9 cộng 5. Khung 10 đang có 9 khối màu xanh, chỉ thiếu đúng 1 khối để đủ 10!', action: () => { ch2A = 9; ch2B = 5; updateCh2Panel(); lessonRotY = -0.2; } },
+        { sub: 'Bước 2/3: Tách 5 = 1 + 4 → Đưa 1 khối cam sang lấp đầy Khung 10, còn dư 4 → 10 + 4 = 14!', voice: 'Bước 2: Ta tách 5 thành 1 và 4. Đưa 1 khối cam sang lấp đầy Khung 10, còn dư 4 khối bên phải. 10 cộng 4 bằng 14!', action: () => { ch2A = 8; ch2B = 6; updateCh2Panel(); lessonRotY = 0.18; } },
+        { sub: 'Bước 3/3: Tương tự, 8 + 7 → Tách 7 = 2 + 5 → Ghép 8 + 2 = 10, còn dư 5 → 10 + 5 = 15!', voice: 'Bước 3: Tương tự, 8 cộng 7, ta tách 7 thành 2 và 5. Ghép 8 cộng 2 thành 10, cộng thêm 5 bằng 15!', action: () => { ch2A = 8; ch2B = 7; updateCh2Panel(); lessonRotY = -0.1; } }
+      ],
+      ch3: [
+        { sub: 'Bước 1/3: Đặt túi Đường lên đĩa trái → Chưa có quả cân nên đĩa trái nghiêng xuống!', voice: 'Bước 1: Ta đặt túi đường lên đĩa cân bên trái. Chưa có quả cân nên bên trái nặng hơn và nghiêng xuống!', action: () => { scaleLeftKg = 7; scaleRightWeights = []; updateCh3Panel(); lessonRotY = -0.2; } },
+        { sub: 'Bước 2/3: Đặt quả cân 5 kg lên đĩa phải → Bên trái vẫn nặng hơn một chút!', voice: 'Bước 2: Đặt quả cân 5 ki-lô-gam lên đĩa bên phải. Đòn cân đã nâng lên nhưng bên trái vẫn nặng hơn!', action: () => { scaleLeftKg = 7; scaleRightWeights = [5]; updateCh3Panel(); lessonRotY = 0.05; } },
+        { sub: 'Bước 3/3: Thêm quả cân 2 kg → Cân THĂNG BẰNG! Túi đường = 5 + 2 = 7 kg!', voice: 'Bước 3: Đặt thêm quả cân 2 ki-lô-gam nữa. Ôi tuyệt vời, cân đã thăng bằng! Vậy túi đường cân nặng 5 cộng 2 bằng 7 ki-lô-gam!', action: () => { scaleLeftKg = 7; scaleRightWeights = [5, 2]; updateCh3Panel(); lessonRotY = 0.2; } }
+      ],
+      ch4: [
+        { sub: 'Bước 1/3: Cộng có nhớ 47 + 39 → 7 + 9 = 16, viết 6, NHỚ 1 CHỤC (thanh đỏ)!', voice: 'Bước 1: Tính 47 cộng 39. Ở hàng đơn vị, 7 cộng 9 bằng 16, viết 6 và nhớ 1 thanh chục màu đỏ sang cột chục! Kết quả là 86.', action: () => { ch4A = 47; ch4B = 39; updateCh4Panel(); lessonRotY = -0.2; } },
+        { sub: 'Bước 2/3: Phép tính 67 + 13 → 7 + 3 = 10, viết 0, NHỚ 1 CHỤC → 80 tròn chục!', voice: 'Bước 2: Tính 67 cộng 13. 7 cộng 3 bằng 10, viết 0, nhớ 1 chục màu đỏ sang cột chục, được đúng 80 tròn chục!', action: () => { ch4A = 67; ch4B = 13; updateCh4Panel(); lessonRotY = 0.15; } },
+        { sub: 'Bước 3/3: Phép tính 25 + 36 → 5 + 6 = 11, viết 1, nhớ 1 chục → Kết quả bằng 61!', voice: 'Bước 3: Tính 25 cộng 36. 5 cộng 6 bằng 11, viết 1 nhớ 1 chục, kết quả bằng 61!', action: () => { ch4A = 25; ch4B = 36; updateCh4Panel(); lessonRotY = -0.1; } }
+      ],
+      ch5: [
+        { sub: 'Bước 1/3: Nếu điểm A ở vạch 0 cm và điểm B ở vạch 7 cm → AB dài đúng 7 cm.', voice: 'Bước 1: Khi điểm A đặt ngay vạch 0 và điểm B ở vạch 7, đoạn thẳng A B dài đúng 7 xăng-ti-mét.', action: () => { rulerStart = 0; rulerEnd = 7; updateCh5Panel(); lessonRotY = -0.2; } },
+        { sub: 'Bước 2/3: Cẩn thận BẪY Câu 21! Điểm A dịch sang vạch 2 cm, điểm B ở vạch 9 cm...', voice: 'Bước 2: Cẩn thận bẫy câu 21 nhé! Nếu điểm A đặt ở vạch 2 và điểm B ở vạch 9 thì con đừng đọc vội là 9 xăng-ti-mét!', action: () => { rulerStart = 2; rulerEnd = 9; updateCh5Panel(); lessonRotY = 0.12; } },
+        { sub: 'Bước 3/3: Đếm các ô xanh trên thước: 9 − 2 = 7 cm! Luôn lấy Vạch cuối − Vạch đầu!', voice: 'Bước 3: Con đếm các đoạn màu xanh trên thước 3D nhé: từ vạch 2 đến vạch 9 có đúng 7 đoạn. Vậy ta luôn lấy vạch cuối trừ vạch đầu: 9 trừ 2 bằng 7 xăng-ti-mét!', action: () => { rulerStart = 2; rulerEnd = 9; updateCh5Panel(); lessonRotY = -0.08; } }
+      ],
+      ch6: [
+        { sub: 'Bước 1/4: 7 giờ sáng — Kim ngắn (đỏ) chỉ 7, kim dài (xanh) chỉ đúng số 12!', voice: 'Bước 1: Lúc 7 giờ sáng, kim ngắn màu đỏ chỉ số 7, còn kim dài màu xanh chỉ thẳng số 12.', action: () => { clockHour = 7; clockMin = 0; updateCh6Panel(); lessonRotY = -0.15; } },
+        { sub: 'Bước 2/4: 3 giờ 15 phút (Câu 23) — Cả kim ngắn và kim dài đều chỉ số 3!', voice: 'Bước 2: Lúc 3 giờ 15 phút, kim ngắn chỉ số 3 và kim dài cũng chỉ số 3 nhé!', action: () => { clockHour = 3; clockMin = 15; updateCh6Panel(); lessonRotY = 0.15; } },
+        { sub: 'Bước 3/4: 4 giờ 30 phút (Câu 20) — Kim ngắn giữa 4 và 5, kim dài chỉ số 6!', voice: 'Bước 3: Lúc 4 giờ 30 phút, kim ngắn ở giữa số 4 và số 5, kim dài chỉ thẳng xuống số 6.', action: () => { clockHour = 4; clockMin = 30; updateCh6Panel(); lessonRotY = -0.1; } },
+        { sub: 'Bước 4/4: 18 giờ = 6 giờ chiều (18 − 12 = 6)! Đổi giờ chiều cứ trừ đi 12!', voice: 'Bước 4: 18 giờ còn gọi là 6 giờ chiều! Muốn đổi giờ chiều tối, con chỉ cần lấy số giờ trừ đi 12 nhé!', action: () => { clockHour = 6; clockMin = 0; updateCh6Panel(); lessonRotY = 0.1; } }
+      ],
+      ch7: [
+        { sub: 'Bước 1/2: Nhìn biểu đồ cột 3D: Cột lớp 2C (38 cây) cao hơn cột lớp 2B là 19 cây.', voice: 'Bước 1: Con nhìn hai cột 3D nhé! Cột lớp 2C trồng 38 cây, cao hơn cột lớp 2B là 19 cây.', action: () => { lessonRotY = -0.35; } },
+        { sub: 'Bước 2/2: Vì 2B thấp hơn (ít hơn) 2C nên tìm 2B ta phải TRỪ: 38 − 19 = 19 cây!', voice: 'Bước 2: Đừng mắc bẫy chữ nhiều hơn mà cộng nhé! Vì cột 2B thấp hơn cột 2C, nên tìm lớp 2B con phải làm phép trừ: 38 trừ 19 bằng 19 cây!', action: () => { lessonRotY = 0.25; } }
+      ]
+    };
+
+    function stopLessonVideo3D() {
+      videoPlaying = false;
+      if (videoTimer) { clearTimeout(videoTimer); videoTimer = null; }
+      stopVoice();
+      const btn = document.getElementById('btnPlayVideo3D');
+      if (btn) btn.textContent = '🎬 Phát Video Bài Giảng 3D';
+      const sub = document.getElementById('lessonSubtitle');
+      if (sub) sub.classList.remove('show');
+    }
+
+    function toggleLessonVideo3D() {
+      if (videoPlaying) { stopLessonVideo3D(); return; }
+      const scenes = LESSON_VIDEO_SCENES[currentLessonKey];
+      if (!scenes || !scenes.length) return;
+      videoPlaying = true;
+      videoStepIdx = 0;
+      const btn = document.getElementById('btnPlayVideo3D');
+      if (btn) btn.textContent = '⏹️ Dừng Video 3D';
+      runNextVideoScene();
+    }
+
+    function runNextVideoScene() {
+      if (!videoPlaying) return;
+      const scenes = LESSON_VIDEO_SCENES[currentLessonKey];
+      if (videoStepIdx >= scenes.length) {
+        stopLessonVideo3D();
+        return;
+      }
+      const sc = scenes[videoStepIdx];
+      sc.action();
+      const sub = document.getElementById('lessonSubtitle');
+      if (sub) { sub.textContent = '🎬 ' + sc.sub; sub.classList.add('show'); }
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(sc.voice);
+        u.lang = 'vi-VN'; u.rate = 0.94; u.pitch = 1.05;
+        const v = window.speechSynthesis.getVoices().find(x => x.lang && x.lang.toLowerCase().includes('vi'));
+        if (v) u.voice = v;
+        u.onend = () => { if (videoPlaying) { videoStepIdx++; videoTimer = setTimeout(runNextVideoScene, 850); } };
+        u.onerror = () => { if (videoPlaying) { videoStepIdx++; videoTimer = setTimeout(runNextVideoScene, 4200); } };
+        window.speechSynthesis.speak(u);
+      } else {
+        videoTimer = setTimeout(() => { videoStepIdx++; runNextVideoScene(); }, 4500);
+      }
+    }
+
+    /* =========================================================================
+       3D EXPLANATION JUMP FROM EXAM QUESTIONS
+       ========================================================================= */
+    let lastExamReturnQid = null;
+    function open3DExplanationForQuestion(qid, topic) {
+      lastExamReturnQid = qid;
+      const bar = document.getElementById('returnExamBar');
+      const msg = document.getElementById('returnExamMsg');
+      bar.classList.add('show');
+      const t = (topic || '').toLowerCase();
+
+      if (t.includes('đếm hình') || t.includes('tam giác') || t.includes('tứ giác') || qid.includes('e1_22') || qid.includes('e6_5') || qid.includes('e6_8') || qid.includes('e9_6') || qid.includes('e12_5') || qid.includes('e12_6') || qid.includes('e7_')) {
+        msg.textContent = '🧊 Đang mở Lò Đếm Hình 3D để giải thích trực quan cho câu bạn vừa chấm!';
+        switchTab('tab-shapes', document.querySelectorAll('.nav-btn')[1]);
+        let idx = 0;
+        if (qid.includes('e6_8') || qid.includes('e9_6') || qid.includes('e7_7') || qid.includes('e12_5')) idx = 5;
+        else if (qid.includes('e7_2') || qid.includes('e10_6') || qid.includes('e7_3') || qid.includes('e12_6')) idx = 1;
+        else if (qid.includes('e7_4') || qid.includes('e11_6')) idx = 2;
+        else if (qid.includes('e7_6')) idx = 3;
+        else if (qid.includes('e7_5') || qid.includes('e7_8') || qid.includes('e12_11')) idx = 4;
+        loadShapePreset(idx);
+        setTimeout(() => { autoPlayShapeDemo(); speakShapeGuide(); }, 350);
+      } else {
+        let ch = 'ch1';
+        if (t.includes('qua 10') || t.includes('bảng cộng') || t.includes('bảng trừ')) ch = 'ch2';
+        else if (t.includes('cân') || t.includes('kg') || t.includes('lít') || t.includes('đơn vị') || t.includes('dung tích') || t.includes('khối lượng')) ch = 'ch3';
+        else if (t.includes('đặt tính') || t.includes('có nhớ') || t.includes('so sánh biểu')) ch = 'ch4';
+        else if (t.includes('thước') || t.includes('đoạn thẳng') || t.includes('gấp khúc') || t.includes('thẳng hàng') || t.includes('độ dài')) ch = 'ch5';
+        else if (t.includes('đồng hồ') || t.includes('giờ') || t.includes('lịch') || t.includes('thời gian')) ch = 'ch6';
+        else if (t.includes('lời văn') || t.includes('nhiều hơn') || t.includes('ít hơn') || t.includes('tính nhanh')) ch = 'ch7';
+        msg.textContent = `🧊 Đang chạy Video Giải Thích 3D (${ch.toUpperCase()}) cho câu bạn vừa chấm!`;
+        switchTab('tab-3d', document.querySelectorAll('.nav-btn')[0]);
+        const idxMap = { ch1:0, ch2:1, ch3:2, ch4:3, ch5:4, ch6:5, ch7:6 };
+        selectLesson(ch, document.querySelectorAll('#lessonMenu .lesson-item')[idxMap[ch]]);
+        setTimeout(() => toggleLessonVideo3D(), 350);
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function returnToExamQuestion() {
+      stopLessonVideo3D();
+      stopVoice();
+      document.getElementById('returnExamBar').classList.remove('show');
+      switchTab('tab-exam', document.querySelectorAll('.nav-btn')[2]);
+      if (lastExamReturnQid) {
+        const el = document.getElementById('card_' + lastExamReturnQid);
+        if (el) setTimeout(() => el.scrollIntoView({ behavior: 'smooth', block: 'center' }), 100);
+      }
+    }
+
+    function speakText(text) {
+      if (!('speechSynthesis' in window)) {
+        alert('Trình duyệt của bạn chưa hỗ trợ đọc giọng nói. Hãy mở bằng Chrome hoặc Edge nhé!');
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = 'vi-VN';
+      utter.rate = 0.94;
+      utter.pitch = 1.05;
+      const voices = window.speechSynthesis.getVoices();
+      const viVoice = voices.find(v => v.lang && v.lang.toLowerCase().includes('vi'));
+      if (viVoice) utter.voice = viVoice;
+      isSpeaking = true;
+      utter.onend = () => { isSpeaking = false; const b1 = document.getElementById('btnSpeakLesson'); if (b1) b1.textContent = '🔊 Nghe Cô Giảng'; };
+      utter.onerror = () => { isSpeaking = false; const b1 = document.getElementById('btnSpeakLesson'); if (b1) b1.textContent = '🔊 Nghe Cô Giảng'; };
+      window.speechSynthesis.speak(utter);
+    }
+
+    function toggleSpeakLesson() {
+      if (isSpeaking) { stopVoice(); return; }
+      const b1 = document.getElementById('btnSpeakLesson');
+      if (b1) b1.textContent = '⏹️ Dừng Giảng';
+      speakText(LESSON_VOICE_SCRIPTS[currentLessonKey] || LESSON_VOICE_SCRIPTS.ch1);
+    }
+
+    function speakShapeGuide() {
+      const preset = SHAPE_PRESETS[currentShapeIdx];
+      const text = `Hướng dẫn đếm ${preset.name}. Bước 1: Con đánh số 1, 2, 3 vào từng mảnh nhỏ. Bước 2: Đếm các hình đơn chỉ gồm 1 mảnh. Bước 3: Ghép 2 mảnh liền nhau, rồi ghép 3 mảnh, và đừng quên cả hình to ngoài cùng nhé! Hình này có tất cả ${preset.triAnswer} hình tam giác và ${preset.quadAnswer} hình tứ giác. Con hãy bấm từng nút ở dưới để xem từng hình bay nổi lên nhé!`;
+      speakText(text);
+    }
+
+    /* =========================================================================
+       TAB 1: 7 CHỦ ĐỀ SGK TOÁN 2 TẬP 1 (KẾT NỐI TRI THỨC) — 3D INTERACTIVE
+       ========================================================================= */
+    let currentLessonKey = 'ch1';
+    let lessonRotX = 0.28, lessonRotY = -0.18, lessonDragging = false, lessonLX = 0, lessonLY = 0;
+    // Dynamic states for all 7 chapters
+    let blockNumber = 53;
+    let ch2A = 9, ch2B = 5; // 9 + 5 = 14 (tách 5 = 1 + 4 -> 10 + 4)
+    let scaleLeftKg = 7, scaleRightWeights = [5, 2];
+    let ch4A = 47, ch4B = 39; // 47 + 39 = 86 (có nhớ!)
+    let rulerStart = 2, rulerEnd = 9;
+    let clockHour = 4, clockMin = 30;
+
+    function resizeLessonCanvas() {
+      const c = document.getElementById('lessonCanvas');
+      const w = document.getElementById('lessonViewportWrap');
+      if (!w.clientWidth) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      c.width = w.clientWidth * dpr;
+      c.height = w.clientHeight * dpr;
+    }
+
+    function initLessonUI() {
+      const c = document.getElementById('lessonCanvas');
+      c.addEventListener('pointerdown', e => { lessonDragging = true; lessonLX = e.clientX; lessonLY = e.clientY; });
+      window.addEventListener('pointerup', () => { lessonDragging = false; });
+      window.addEventListener('pointermove', e => {
+        if (!lessonDragging) return;
+        lessonRotY += (e.clientX - lessonLX) * 0.008;
+        lessonRotX = Math.max(-0.3, Math.min(1.25, lessonRotX + (e.clientY - lessonLY) * 0.008));
+        lessonLX = e.clientX; lessonLY = e.clientY;
+      });
+      resizeLessonCanvas();
+      selectLesson('ch1', document.querySelector('#lessonMenu .lesson-item'));
+      requestAnimationFrame(drawLessonLoop);
+    }
+
+    function lessonResetView() { lessonRotX = 0.28; lessonRotY = -0.18; }
+
+    function selectLesson(key, btnEl) {
+      stopLessonVideo3D();
+      stopVoice();
+      currentLessonKey = key;
+      document.querySelectorAll('#lessonMenu .lesson-item').forEach(b => b.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+      lessonResetView();
+
+      if (key === 'ch1') {
+        document.getElementById('lessonTitle').textContent = '🧱 Chủ đề 1: Ôn tập số đến 100, Tia số & Thành phần';
+        updateCh1Panel();
+        document.getElementById('lessonNotesCard').innerHTML = `<h3 style="font-size:15px; font-weight:800; color:var(--primary-dark); margin-bottom:6px;">📖 SGK Chủ đề 1 (Bài 1–6)</h3><ul style="padding-left:18px; font-size:13.5px; display:flex; flex-direction:column; gap:5px;"><li><b>Cấu tạo số:</b> Thanh xanh = 1 chục, Khối cam = 1 đơn vị.</li><li><b>Tia số:</b> Số liền trước bớt 1, số liền sau thêm 1.</li><li><b>Phép cộng:</b> Số hạng + Số hạng = <b>Tổng</b>.</li><li><b>Phép trừ:</b> <b>Số bị trừ</b> − <b>Số trừ</b> = <b>Hiệu</b>.</li></ul>`;
+        renderMiniQuiz('Số liền trước của số 70 là số nào?', ['71', '69', '68', '60'], 1, 'Số liền trước của một số thì bớt đi 1 đơn vị: 70 − 1 = 69.');
+      } else if (key === 'ch2') {
+        document.getElementById('lessonTitle').textContent = '🔟 Chủ đề 2: Phép Cộng, Trừ Qua 10 (Phạm Vi 20)';
+        updateCh2Panel();
+        document.getElementById('lessonNotesCard').innerHTML = `<h3 style="font-size:15px; font-weight:800; color:var(--primary-dark); margin-bottom:6px;">📖 SGK Chủ đề 2 (Bài 7–13)</h3><ul style="padding-left:18px; font-size:13.5px; display:flex; flex-direction:column; gap:5px;"><li><b>Mẹo Cộng qua 10 (Tách số cho đủ 10):</b> Ví dụ <code>9 + 5</code> → Tách <code>5 = 1 + 4</code> → Ghép <code>9 + 1 = 10</code>, rồi <code>10 + 4 = 14</code>!</li><li><b>Mẹo Trừ qua 10:</b> Ví dụ <code>13 − 5</code> → Tách <code>5 = 3 + 2</code> → <code>13 − 3 = 10</code>, rồi <code>10 − 2 = 8</code>!</li><li>Nhìn <b>Khung 10 (Ten-frame) 3D</b>: Khối cam nhảy sang lấp đầy khung xanh thành tròn 10!</li></ul>`;
+        renderMiniQuiz('Tính nhẩm bằng cách tách số: 8 + 7 = ?', ['14', '15', '16', '13'], 1, 'Tách 7 = 2 + 5 → Ghép 8 + 2 = 10, rồi 10 + 5 = 15!');
+      } else if (key === 'ch3') {
+        document.getElementById('lessonTitle').textContent = '⚖️ Chủ đề 3: Ki-lô-gam (kg) & Lít (l)';
+        updateCh3Panel();
+        document.getElementById('lessonNotesCard').innerHTML = `<h3 style="font-size:15px; font-weight:800; color:var(--primary-dark); margin-bottom:6px;">📖 SGK Chủ đề 3 (Bài 14–16)</h3><ul style="padding-left:18px; font-size:13.5px; display:flex; flex-direction:column; gap:5px;"><li><b>Ki-lô-gam (kg):</b> Đo khối lượng (nặng hay nhẹ). Cân thăng bằng thì 2 đĩa nặng bằng nhau.</li><li><b>Lít (l):</b> Đo dung tích (lượng nước, sữa trong can/bình).</li><li><b>⚠️ Bẫy Câu 8:</b> <code>24kg + 5kg + 26kg = ... kg</code> → Chỉ điền số <b>55</b>!</li></ul>`;
+        renderMiniQuiz('Bình nước chứa được 2 lít. Đơn vị lít dùng để đo đại lượng nào?', ['Khối lượng', 'Dung tích', 'Độ dài', 'Thời gian'], 1, 'Đơn vị lít (l) dùng để đo dung tích chất lỏng.');
+      } else if (key === 'ch4') {
+        document.getElementById('lessonTitle').textContent = '➕ Chủ đề 4: Phép Cộng, Trừ Có Nhớ (Phạm Vi 100)';
+        updateCh4Panel();
+        document.getElementById('lessonNotesCard').innerHTML = `<h3 style="font-size:15px; font-weight:800; color:var(--primary-dark); margin-bottom:6px;">📖 SGK Chủ đề 4 (Bài 17–24)</h3><ul style="padding-left:18px; font-size:13.5px; display:flex; flex-direction:column; gap:5px;"><li><b>Bước 1:</b> Đặt tính thẳng hàng (Chục thẳng Chục, Đơn vị thẳng Đơn vị).</li><li><b>Bước 2:</b> Tính từ <b>phải sang trái</b> (hàng đơn vị trước).</li><li><b>Cộng có nhớ:</b> Khi tổng hàng đơn vị ≥ 10 (ví dụ <code>7 + 9 = 16</code>), viết <b>6</b>, <b>nhớ 1 chục</b> sang cột Chục!</li><li><b>Trừ có nhớ:</b> Ví dụ <code>90 − 34</code>: 0 không trừ được 4, lấy <code>10 − 4 = 6</code>, viết 6, <b>nhớ 1</b> sang 3 thành 4, <code>9 − 4 = 5</code> → 56!</li></ul>`;
+        renderMiniQuiz('Kết quả của phép tính 90 − 34 là:', ['64', '56', '66', '54'], 1, '10 trừ 4 bằng 6 viết 6 nhớ 1; 3 thêm 1 bằng 4, 9 trừ 4 bằng 5 → 56!');
+      } else if (key === 'ch5') {
+        document.getElementById('lessonTitle').textContent = '📏 Chủ đề 5: Hình Phẳng, Thước cm & Đường Gấp Khúc';
+        updateCh5Panel();
+        document.getElementById('lessonNotesCard').innerHTML = `<h3 style="font-size:15px; font-weight:800; color:var(--primary-dark); margin-bottom:6px;">📖 SGK Chủ đề 5 (Bài 25–28)</h3><ul style="padding-left:18px; font-size:13.5px; display:flex; flex-direction:column; gap:5px;"><li><b>Ba điểm thẳng hàng:</b> Cùng nằm trên 1 đường thẳng (dùng thước kẻ kiểm tra).</li><li><b>Đo đoạn thẳng AB (Câu 21):</b> A ở vạch 2, B ở vạch 9 → <code>9 − 2 = 7 cm</code>.</li><li><b>Đường gấp khúc:</b> Độ dài = tổng độ dài các đoạn thẳng (<code>12 + 15 + 20 = 47 cm</code>).</li><li><b>Đếm hình tứ giác/tam giác:</b> Bấm tab <b>🔺 Lò Đếm Hình 3D</b> ở trên để luyện chi tiết!</li></ul>`;
+        renderMiniQuiz('Đường gấp khúc ABCD có AB = 12cm, BC = 15cm, CD = 20cm. Độ dài ABCD là:', ['47 cm', '37 cm', '35 cm', '27 cm'], 0, 'Độ dài đường gấp khúc = 12 + 15 + 20 = 47 cm.');
+      } else if (key === 'ch6') {
+        document.getElementById('lessonTitle').textContent = '⏰ Chủ đề 6: Ngày – Giờ, Giờ – Phút & Lịch Tháng';
+        updateCh6Panel();
+        document.getElementById('lessonNotesCard').innerHTML = `<h3 style="font-size:15px; font-weight:800; color:var(--primary-dark); margin-bottom:6px;">📖 SGK Chủ đề 6 (Bài 29–31)</h3><ul style="padding-left:18px; font-size:13.5px; display:flex; flex-direction:column; gap:5px;"><li><b>1 ngày có 24 giờ</b> (từ 0 giờ đêm đến 24 giờ đêm hôm sau).</li><li><b>Đổi giờ chiều/tối:</b> Lấy giờ 24h <b>trừ 12</b> (18h = 6h chiều, 20h = 8h tối).</li><li><b>Kim phút:</b> chỉ 12 = giờ đúng, chỉ 3 = 15 phút, chỉ 6 = 30 phút.</li><li><b>Lịch tháng:</b> 1 tuần có <b>7 ngày</b> → Thứ Hai tuần sau = hôm nay <b>+ 7</b>.</li></ul>`;
+        renderMiniQuiz('18 giờ còn được gọi là mấy giờ chiều?', ['4 giờ chiều', '5 giờ chiều', '6 giờ chiều', '7 giờ chiều'], 2, '18 − 12 = 6 → 6 giờ chiều.');
+      } else if (key === 'ch7') {
+        document.getElementById('lessonTitle').textContent = '🏆 Chủ đề 7: Ôn Tập HK1 — Bẫy Lời Văn & Tính Nhanh';
+        document.getElementById('lessonHud').textContent = 'Cột 3D: Lớp 2C (38 cây) nhiều hơn Lớp 2B (19 cây)';
+        document.getElementById('lessonInteractiveControls').innerHTML = `<div style="font-size:13.5px; font-weight:700;"><b>Bẫy hay sai nhất HK1:</b> "Lớp 2C trồng 38 cây. Lớp 2C <b>nhiều hơn</b> lớp 2B 19 cây. Hỏi lớp 2B?"<br>👉 Nhìn cột 3D: Cột 2B thấp hơn (ít hơn) cột 2C → Làm phép <b>TRỪ</b>: <code>38 − 19 = 19 cây</code>!</div>`;
+        document.getElementById('lessonNotesCard').innerHTML = `<h3 style="font-size:15px; font-weight:800; color:var(--primary-dark); margin-bottom:6px;">📖 SGK Chủ đề 7 (Bài 32–35)</h3><ul style="padding-left:18px; font-size:13.5px; display:flex; flex-direction:column; gap:5px;"><li><b>Mẹo giải toán nhiều hơn / ít hơn:</b> Xác định xem đề hỏi <i>người có nhiều hơn</i> (Cộng) hay <i>người có ít hơn</i> (Trừ).</li><li><b>Mẹo Tính nhanh:</b> Ghép các cặp cộng lại tròn chục (<code>1+9=10, 2+8=10, 12+38=50</code>) hoặc trừ cho tròn chục (<code>48−8=40</code>)!</li></ul>`;
+        renderMiniQuiz('Tính nhanh: 12 + 23 + 27 + 38 = ?', ['90', '100', '110', '80'], 1, 'Ghép cặp: (12 + 38) + (23 + 27) = 50 + 50 = 100!');
+      }
+    }
+
+    function updateCh1Panel() {
+      const t = Math.floor(blockNumber / 10), o = blockNumber % 10;
+      document.getElementById('lessonHud').textContent = `Số ${blockNumber} = ${t} chục + ${o} đơn vị | Liền trước: ${blockNumber-1}, Liền sau: ${blockNumber+1}`;
+      document.getElementById('lessonInteractiveControls').innerHTML = `
+        <div class="slider-row"><span>Chọn số (10–99):</span><input type="range" min="10" max="99" value="${blockNumber}" oninput="blockNumber=+this.value; updateCh1Panel();" /><b style="color:var(--primary); font-size:18px;">${blockNumber}</b></div>
+        <div style="font-size:13.5px; font-weight:700; margin-bottom:8px;">Số liền trước: <b>${blockNumber-1}</b> ← <b>${blockNumber}</b> → Số liền sau: <b>${blockNumber+1}</b></div>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button class="btn btn-outline btn-sm" onclick="blockNumber=53; updateCh1Panel();">53 (Câu 1)</button>
+          <button class="btn btn-outline btn-sm" onclick="blockNumber=84; updateCh1Panel();">84 (Câu 2)</button>
+          <button class="btn btn-outline btn-sm" onclick="blockNumber=90; updateCh1Panel();">90 (Đề 2)</button>
+          <button class="btn btn-outline btn-sm" onclick="blockNumber=99; updateCh1Panel();">99 (Lớn nhất 2 chữ số)</button>
+        </div>`;
+    }
+
+    function updateCh2Panel() {
+      const need = 10 - ch2A, rem = ch2B - need, sum = ch2A + ch2B;
+      document.getElementById('lessonHud').textContent = `Khung 10 3D: ${ch2A} + ${ch2B} = (${ch2A} + ${need}) + ${rem} = 10 + ${rem} = ${sum}`;
+      document.getElementById('lessonInteractiveControls').innerHTML = `
+        <div style="font-size:14px; font-weight:800; margin-bottom:8px; color:var(--primary-dark);">
+          Tách số qua 10: <code>${ch2A} + ${ch2B}</code> → Tách <code>${ch2B} = ${need} + ${rem}</code> → <code>(${ch2A} + ${need}) + ${rem} = 10 + ${rem} = ${sum}</code>
+        </div>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button class="btn btn-primary btn-sm" onclick="ch2A=9; ch2B=5; updateCh2Panel();">9 + 5 = 14</button>
+          <button class="btn btn-outline btn-sm" onclick="ch2A=8; ch2B=6; updateCh2Panel();">8 + 6 = 14</button>
+          <button class="btn btn-outline btn-sm" onclick="ch2A=7; ch2B=5; updateCh2Panel();">7 + 5 = 12</button>
+          <button class="btn btn-outline btn-sm" onclick="ch2A=8; ch2B=7; updateCh2Panel();">8 + 7 = 15</button>
+          <button class="btn btn-outline btn-sm" onclick="ch2A=6; ch2B=7; updateCh2Panel();">6 + 7 = 13</button>
+        </div>`;
+    }
+
+    function updateCh3Panel() {
+      const rSum = scaleRightWeights.reduce((a, b) => a + b, 0);
+      document.getElementById('lessonHud').textContent = rSum === scaleLeftKg ? '⚖️ Cân THĂNG BẰNG!' : (rSum > scaleLeftKg ? '↘️ Bên phải nặng hơn' : '↙️ Bên trái nặng hơn');
+      document.getElementById('lessonInteractiveControls').innerHTML = `
+        <div style="font-size:13.5px; font-weight:700; margin-bottom:8px;">Túi Đường: <b>${scaleLeftKg} kg</b> | Đĩa phải: <b>${scaleRightWeights.join(' + ') || 0} = ${rSum} kg</b> ${rSum===scaleLeftKg?'<span style="color:#059669">✅ BẰNG NHAU!</span>':''}</div>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button class="btn btn-primary btn-sm" onclick="scaleLeftKg=7; scaleRightWeights=[5,2]; updateCh3Panel();">Câu 19 (5+2)</button>
+          <button class="btn btn-outline btn-sm" onclick="scaleRightWeights.push(1); updateCh3Panel();">+1 kg</button>
+          <button class="btn btn-outline btn-sm" onclick="scaleRightWeights.push(2); updateCh3Panel();">+2 kg</button>
+          <button class="btn btn-outline btn-sm" onclick="scaleRightWeights=[]; updateCh3Panel();">Bỏ hết</button>
+        </div>`;
+    }
+
+    function updateCh4Panel() {
+      const sum = ch4A + ch4B;
+      const oA = ch4A % 10, oB = ch4B % 10, oSum = oA + oB;
+      const carry = Math.floor(oSum / 10);
+      document.getElementById('lessonHud').textContent = `Đặt tính 3D: ${ch4A} + ${ch4B} = ${sum} (${oA}+${oB}=${oSum}, viết ${oSum%10} nhớ ${carry})`;
+      document.getElementById('lessonInteractiveControls').innerHTML = `
+        <div style="font-size:14px; font-weight:800; margin-bottom:8px;">
+          <code>${ch4A} + ${ch4B} = ${sum}</code> → Hàng đơn vị: <code>${oA} + ${oB} = ${oSum}</code> (viết <b>${oSum%10}</b>, <span style="color:#dc2626">nhớ ${carry} chục</span> sang cột Chục!)
+        </div>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button class="btn btn-primary btn-sm" onclick="ch4A=47; ch4B=39; updateCh4Panel();">47 + 39 (Đề 2)</button>
+          <button class="btn btn-outline btn-sm" onclick="ch4A=67; ch4B=13; updateCh4Panel();">67 + 13 (Đề 2)</button>
+          <button class="btn btn-outline btn-sm" onclick="ch4A=25; ch4B=36; updateCh4Panel();">25 + 36 (Đề 1)</button>
+          <button class="btn btn-outline btn-sm" onclick="ch4A=38; ch4B=27; updateCh4Panel();">38 + 27</button>
+        </div>`;
+    }
+
+    function updateCh5Panel() {
+      document.getElementById('lessonHud').textContent = `📏 A = ${rulerStart}cm, B = ${rulerEnd}cm → AB = ${rulerEnd - rulerStart} cm`;
+      document.getElementById('lessonInteractiveControls').innerHTML = `
+        <div class="slider-row"><span>Điểm A (${rulerStart} cm):</span><input type="range" min="0" max="5" value="${rulerStart}" oninput="rulerStart=+this.value; if(rulerEnd<=rulerStart) rulerEnd=rulerStart+1; updateCh5Panel();" /></div>
+        <div class="slider-row"><span>Điểm B (${rulerEnd} cm):</span><input type="range" min="2" max="10" value="${rulerEnd}" oninput="rulerEnd=+this.value; if(rulerStart>=rulerEnd) rulerStart=rulerEnd-1; updateCh5Panel();" /></div>
+        <div style="font-weight:800; color:#059669; font-size:14px;">✅ Độ dài AB = ${rulerEnd} − ${rulerStart} = ${rulerEnd - rulerStart} cm</div>`;
+    }
+
+    function updateCh6Panel() {
+      const pm = clockHour === 12 ? 12 : clockHour + 12;
+      document.getElementById('lessonHud').textContent = `⏰ ${clockHour} giờ ${clockMin < 10 ? '0' + clockMin : clockMin} phút (${pm} giờ chiều/tối)`;
+      document.getElementById('lessonInteractiveControls').innerHTML = `
+        <div style="font-size:14px; font-weight:800; margin-bottom:8px;">Đồng hồ chỉ: <span style="color:var(--primary)">${clockHour} giờ ${clockMin===0?'đúng':clockMin+' phút'}</span> (Chiều/tối: <b>${pm} giờ</b>)</div>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button class="btn btn-primary btn-sm" onclick="clockHour=7; clockMin=0; updateCh6Panel();">7:00</button>
+          <button class="btn btn-primary btn-sm" onclick="clockHour=4; clockMin=30; updateCh6Panel();">4:30</button>
+          <button class="btn btn-primary btn-sm" onclick="clockHour=3; clockMin=15; updateCh6Panel();">3:15</button>
+          <button class="btn btn-warning btn-sm" onclick="clockHour=6; clockMin=0; updateCh6Panel();">18h = 6h chiều</button>
+        </div>`;
+    }
+
+    function renderMiniQuiz(question, opts, correctIdx, explanation) {
+      const card = document.getElementById('lessonMiniQuizCard');
+      card.innerHTML = `<h3 style="font-size:15px; font-weight:800; color:#059669; margin-bottom:6px;">⚡ Kiểm Tra Nhanh Hiểu Bài</h3><p style="font-size:13.5px; font-weight:700; margin-bottom:8px;">${question}</p><div style="display:flex; flex-direction:column; gap:6px;" id="miniOpts"></div><div id="miniFb"></div>`;
+      const wrap = card.querySelector('#miniOpts');
+      opts.forEach((opt, i) => {
+        const b = document.createElement('button');
+        b.className = 'opt-btn';
+        b.innerHTML = `<span class="opt-letter">${String.fromCharCode(65 + i)}</span><span>${opt}</span>`;
+        b.onclick = () => {
+          const fb = card.querySelector('#miniFb');
+          if (i === correctIdx) { b.classList.add('opt-correct'); addStars(2); fb.innerHTML = `<div class="explain-box ok"><b>✅ Chính xác! (+2 ⭐)</b> ${explanation}</div>`; }
+          else { b.classList.add('opt-wrong'); fb.innerHTML = `<div class="explain-box"><b>❌ Chưa đúng! Chọn lại nhé:</b> ${explanation}</div>`; }
+        };
+        wrap.appendChild(b);
+      });
+    }
+
+    function drawLessonLoop() {
+      requestAnimationFrame(drawLessonLoop);
+      if (!document.getElementById('tab-3d').classList.contains('active')) return;
+      const c = document.getElementById('lessonCanvas');
+      const ctx = c.getContext('2d');
+      const W = c.width, H = c.height;
+      if (!W || !H) return;
+      ctx.clearRect(0, 0, W, H);
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      ctx.save(); ctx.scale(dpr, dpr);
+      const cw = W / dpr, ch = H / dpr;
+      const cx = cw / 2, cy = ch / 2 + 16;
+      const scale = Math.min(cw, ch) * 0.16;
+      const faces = [];
+
+      if (currentLessonKey === 'ch1') {
+        // Draw table FIRST so blocks never clip into it
+        const tbl = []; drawBox3D(tbl, 0, -1.35, 0, 7.2, 0.22, 3.0, '#cbd5e1', lessonRotX, lessonRotY, cx, cy, scale); renderFaces(ctx, tbl);
+        const tens = Math.floor(blockNumber / 10), ones = blockNumber % 10;
+        for (let i = 0; i < tens; i++) drawBox3D(faces, -3.0 + i * 0.44, -0.1, -0.1, 0.3, 2.1, 0.3, '#3b82f6', lessonRotX, lessonRotY, cx, cy, scale);
+        for (let j = 0; j < ones; j++) drawBox3D(faces, 1.45 + (j % 3) * 0.44, -1.0 + Math.floor(j / 3) * 0.38, 0.2, 0.32, 0.32, 0.32, '#f97316', lessonRotX, lessonRotY, cx, cy, scale);
+        renderFaces(ctx, faces);
+      } else if (currentLessonKey === 'ch2') {
+        // Draw bases FIRST, then cubes cleanly on top
+        const bases = [];
+        drawBox3D(bases, -1.4, -0.95, 0, 3.3, 0.2, 1.7, '#cbd5e1', lessonRotX, lessonRotY, cx, cy, scale, 'Khung 10 (Tròn chục)');
+        drawBox3D(bases, 2.1, -0.95, 0, 2.5, 0.2, 1.7, '#e2e8f0', lessonRotX, lessonRotY, cx, cy, scale, `Còn dư: ${ch2A+ch2B-10}`);
+        renderFaces(ctx, bases);
+        const need = 10 - ch2A, rem = ch2B - need;
+        for (let i = 0; i < 10; i++) {
+          const col = i % 5, row = Math.floor(i / 5);
+          const color = i < ch2A ? '#3b82f6' : '#f97316';
+          drawBox3D(faces, -2.6 + col * 0.6, -0.45, -0.35 + row * 0.7, 0.44, 0.55, 0.44, color, lessonRotX, lessonRotY, cx, cy, scale);
+        }
+        for (let j = 0; j < rem; j++) {
+          const col = j % 4, row = Math.floor(j / 4);
+          drawBox3D(faces, 1.2 + col * 0.58, -0.45, -0.35 + row * 0.7, 0.44, 0.55, 0.44, '#fb923c', lessonRotX, lessonRotY, cx, cy, scale);
+        }
+        renderFaces(ctx, faces);
+      } else if (currentLessonKey === 'ch3') {
+        const rSum = scaleRightWeights.reduce((a, b) => a + b, 0);
+        const tilt = Math.max(-0.38, Math.min(0.38, (scaleLeftKg - rSum) * 0.12));
+        const stand = [];
+        drawBox3D(stand, 0, -1.25, 0, 1.6, 0.28, 1.2, '#2563eb', lessonRotX, lessonRotY, cx, cy, scale);
+        drawBox3D(stand, 0, -0.4, 0, 0.34, 1.45, 0.34, '#3b82f6', lessonRotX, lessonRotY, cx, cy, scale);
+        drawBox3D(stand, 0, 0.35, 0, 4.8, 0.16, 0.24, '#1e40af', lessonRotX, lessonRotY, cx, cy, scale);
+        renderFaces(ctx, stand);
+        drawBox3D(faces, -2.0, 0.5 - tilt, 0, 1.5, 0.16, 1.2, '#f97316', lessonRotX, lessonRotY, cx, cy, scale);
+        drawBox3D(faces, -2.0, 1.18 - tilt, 0, 1.0, 1.05, 0.85, '#fef3c7', lessonRotX, lessonRotY, cx, cy, scale, 'Đường 7kg');
+        drawBox3D(faces, 2.0, 0.5 + tilt, 0, 1.5, 0.16, 1.2, '#f97316', lessonRotX, lessonRotY, cx, cy, scale);
+        scaleRightWeights.slice(0, 3).forEach((w, i) => {
+          const h = 0.45 + w * 0.12;
+          drawBox3D(faces, 1.65 + i * 0.55, 0.6 + tilt + h / 2, 0, 0.42, h, 0.42, '#475569', lessonRotX, lessonRotY, cx, cy, scale, w + 'kg');
+        });
+        renderFaces(ctx, faces);
+      } else if (currentLessonKey === 'ch4') {
+        const tbl = []; drawBox3D(tbl, 0, -1.35, 0, 6.8, 0.22, 2.6, '#cbd5e1', lessonRotX, lessonRotY, cx, cy, scale); renderFaces(ctx, tbl);
+        const sum = ch4A + ch4B;
+        const tens = Math.floor(sum / 10), ones = sum % 10;
+        for (let i = 0; i < tens; i++) {
+          const isCarried = i === tens - 1 && ((ch4A % 10) + (ch4B % 10) >= 10);
+          drawBox3D(faces, -2.8 + i * 0.45, -0.1, 0, 0.32, 2.1, 0.32, isCarried ? '#ef4444' : '#3b82f6', lessonRotX, lessonRotY, cx, cy, scale, isCarried ? 'Nhớ +1 chục!' : '');
+        }
+        for (let j = 0; j < ones; j++) drawBox3D(faces, 1.6 + (j % 3) * 0.44, -1.0 + Math.floor(j / 3) * 0.38, 0.1, 0.32, 0.32, 0.32, '#10b981', lessonRotX, lessonRotY, cx, cy, scale);
+        renderFaces(ctx, faces);
+      } else if (currentLessonKey === 'ch5') {
+        const rBody = []; drawBox3D(rBody, 0, -0.65, 0, 6.4, 0.26, 1.1, '#fde68a', lessonRotX, lessonRotY, cx, cy, scale); renderFaces(ctx, rBody);
+        for (let i = rulerStart; i < rulerEnd; i++) {
+          const x = -2.8 + (i + 0.5) * 0.56;
+          drawBox3D(faces, x, -0.1, 0, 0.5, 0.24, 0.35, i % 2 === 0 ? '#10b981' : '#34d399', lessonRotX, lessonRotY, cx, cy, scale);
+        }
+        const ax = -2.8 + rulerStart * 0.56, bx = -2.8 + rulerEnd * 0.56;
+        drawBox3D(faces, (ax + bx) / 2, 0.5, 0, bx - ax, 0.14, 0.14, '#2563eb', lessonRotX, lessonRotY, cx, cy, scale, `AB = ${rulerEnd - rulerStart} cm`);
+        renderFaces(ctx, faces);
+      } else if (currentLessonKey === 'ch6') {
+        const r = Math.min(cw, ch) * 0.35;
+        const dx = Math.sin(lessonRotY) * 10, dy = Math.sin(lessonRotX) * 6;
+        ctx.fillStyle = '#1d4ed8'; ctx.beginPath(); ctx.arc(cx - dx, cy - 10 + dy, r + 10, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#fff'; ctx.strokeStyle = '#2563eb'; ctx.lineWidth = 6;
+        ctx.beginPath(); ctx.arc(cx, cy - 10, r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#0f172a'; ctx.font = 'bold 16px Segoe UI'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        for (let i = 1; i <= 12; i++) {
+          const a = (i * 30 - 90) * Math.PI / 180;
+          ctx.fillText(String(i), cx + Math.cos(a) * (r * 0.8), cy - 10 + Math.sin(a) * (r * 0.8));
+        }
+        const mA = (clockMin * 6 - 90) * Math.PI / 180;
+        const hA = (((clockHour % 12) + clockMin / 60) * 30 - 90) * Math.PI / 180;
+        ctx.strokeStyle = '#0284c7'; ctx.lineWidth = 5; ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(cx, cy - 10); ctx.lineTo(cx + Math.cos(mA) * r * 0.68, cy - 10 + Math.sin(mA) * r * 0.68); ctx.stroke();
+        ctx.strokeStyle = '#dc2626'; ctx.lineWidth = 7;
+        ctx.beginPath(); ctx.moveTo(cx, cy - 10); ctx.lineTo(cx + Math.cos(hA) * r * 0.46, cy - 10 + Math.sin(hA) * r * 0.46); ctx.stroke();
+        ctx.fillStyle = '#f59e0b'; ctx.beginPath(); ctx.arc(cx, cy - 10, 7, 0, Math.PI * 2); ctx.fill();
+      } else if (currentLessonKey === 'ch7') {
+        const tbl = []; drawBox3D(tbl, 0, -1.45, 0, 5.6, 0.2, 2.2, '#cbd5e1', lessonRotX, lessonRotY, cx, cy, scale); renderFaces(ctx, tbl);
+        drawBox3D(faces, -1.35, 0.05, 0, 1.25, 2.75, 1.0, '#4f46e5', lessonRotX, lessonRotY, cx, cy, scale, '2C: 38 cây');
+        drawBox3D(faces, 1.35, -0.65, 0, 1.25, 1.35, 1.0, '#10b981', lessonRotX, lessonRotY, cx, cy, scale, '2B: 19 cây');
+        drawBox3D(faces, 1.35, 0.75, 0, 1.25, 1.35, 1.0, '#fbbf24', lessonRotX, lessonRotY, cx, cy, scale, 'Ít hơn 19');
+        renderFaces(ctx, faces);
+      }
+      ctx.restore();
+    }
+
+    /* =========================================================================
+       TAB 2: 3D SHAPE COUNTING LAB
+       ========================================================================= */
+    const SHAPE_PRESETS = [
+      {
+        id: 'cau22', name: 'Hình 1: Câu 22 (Đề Ôn Thêm)', triAnswer: 2, quadAnswer: 4,
+        pieces: [
+          { id: 1, color: '#f43f5e', label: '1', pts: [[-2.5, -1.1], [0.2, -1.1], [-1.1, 1.2]], center: [-1.1, -0.3] },
+          { id: 2, color: '#f59e0b', label: '2', pts: [[-1.1, 1.2], [0.2, -1.1], [0.4, 1.2]], center: [-0.15, 0.45] },
+          { id: 3, color: '#0ea5e9', label: '3', pts: [[0.4, 1.2], [0.2, -1.1], [1.6, -1.1], [2.9, 1.2]], center: [1.3, 0.05] }
+        ],
+        combos: [
+          { ids: [1], type: 'tri', title: 'Mảnh (1)', desc: 'Mảnh (1) có 3 cạnh → 1 Hình Tam Giác!' },
+          { ids: [2], type: 'tri', title: 'Mảnh (2)', desc: 'Mảnh (2) có 3 cạnh → 1 Hình Tam Giác!' },
+          { ids: [3], type: 'quad', title: 'Mảnh (3)', desc: 'Mảnh (3) có 4 cạnh → 1 Hình Tứ Giác!' },
+          { ids: [1, 2], type: 'quad', title: 'Ghép (1+2)', desc: 'Ghép (1+2) có 4 cạnh → 1 Hình Tứ Giác!' },
+          { ids: [2, 3], type: 'quad', title: 'Ghép (2+3)', desc: 'Ghép (2+3) có 4 cạnh → 1 Hình Tứ Giác!' },
+          { ids: [1, 2, 3], type: 'quad', title: 'Cả hình (1+2+3)', desc: 'Ghép cả 3 mảnh → 1 Hình Tứ Giác lớn!' }
+        ]
+      },
+      {
+        id: 'tri3', name: 'Hình 2: Tam giác chia 3', triAnswer: 6, quadAnswer: 0,
+        pieces: [
+          { id: 1, color: '#ec4899', label: '1', pts: [[-2.5, -1.2], [-0.85, -1.2], [0, 1.45]], center: [-1.1, -0.35] },
+          { id: 2, color: '#8b5cf6', label: '2', pts: [[-0.85, -1.2], [0.85, -1.2], [0, 1.45]], center: [0, -0.35] },
+          { id: 3, color: '#06b6d4', label: '3', pts: [[0.85, -1.2], [2.5, -1.2], [0, 1.45]], center: [1.1, -0.35] }
+        ],
+        combos: [
+          { ids: [1], type: 'tri', title: 'Mảnh (1)', desc: 'Tam giác đơn (1).' },
+          { ids: [2], type: 'tri', title: 'Mảnh (2)', desc: 'Tam giác đơn (2).' },
+          { ids: [3], type: 'tri', title: 'Mảnh (3)', desc: 'Tam giác đơn (3).' },
+          { ids: [1, 2], type: 'tri', title: 'Ghép (1+2)', desc: 'Tam giác vừa (1+2).' },
+          { ids: [2, 3], type: 'tri', title: 'Ghép (2+3)', desc: 'Tam giác vừa (2+3).' },
+          { ids: [1, 2, 3], type: 'tri', title: 'Cả hình (1+2+3)', desc: 'Tam giác to nhất! Tổng = 3 + 2 + 1 = 6 tam giác!' }
+        ]
+      },
+      {
+        id: 'rectDiag', name: 'Hình 3: Hình chữ nhật 2 đường chéo', triAnswer: 8, quadAnswer: 1,
+        pieces: [
+          { id: 1, color: '#f43f5e', label: '1', pts: [[-2.1, 1.2], [2.1, 1.2], [0, 0]], center: [0, 0.78] },
+          { id: 2, color: '#f59e0b', label: '2', pts: [[2.1, 1.2], [2.1, -1.2], [0, 0]], center: [1.35, 0] },
+          { id: 3, color: '#10b981', label: '3', pts: [[2.1, -1.2], [-2.1, -1.2], [0, 0]], center: [0, -0.78] },
+          { id: 4, color: '#3b82f6', label: '4', pts: [[-2.1, -1.2], [-2.1, 1.2], [0, 0]], center: [-1.35, 0] }
+        ],
+        combos: [
+          { ids: [1], type: 'tri', title: 'Mảnh (1)', desc: 'Tam giác đơn (1).' },
+          { ids: [2], type: 'tri', title: 'Mảnh (2)', desc: 'Tam giác đơn (2).' },
+          { ids: [3], type: 'tri', title: 'Mảnh (3)', desc: 'Tam giác đơn (3).' },
+          { ids: [4], type: 'tri', title: 'Mảnh (4)', desc: 'Tam giác đơn (4).' },
+          { ids: [1, 2], type: 'tri', title: 'Ghép (1+2)', desc: 'Tam giác vuông lớn (1+2).' },
+          { ids: [2, 3], type: 'tri', title: 'Ghép (2+3)', desc: 'Tam giác vuông lớn (2+3).' },
+          { ids: [3, 4], type: 'tri', title: 'Ghép (3+4)', desc: 'Tam giác vuông lớn (3+4).' },
+          { ids: [4, 1], type: 'tri', title: 'Ghép (4+1)', desc: 'Tam giác vuông lớn (4+1).' },
+          { ids: [1, 2, 3, 4], type: 'quad', title: 'Cả hình (1+2+3+4)', desc: 'Cả 4 mảnh ghép thành 1 Hình Tứ Giác!' }
+        ]
+      },
+      {
+        id: 'house', name: 'Hình 4: Ngôi nhà 3 mảnh', triAnswer: 3, quadAnswer: 1,
+        pieces: [
+          { id: 1, color: '#ef4444', label: '1', pts: [[-1.7, 0.2], [0, 0.2], [0, 1.7]], center: [-0.6, 0.7] },
+          { id: 2, color: '#f97316', label: '2', pts: [[0, 0.2], [1.7, 0.2], [0, 1.7]], center: [0.6, 0.7] },
+          { id: 3, color: '#0ea5e9', label: '3', pts: [[-1.7, -1.3], [1.7, -1.3], [1.7, 0.2], [-1.7, 0.2]], center: [0, -0.55] }
+        ],
+        combos: [
+          { ids: [1], type: 'tri', title: 'Mảnh (1)', desc: 'Mái trái → 1 Tam giác.' },
+          { ids: [2], type: 'tri', title: 'Mảnh (2)', desc: 'Mái phải → 1 Tam giác.' },
+          { ids: [1, 2], type: 'tri', title: 'Ghép (1+2)', desc: 'Cả mái nhà → 1 Tam giác lớn!' },
+          { ids: [3], type: 'quad', title: 'Mảnh (3)', desc: 'Thân nhà → 1 Hình Tứ Giác!' }
+        ]
+      },
+      {
+        id: 'trap3', name: 'Hình 5: Hình chữ nhật 3 cột', triAnswer: 0, quadAnswer: 6,
+        pieces: [
+          { id: 1, color: '#0ea5e9', label: '1', pts: [[-2.4, -1.1], [-0.8, -1.1], [-0.8, 1.1], [-2.4, 1.1]], center: [-1.6, 0] },
+          { id: 2, color: '#10b981', label: '2', pts: [[-0.8, -1.1], [0.8, -1.1], [0.8, 1.1], [-0.8, 1.1]], center: [0, 0] },
+          { id: 3, color: '#f59e0b', label: '3', pts: [[0.8, -1.1], [2.4, -1.1], [2.4, 1.1], [0.8, 1.1]], center: [1.6, 0] }
+        ],
+        combos: [
+          { ids: [1], type: 'quad', title: 'Mảnh (1)', desc: 'Tứ giác đơn (1).' },
+          { ids: [2], type: 'quad', title: 'Mảnh (2)', desc: 'Tứ giác đơn (2).' },
+          { ids: [3], type: 'quad', title: 'Mảnh (3)', desc: 'Tứ giác đơn (3).' },
+          { ids: [1, 2], type: 'quad', title: 'Ghép (1+2)', desc: 'Tứ giác ghép (1+2).' },
+          { ids: [2, 3], type: 'quad', title: 'Ghép (2+3)', desc: 'Tứ giác ghép (2+3).' },
+          { ids: [1, 2, 3], type: 'quad', title: 'Cả hình (1+2+3)', desc: 'Tổng = 3 + 2 + 1 = 6 tứ giác!' }
+        ]
+      },
+      {
+        id: 'sgk137', name: 'Hình 6: Bài 5 Trang 137 SGK', triAnswer: 2, quadAnswer: 4,
+        pieces: [
+          { id: 1, color: '#0ea5e9', label: '1', pts: [[-2.7, -1.1], [0.1, -1.1], [-0.1, 1.2], [-1.7, 1.2]], center: [-1.2, 0.05] },
+          { id: 2, color: '#f59e0b', label: '2', pts: [[-0.1, 1.2], [0.1, -1.1], [1.4, 1.2]], center: [0.45, 0.45] },
+          { id: 3, color: '#f43f5e', label: '3', pts: [[0.1, -1.1], [2.7, -1.1], [1.4, 1.2]], center: [1.4, -0.3] }
+        ],
+        combos: [
+          { ids: [1], type: 'quad', title: 'Mảnh (1)', desc: 'Mảnh (1) là hình thang có 4 cạnh → 1 Hình Tứ Giác!' },
+          { ids: [2], type: 'tri', title: 'Mảnh (2)', desc: 'Mảnh (2) có 3 cạnh → 1 Hình Tam Giác!' },
+          { ids: [3], type: 'tri', title: 'Mảnh (3)', desc: 'Mảnh (3) có 3 cạnh → 1 Hình Tam Giác!' },
+          { ids: [1, 2], type: 'quad', title: 'Ghép (1+2)', desc: 'Ghép mảnh (1+2) có 4 cạnh ngoài → 1 Hình Tứ Giác!' },
+          { ids: [2, 3], type: 'quad', title: 'Ghép (2+3)', desc: 'Ghép mảnh (2+3) có 4 cạnh ngoài → 1 Hình Tứ Giác!' },
+          { ids: [1, 2, 3], type: 'quad', title: 'Cả hình (1+2+3)', desc: 'Ghép cả 3 mảnh thành hình thang lớn → 1 Hình Tứ Giác! (Đáp án SGK Bài 5 tr.137: C. 4 hình tứ giác!)' }
+        ]
+      }
+    ];
+
+    let currentShapeIdx = 0, shapeRotX = 1.05, shapeRotY = 0.0, shapeDragging = false, shapeLX = 0, shapeLY = 0;
+    let isExploded = false, activeComboIds = [], shapeAutoTimer = null, pieceAnim = {};
+
+    function resizeShapeCanvas() {
+      const c = document.getElementById('shapeCanvas');
+      const w = document.getElementById('shapeViewportWrap');
+      if (!w.clientWidth) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      c.width = w.clientWidth * dpr; c.height = w.clientHeight * dpr;
+    }
+
+    function initShapeUI() {
+      const c = document.getElementById('shapeCanvas');
+      c.addEventListener('pointerdown', e => { shapeDragging = true; shapeLX = e.clientX; shapeLY = e.clientY; });
+      window.addEventListener('pointerup', () => { shapeDragging = false; });
+      window.addEventListener('pointermove', e => {
+        if (!shapeDragging) return;
+        shapeRotY += (e.clientX - shapeLX) * 0.008;
+        shapeRotX = Math.max(-0.2, Math.min(1.35, shapeRotX + (e.clientY - shapeLY) * 0.008));
+        shapeLX = e.clientX; shapeLY = e.clientY;
+      });
+      const presetWrap = document.getElementById('shapePresetBtns');
+      SHAPE_PRESETS.forEach((p, idx) => {
+        const b = document.createElement('button');
+        b.className = 'btn btn-sm ' + (idx === 0 ? 'btn-primary' : 'btn-outline');
+        b.textContent = `Hình ${idx + 1}`;
+        b.onclick = () => loadShapePreset(idx);
+        presetWrap.appendChild(b);
+      });
+      loadShapePreset(0);
+      requestAnimationFrame(drawShapeLoop);
+    }
+
+    function loadShapePreset(idx) {
+      if (shapeAutoTimer) { clearInterval(shapeAutoTimer); shapeAutoTimer = null; }
+      currentShapeIdx = idx; activeComboIds = []; isExploded = false;
+      document.getElementById('btnExplode').classList.remove('active');
+      const btns = document.getElementById('shapePresetBtns').children;
+      for (let i = 0; i < btns.length; i++) btns[i].className = 'btn btn-sm ' + (i === idx ? 'btn-primary' : 'btn-outline');
+      const preset = SHAPE_PRESETS[idx];
+      pieceAnim = {};
+      preset.pieces.forEach(p => { pieceAnim[p.id] = { y: 0, ox: 0, oz: 0, alpha: 1 }; });
+      document.getElementById('shapeHudTitle').textContent = '📐 ' + preset.name;
+      document.getElementById('shapeHudCount').textContent = 'Đang xem: Toàn bộ hình';
+      const comboWrap = document.getElementById('shapeComboButtons');
+      comboWrap.innerHTML = '';
+      const allBtn = document.createElement('button');
+      allBtn.className = 'combo-btn active'; allBtn.textContent = '👁️ Xem tất cả';
+      allBtn.onclick = () => selectCombo([], null, allBtn);
+      comboWrap.appendChild(allBtn);
+      preset.combos.forEach(c => {
+        const b = document.createElement('button');
+        b.className = 'combo-btn ' + (c.type === 'tri' ? 'is-tri' : 'is-quad');
+        b.textContent = (c.type === 'tri' ? '🔺 ' : '🟦 ') + c.title;
+        b.onclick = () => selectCombo(c.ids, c, b);
+        comboWrap.appendChild(b);
+      });
+      document.getElementById('inputTriCount').value = '';
+      document.getElementById('inputQuadCount').value = '';
+      document.getElementById('shapeQuizFeedback').innerHTML = '';
+      document.getElementById('shapeQuizStatus').textContent = 'Chưa kiểm tra';
+    }
+
+    function selectCombo(ids, comboObj, btnEl) {
+      activeComboIds = ids;
+      document.querySelectorAll('#shapeComboButtons .combo-btn').forEach(b => b.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+      if (comboObj) {
+        document.getElementById('shapeHudCount').textContent = (comboObj.type === 'tri' ? '🔺 Tam giác: ' : '🟦 Tứ giác: ') + comboObj.title;
+        document.getElementById('shapeStepExplanation').innerHTML = `<strong>${comboObj.type === 'tri' ? '🔺' : '🟦'} ${comboObj.title}:</strong> ${comboObj.desc}`;
+      } else {
+        document.getElementById('shapeHudCount').textContent = 'Đang xem: Toàn bộ hình';
+        document.getElementById('shapeStepExplanation').innerHTML = `<strong>💡 Bí kíp 3 bước:</strong> Đánh số <b>1, 2, 3...</b> → Đếm <b>hình đơn</b> → Ghép <b>2 mảnh</b> → Ghép <b>3 mảnh</b>!`;
+      }
+    }
+    function toggleExplode() { isExploded = !isExploded; document.getElementById('btnExplode').classList.toggle('active', isExploded); }
+    function shapeResetView() { shapeRotX = 1.05; shapeRotY = 0.0; }
+    function shapeTopView() { shapeRotX = 1.48; shapeRotY = 0.0; }
+    function autoPlayShapeDemo() {
+      if (shapeAutoTimer) { clearInterval(shapeAutoTimer); shapeAutoTimer = null; }
+      const preset = SHAPE_PRESETS[currentShapeIdx];
+      const btns = document.querySelectorAll('#shapeComboButtons .combo-btn');
+      let step = 0;
+      const run = () => {
+        if (step >= preset.combos.length) { clearInterval(shapeAutoTimer); shapeAutoTimer = null; selectCombo([], null, btns[0]); return; }
+        selectCombo(preset.combos[step].ids, preset.combos[step], btns[step + 1]);
+        step++;
+      };
+      run();
+      shapeAutoTimer = setInterval(run, 1800);
+    }
+
+    function drawShapeLoop() {
+      requestAnimationFrame(drawShapeLoop);
+      if (!document.getElementById('tab-shapes').classList.contains('active')) return;
+      const c = document.getElementById('shapeCanvas');
+      const ctx = c.getContext('2d');
+      const W = c.width, H = c.height;
+      if (!W || !H) return;
+      ctx.clearRect(0, 0, W, H);
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      ctx.save(); ctx.scale(dpr, dpr);
+      const cw = W / dpr, ch = H / dpr;
+      const cx = cw / 2, cy = ch / 2 + 8, scale = Math.min(cw, ch) * 0.24;
+
+      ctx.strokeStyle = 'rgba(148,163,184,0.22)'; ctx.lineWidth = 1;
+      for (let g = -4; g <= 4; g++) {
+        const a = project3D(g, -0.35, -3.5, shapeRotX, shapeRotY, cx, cy, scale);
+        const b = project3D(g, -0.35, 3.5, shapeRotX, shapeRotY, cx, cy, scale);
+        ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+        const d1 = project3D(-4, -0.35, g * 0.85, shapeRotX, shapeRotY, cx, cy, scale);
+        const d2 = project3D(4, -0.35, g * 0.85, shapeRotX, shapeRotY, cx, cy, scale);
+        ctx.beginPath(); ctx.moveTo(d1.x, d1.y); ctx.lineTo(d2.x, d2.y); ctx.stroke();
+      }
+
+      const preset = SHAPE_PRESETS[currentShapeIdx];
+      const faces = [];
+      const thick = 0.42;
+      preset.pieces.forEach(p => {
+        const st = pieceAnim[p.id];
+        const isSel = activeComboIds.length === 0 || activeComboIds.includes(p.id);
+        st.y += ((activeComboIds.length > 0 && isSel ? 0.85 : 0) - st.y) * 0.14;
+        st.ox += ((isExploded ? p.center[0] * 0.26 : 0) - st.ox) * 0.14;
+        st.oz += ((isExploded ? -p.center[1] * 0.26 : 0) - st.oz) * 0.14;
+        st.alpha += ((isSel ? 0.96 : 0.2) - st.alpha) * 0.16;
+
+        const botPts = p.pts.map(pt => project3D(pt[0] + st.ox, st.y, -pt[1] + st.oz, shapeRotX, shapeRotY, cx, cy, scale));
+        const topPts = p.pts.map(pt => project3D(pt[0] + st.ox, st.y + thick, -pt[1] + st.oz, shapeRotX, shapeRotY, cx, cy, scale));
+        for (let i = 0; i < p.pts.length; i++) {
+          const j = (i + 1) % p.pts.length;
+          const q = [botPts[i], botPts[j], topPts[j], topPts[i]];
+          faces.push({ pts: q, z: q.reduce((s, k) => s + k.z, 0) / 4, fill: shadeColor(p.color, 0.72), stroke: '#fff', lineWidth: 1.3, alpha: st.alpha });
+        }
+        faces.push({ pts: topPts, z: topPts.reduce((s, k) => s + k.z, 0) / topPts.length - 0.05, fill: activeComboIds.length > 0 && isSel ? shadeColor(p.color, 1.12) : p.color, stroke: activeComboIds.length > 0 && isSel ? '#fde047' : '#fff', lineWidth: activeComboIds.length > 0 && isSel ? 2.8 : 1.6, alpha: st.alpha });
+        const lp = project3D(p.center[0] + st.ox, st.y + thick + 0.16, -p.center[1] + st.oz, shapeRotX, shapeRotY, cx, cy, scale);
+        faces.push({ isLabel: true, x: lp.x, y: lp.y, z: lp.z - 0.5, text: p.label });
+      });
+      renderFaces(ctx, faces);
+      ctx.restore();
+    }
+
+    function checkShapeQuiz() {
+      const preset = SHAPE_PRESETS[currentShapeIdx];
+      const triVal = parseInt(document.getElementById('inputTriCount').value, 10);
+      const quadVal = parseInt(document.getElementById('inputQuadCount').value, 10);
+      const fb = document.getElementById('shapeQuizFeedback'), st = document.getElementById('shapeQuizStatus');
+      if (isNaN(triVal) || isNaN(quadVal)) { fb.innerHTML = `<div class="explain-box">⚠️ Điền đủ cả 2 ô nhé!</div>`; return; }
+      if (triVal === preset.triAnswer && quadVal === preset.quadAnswer) {
+        st.textContent = '🏆 Đã hiểu bài'; addStars(3);
+        fb.innerHTML = `<div class="explain-box ok"><b>🎉 CHÍNH XÁC! (+3 ⭐)</b> Đúng <b>${preset.triAnswer} hình tam giác</b> và <b>${preset.quadAnswer} hình tứ giác</b>!</div>`;
+      } else {
+        st.textContent = '🔁 Cần đếm lại';
+        let hints = [];
+        if (triVal !== preset.triAnswer) hints.push(`• <b>Tam giác:</b> ${triVal} là ${triVal < preset.triAnswer ? 'THIẾU' : 'THỪA'}. Bấm các nút 🔺 để xem hình bay lên!`);
+        if (quadVal !== preset.quadAnswer) hints.push(`• <b>Tứ giác:</b> ${quadVal} là ${quadVal < preset.quadAnswer ? 'THIẾU (coi chừng quên hình ghép!)' : 'THỪA'}. Bấm các nút 🟦 để kiểm tra!`);
+        fb.innerHTML = `<div class="explain-box"><b>❌ Chưa đúng — Làm lại đến khi chuẩn nhé!</b><br>${hints.join('<br>')}<div style="margin-top:8px;"><button class="btn btn-warning btn-sm" onclick="autoPlayShapeDemo()">▶️ Chạy hoạt ảnh 3D gợi ý</button></div></div>`;
+      }
+    }
+    function nextShapePreset() { loadShapePreset((currentShapeIdx + 1) % SHAPE_PRESETS.length); }
+
+    /* =========================================================================
+       SVG GENERATORS
+       ========================================================================= */
+    function svgBalanceScale(leftLabel = 'Đường', weights = [5, 2]) {
+      return `<svg width="240" height="115" viewBox="0 0 260 125" xmlns="http://www.w3.org/2000/svg"><path d="M95 118 Q130 100 165 118 Z" fill="#3b82f6" stroke="#1e3a8a" stroke-width="2"/><rect x="125" y="70" width="10" height="42" fill="#60a5fa" stroke="#1e3a8a" stroke-width="2"/><rect x="40" y="68" width="180" height="7" rx="3" fill="#2563eb" stroke="#1e3a8a" stroke-width="1.5"/><circle cx="130" cy="71" r="6" fill="#f59e0b" stroke="#78350f" stroke-width="2"/><line x1="65" y1="68" x2="65" y2="55" stroke="#1e3a8a" stroke-width="2"/><path d="M25 55 L105 55 Q65 66 25 55 Z" fill="#f97316" stroke="#9a3412" stroke-width="2"/><path d="M46 53 L43 22 Q65 14 87 22 L84 53 Z" fill="#fef3c7" stroke="#b45309" stroke-width="2"/><text x="65" y="40" text-anchor="middle" font-size="13" font-weight="bold" fill="#78350f">${leftLabel}</text><line x1="195" y1="68" x2="195" y2="55" stroke="#1e3a8a" stroke-width="2"/><path d="M155 55 L235 55 Q195 66 155 55 Z" fill="#f97316" stroke="#9a3412" stroke-width="2"/><rect x="163" y="21" width="32" height="33" rx="4" fill="#475569" stroke="#0f172a" stroke-width="2"/><text x="179" y="42" text-anchor="middle" font-size="12" font-weight="bold" fill="#fff">${weights[0]} kg</text><rect x="199" y="29" width="28" height="25" rx="4" fill="#64748b" stroke="#0f172a" stroke-width="2"/><text x="213" y="46" text-anchor="middle" font-size="11" font-weight="bold" fill="#fff">${weights[1]} kg</text></svg>`;
+    }
+    function svgClock(hour, minute, label = '', size = 105) {
+      const hA = ((hour % 12) + minute / 60) * 30 - 90, mA = minute * 6 - 90;
+      const hx = 60 + Math.cos(hA * Math.PI / 180) * 26, hy = 60 + Math.sin(hA * Math.PI / 180) * 26;
+      const mx = 60 + Math.cos(mA * Math.PI / 180) * 38, my = 60 + Math.sin(mA * Math.PI / 180) * 38;
+      let nums = '';
+      for (let i = 1; i <= 12; i++) {
+        const a = (i * 30 - 90) * Math.PI / 180;
+        nums += `<text x="${(60 + Math.cos(a) * 43).toFixed(1)}" y="${(60 + Math.sin(a) * 43 + 4).toFixed(1)}" text-anchor="middle" font-size="10" font-weight="bold">${i}</text>`;
+      }
+      return `<div style="display:inline-flex; flex-direction:column; align-items:center; margin:0 6px;"><svg width="${size}" height="${size}" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><circle cx="60" cy="60" r="54" fill="#fff" stroke="#1d4ed8" stroke-width="4"/>${nums}<line x1="60" y1="60" x2="${mx.toFixed(1)}" y2="${my.toFixed(1)}" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/><line x1="60" y1="60" x2="${hx.toFixed(1)}" y2="${hy.toFixed(1)}" stroke="#dc2626" stroke-width="4.5" stroke-linecap="round"/><circle cx="60" cy="60" r="4" fill="#dc2626"/></svg>${label ? `<div style="font-weight:800; font-size:13px;">${label}</div>` : ''}</div>`;
+    }
+    function svgRulerAB(s = 2, e = 9) {
+      let ticks = '';
+      for (let i = 0; i <= 10; i++) { const x = 25 + i * 25; ticks += `<line x1="${x}" y1="45" x2="${x}" y2="62" stroke="#0f172a" stroke-width="2"/><text x="${x}" y="77" text-anchor="middle" font-size="12" font-weight="bold">${i}</text>`; }
+      const ax = 25 + s * 25, bx = 25 + e * 25;
+      return `<svg width="310" height="88" viewBox="0 0 315 90" xmlns="http://www.w3.org/2000/svg"><line x1="${ax}" y1="28" x2="${bx}" y2="28" stroke="#2563eb" stroke-width="4"/><circle cx="${ax}" cy="28" r="4.5" fill="#0f172a"/><circle cx="${bx}" cy="28" r="4.5" fill="#0f172a"/><text x="${ax}" y="16" text-anchor="middle" font-size="14" font-weight="bold">A</text><text x="${bx}" y="16" text-anchor="middle" font-size="14" font-weight="bold">B</text><rect x="12" y="45" width="290" height="38" rx="4" fill="#fef3c7" stroke="#92400e" stroke-width="2"/>${ticks}<text x="290" y="77" text-anchor="middle" font-size="11" font-weight="bold">cm</text></svg>`;
+    }
+    function svgCau22Shape(numbered = false) {
+      return `<svg width="230" height="105" viewBox="0 0 240 110" xmlns="http://www.w3.org/2000/svg"><polygon points="75,15 215,15 165,95 25,95" fill="#f8fafc" stroke="#0f172a" stroke-width="2.5"/><line x1="75" y1="15" x2="120" y2="95" stroke="#0f172a" stroke-width="2.5"/><line x1="125" y1="15" x2="120" y2="95" stroke="#0f172a" stroke-width="2.5"/>${numbered ? `<circle cx="76" cy="70" r="10" fill="#fff" stroke="#e11d48" stroke-width="2"/><text x="76" y="74" text-anchor="middle" font-size="13" font-weight="bold" fill="#e11d48">1</text><circle cx="106" cy="40" r="10" fill="#fff" stroke="#d97706" stroke-width="2"/><text x="106" y="44" text-anchor="middle" font-size="13" font-weight="bold" fill="#d97706">2</text><circle cx="158" cy="58" r="10" fill="#fff" stroke="#0284c7" stroke-width="2"/><text x="158" y="62" text-anchor="middle" font-size="13" font-weight="bold" fill="#0284c7">3</text>` : ''}</svg>`;
+    }
+    function svgPolyline(a = 12, b = 15, c = 20) {
+      return `<svg width="250" height="100" viewBox="0 0 260 105" xmlns="http://www.w3.org/2000/svg"><polyline points="35,75 95,25 155,75 225,35" fill="none" stroke="#1d4ed8" stroke-width="3.5"/><circle cx="35" cy="75" r="4.5"/><circle cx="95" cy="25" r="4.5"/><circle cx="155" cy="75" r="4.5"/><circle cx="225" cy="35" r="4.5"/><text x="22" y="88" font-size="14" font-weight="bold">A</text><text x="90" y="16" font-size="14" font-weight="bold">B</text><text x="151" y="95" font-size="14" font-weight="bold">C</text><text x="232" y="34" font-size="14" font-weight="bold">D</text><text x="34" y="42" font-size="13" font-weight="bold">${a} cm</text><text x="108" y="68" font-size="13" font-weight="bold">${b} cm</text><text x="188" y="73" font-size="13" font-weight="bold">${c} cm</text></svg>`;
+    }
+    function svgTriParts(n = 3, numbered = false) {
+      let lines = '', labels = '';
+      for (let i = 1; i < n; i++) lines += `<line x1="110" y1="12" x2="${20 + (180 / n) * i}" y2="102" stroke="#0f172a" stroke-width="2.5"/>`;
+      if (numbered) {
+        const colors = ['#e11d48','#d97706','#0284c7','#059669'];
+        for (let i = 0; i < n; i++) {
+          const lx = 20 + (180 / n) * (i + 0.5);
+          labels += `<circle cx="${lx}" cy="84" r="10" fill="#fff" stroke="${colors[i%4]}" stroke-width="2"/><text x="${lx}" y="88" text-anchor="middle" font-size="12" font-weight="bold" fill="${colors[i%4]}">${i+1}</text>`;
+        }
+      }
+      return `<svg width="220" height="110" viewBox="0 0 220 112" xmlns="http://www.w3.org/2000/svg"><polygon points="110,12 20,102 200,102" fill="#f8fafc" stroke="#0f172a" stroke-width="2.5"/>${lines}${labels}</svg>`;
+    }
+    function svgRectDiag(numbered = false) {
+      const labels = numbered ? `
+        <circle cx="105" cy="30" r="10" fill="#fff" stroke="#e11d48" stroke-width="2"/><text x="105" y="34" text-anchor="middle" font-size="12" font-weight="bold" fill="#e11d48">1</text>
+        <circle cx="155" cy="53" r="10" fill="#fff" stroke="#d97706" stroke-width="2"/><text x="155" y="57" text-anchor="middle" font-size="12" font-weight="bold" fill="#d97706">2</text>
+        <circle cx="105" cy="76" r="10" fill="#fff" stroke="#059669" stroke-width="2"/><text x="105" y="80" text-anchor="middle" font-size="12" font-weight="bold" fill="#059669">3</text>
+        <circle cx="55" cy="53" r="10" fill="#fff" stroke="#0284c7" stroke-width="2"/><text x="55" y="57" text-anchor="middle" font-size="12" font-weight="bold" fill="#0284c7">4</text>
+      ` : '';
+      return `<svg width="210" height="105" viewBox="0 0 210 105" xmlns="http://www.w3.org/2000/svg"><rect x="25" y="12" width="160" height="82" fill="#f8fafc" stroke="#0f172a" stroke-width="2.5"/><line x1="25" y1="12" x2="185" y2="94" stroke="#0f172a" stroke-width="2.5"/><line x1="185" y1="12" x2="25" y2="94" stroke="#0f172a" stroke-width="2.5"/>${labels}</svg>`;
+    }
+    function svgRectCols(n = 3, numbered = false) {
+      let lines = '', labels = '';
+      const colors = ['#0284c7','#059669','#d97706','#e11d48'];
+      for (let i = 1; i < n; i++) lines += `<line x1="${20 + (180 / n) * i}" y1="15" x2="${20 + (180 / n) * i}" y2="90" stroke="#0f172a" stroke-width="2.5"/>`;
+      if (numbered) {
+        for (let i = 0; i < n; i++) {
+          const lx = 20 + (180 / n) * (i + 0.5);
+          labels += `<circle cx="${lx}" cy="52" r="11" fill="#fff" stroke="${colors[i%4]}" stroke-width="2"/><text x="${lx}" y="56" text-anchor="middle" font-size="13" font-weight="bold" fill="${colors[i%4]}">${i+1}</text>`;
+        }
+      }
+      return `<svg width="220" height="105" viewBox="0 0 220 105" xmlns="http://www.w3.org/2000/svg"><rect x="20" y="15" width="180" height="75" fill="#f8fafc" stroke="#0f172a" stroke-width="2.5"/>${lines}${labels}</svg>`;
+    }
+    function svgHouseShape(numbered = false) {
+      const labels = numbered ? `
+        <circle cx="72" cy="40" r="9" fill="#fff" stroke="#e11d48" stroke-width="2"/><text x="72" y="44" text-anchor="middle" font-size="12" font-weight="bold" fill="#e11d48">1</text>
+        <circle cx="118" cy="40" r="9" fill="#fff" stroke="#d97706" stroke-width="2"/><text x="118" y="44" text-anchor="middle" font-size="12" font-weight="bold" fill="#d97706">2</text>
+        <circle cx="95" cy="80" r="10" fill="#fff" stroke="#0284c7" stroke-width="2"/><text x="95" y="84" text-anchor="middle" font-size="12" font-weight="bold" fill="#0284c7">3</text>
+      ` : '';
+      return `<svg width="190" height="115" viewBox="0 0 190 115" xmlns="http://www.w3.org/2000/svg"><polygon points="95,10 25,55 165,55" fill="#fff7ed" stroke="#0f172a" stroke-width="2.5"/><line x1="95" y1="10" x2="95" y2="55" stroke="#0f172a" stroke-width="2.5"/><rect x="25" y="55" width="140" height="50" fill="#f0f9ff" stroke="#0f172a" stroke-width="2.5"/>${labels}</svg>`;
+    }
+    function svgSgk137Shape(numbered = false) {
+      const labels = numbered ? `
+        <circle cx="80" cy="58" r="10" fill="#fff" stroke="#0284c7" stroke-width="2"/><text x="80" y="62" text-anchor="middle" font-size="13" font-weight="bold" fill="#0284c7">1</text>
+        <circle cx="144" cy="42" r="10" fill="#fff" stroke="#d97706" stroke-width="2"/><text x="144" y="46" text-anchor="middle" font-size="13" font-weight="bold" fill="#d97706">2</text>
+        <circle cx="172" cy="72" r="10" fill="#fff" stroke="#e11d48" stroke-width="2"/><text x="172" y="76" text-anchor="middle" font-size="13" font-weight="bold" fill="#e11d48">3</text>
+      ` : '';
+      return `<svg width="240" height="105" viewBox="0 0 240 105" xmlns="http://www.w3.org/2000/svg"><polygon points="60,15 180,15 220,90 20,90" fill="#f8fafc" stroke="#0f172a" stroke-width="2.5"/><line x1="120" y1="15" x2="128" y2="90" stroke="#0f172a" stroke-width="2.5"/><line x1="180" y1="15" x2="128" y2="90" stroke="#0f172a" stroke-width="2.5"/>${labels}</svg>`;
+    }
+    function svgCollinearPoints() {
+      return `<svg width="260" height="90" viewBox="0 0 260 90" xmlns="http://www.w3.org/2000/svg"><line x1="25" y1="55" x2="235" y2="55" stroke="#2563eb" stroke-width="2.5"/><circle cx="45" cy="55" r="5" fill="#dc2626"/><circle cx="130" cy="55" r="5" fill="#dc2626"/><circle cx="215" cy="55" r="5" fill="#dc2626"/><circle cx="130" cy="20" r="5" fill="#10b981"/><text x="41" y="76" font-size="14" font-weight="bold">A</text><text x="125" y="76" font-size="14" font-weight="bold">B</text><text x="210" y="76" font-size="14" font-weight="bold">C</text><text x="142" y="25" font-size="14" font-weight="bold">D</text></svg>`;
+    }
+
+    /* =========================================================================
+       KHO 10 BỘ ĐỀ (SGK KNTT + 2 FILE ÔN TẬP + MÁY TẠO ĐỀ NGẪU NHIÊN VÔ HẠN)
+       ========================================================================= */
+    const EXAMS = {
+      exam1: {
+        short: '📘 Đề 1: Bài Ôn Thêm (26 câu)', desc: '100% file BT ÔN TẬP.docx',
+        title: 'Đề 1: Bài Ôn Thêm — Toán Lớp 2 HK1 (26 câu)',
+        questions: [
+          { id:'e1_1', type:'mcq', topic:'Chủ đề 1 — Cấu tạo số', text:'Câu 1. Số gồm 5 chục và 3 đơn vị được viết là:', options:['35','53','30','50'], answer:1, explain:'5 chục đứng trước, 3 đơn vị đứng sau → 53.', wrongHints:{0:'Con bị viết ngược hàng chục và đơn vị rồi!'} },
+          { id:'e1_2', type:'mcq', topic:'Chủ đề 1 — Đọc viết số', text:'Câu 2. Số nào được viết là: Tám mươi tư?', options:['48','80','84','94'], answer:2, explain:'Tám mươi tư = 8 chục và 4 đơn vị → 84.' },
+          { id:'e1_3', type:'mcq', topic:'Chủ đề 1 — Thành phần', text:'Câu 3. Phép tính: 15 – 4 = 11. Số nào là số bị trừ?', options:['11','4','15','9'], answer:2, explain:'Số đứng đầu phép trừ (15) là Số bị trừ.' },
+          { id:'e1_4', type:'mcq', topic:'Chủ đề 1 — Thành phần', text:'Câu 4. Trong phép tính: 65 – 47 = 18. Số 47 được gọi là:', options:['Hiệu','Số bị trừ','Tổng','Số trừ'], answer:3, explain:'47 đứng sau dấu trừ nên gọi là Số trừ.' },
+          { id:'e1_5', type:'mcq', topic:'Chủ đề 1 — Thành phần', text:'Câu 5. Trong phép tính: 82 – 28 = 54. Số 82 được gọi là:', options:['Hiệu','Số bị trừ','Số hạng','Số trừ'], answer:1, explain:'82 đứng đầu phép trừ nên gọi là Số bị trừ.' },
+          { id:'e1_6', type:'mcq', topic:'Chủ đề 1 — Thành phần', text:'Câu 6. Cho phép tính: 25 + 36 = 61. Số nào là tổng:', options:['25 là số hạng','36 là số trừ','61 là tổng','36 là số hạng'], answer:2, explain:'Kết quả của phép cộng (61) là Tổng.' },
+          { id:'e1_7', type:'mcq', topic:'Chủ đề 1 — So sánh số', text:'Câu 7. Sắp xếp các số 38, 83, 58, 35 theo thứ tự tăng dần:', options:['38; 35; 58; 83','35; 38; 58; 83','83; 58; 38; 35','35; 58; 38; 83'], answer:1, explain:'Tăng dần là từ bé đến lớn: 35 < 38 < 58 < 83.' },
+          { id:'e1_8', type:'mcq', topic:'Chủ đề 3 — Bẫy đơn vị', text:'Câu 8. Số thích hợp điền vào chỗ chấm: 24kg + 5kg + 26kg = …. kg là:', options:['55kg','45kg','55','60kg'], answer:2, explain:'24 + 5 + 26 = 55. Phía sau đã có chữ "kg" nên chỉ điền 55!', wrongHints:{0:'Bẫy đơn vị! Phía sau đã ghi sẵn chữ kg rồi nên chỉ điền số 55.'} },
+          { id:'e1_9', type:'mcq', topic:'Chủ đề 3 — Đo lường', text:'Câu 9. Đơn vị thường dùng để đo khối lượng của một bao gạo là:', options:['Lít','Ki-lô-gam','Xăng-ti-mét','Phút'], answer:1, explain:'Khối lượng đo bằng Ki-lô-gam (kg).' },
+          { id:'e1_10', type:'mcq', topic:'Chủ đề 5 — Đo độ dài', text:'Câu 10. Đơn vị thích hợp để đo chiều dài chiếc bút chì là:', options:['Cm','Kg','Lít','Ngày'], answer:0, explain:'Chiều dài bút chì đo bằng Cm.' },
+          { id:'e1_11', type:'mcq', topic:'Chủ đề 3 — Khối lượng', text:'Câu 11. Một quả bí ngô nặng 3 kg. Số 3 kg cho biết điều gì?', options:['Chiều dài quả bí','Dung tích quả bí','Khối lượng quả bí','Thời gian thu hoạch'], answer:2, explain:'kg chỉ khối lượng (cân nặng).' },
+          { id:'e1_12', type:'mcq', topic:'Chủ đề 3 — Dung tích', text:'Câu 12. Bình nước có dung tích 2 lít. Đơn vị lít dùng để đo:', options:['Khối lượng','Dung tích','Độ dài','Thời gian'], answer:1, explain:'Lít dùng để đo dung tích.' },
+          { id:'e1_13', type:'mcq', topic:'Chủ đề 5 — Đo độ dài', text:'Câu 13. Để đo chiều dài bảng lớp, em nên dùng đơn vị nào sau đây?', options:['Kg','Lít','Cm','Phút'], answer:2, explain:'Cm là đơn vị đo độ dài.' },
+          { id:'e1_14', type:'mcq', topic:'Chủ đề 6 — Giờ 24h', text:'Câu 14. 18 giờ còn được gọi là:', options:['4 giờ chiều','7 giờ chiều','5 giờ chiều','6 giờ chiều'], answer:3, explain:'18 – 12 = 6 giờ chiều.' },
+          { id:'e1_15', type:'mcq', topic:'Chủ đề 6 — Đồng hồ', text:'Câu 15. Lúc 7 giờ sáng, kim phút chỉ vào số:', options:['Chỉ số 12','Chỉ số 3','Chỉ số 6','Chỉ số 9'], answer:0, explain:'Giờ đúng kim phút luôn chỉ số 12.' },
+          { id:'e1_16', type:'mcq', topic:'Chủ đề 6 — Lịch tháng', text:'Câu 16. Hôm nay là thứ Hai ngày 12 tháng 12. Hỏi thứ Hai tuần sau là ngày mấy?', options:['Ngày 18','Ngày 19','Ngày 20','Ngày 21'], answer:1, explain:'1 tuần có 7 ngày → 12 + 7 = 19.' },
+          { id:'e1_17', type:'mcq', topic:'Chủ đề 6 — Lịch tháng', text:'Câu 17. Ngày 4 tháng 10 là Chủ nhật. Sinh nhật Tùng ngày 6 tháng 10 vào thứ mấy?', options:['Thứ hai','Thứ ba','Thứ tư','Thứ năm'], answer:1, explain:'Ngày 4 CN → Ngày 5 Thứ Hai → Ngày 6 Thứ Ba.' },
+          { id:'e1_18', type:'mcq', topic:'Chủ đề 6 — Thời gian', text:'Câu 18. Lan học bài từ 8 giờ đến 8 giờ 30 phút. Lan học trong bao lâu?', options:['15 phút','20 phút','30 phút','60 phút'], answer:2, explain:'Từ 8h đến 8h30 là 30 phút.' },
+          { id:'e1_19', type:'mcq', topic:'Chủ đề 3 — Cân đĩa', text:'Câu 19. Cân thăng bằng như hình vẽ. Túi đường cân nặng:', visual:()=>svgBalanceScale('Đường',[5,2]), options:['5 kg','2 kg','7 kg','3 kg'], answer:2, explain:'5 kg + 2 kg = 7 kg.' },
+          { id:'e1_20', type:'mcq', topic:'Chủ đề 6 — Đồng hồ', text:'Câu 20. Đồng hồ dưới đây chỉ mấy giờ?', visual:()=>svgClock(4,30,'',105), options:['4 giờ 30 phút','6 giờ','5 giờ 30 phút','4 giờ 15 phút'], answer:0, explain:'Kim ngắn qua 4, kim dài chỉ 6 → 4 giờ 30 phút.' },
+          { id:'e1_21', type:'mcq', topic:'Chủ đề 5 — Thước đo', text:'Câu 21. Đoạn thẳng AB dài bao nhiêu xăng-ti-mét?', visual:()=>svgRulerAB(2,9), options:['9 cm','2 cm','7 cm','11 cm'], answer:2, explain:'Điểm A ở vạch 2, B ở vạch 9 → 9 – 2 = 7 cm!', wrongHints:{0:'Mắc bẫy vạch đầu rồi! Phải lấy 9 – 2 = 7 cm.'} },
+          { id:'e1_22', type:'multi_fill', topic:'Chủ đề 5 — Đếm hình', text:'Câu 22. Hình bên có bao nhiêu hình tam giác và hình tứ giác?', visual:()=>svgCau22Shape(false), explainVisual:()=>svgCau22Shape(true), fields:[{label:'Hình tam giác:',answer:'2'},{label:'Hình tứ giác:',answer:'4'}], explain:'Nhìn hình đã đánh số (1), (2), (3) ở trên:<br>• <b>2 hình tam giác:</b> mảnh (1) và mảnh (2).<br>• <b>4 hình tứ giác:</b> mảnh (3), ghép (1+2), ghép (2+3), và cả hình to (1+2+3)!' },
+          { id:'e1_23', type:'mcq', topic:'Chủ đề 6 — Đồng hồ', text:'Câu 23. Đồng hồ nào chỉ 3 giờ 15 phút?', visual:()=>svgClock(4,30,'A',88)+svgClock(9,15,'B',88)+svgClock(2,45,'C',88)+svgClock(3,15,'D',88), options:['Đồng hồ A','Đồng hồ B','Đồng hồ C','Đồng hồ D'], answer:3, explain:'Đồng hồ D có cả kim ngắn và kim dài đều chỉ số 3 → 3 giờ 15 phút.' },
+          { id:'e1_24', type:'multi_fill', topic:'Chủ đề 2 — Lời văn', text:'Câu 24. Lớp 2C trồng 38 cây hoa. Lớp 2C trồng nhiều hơn lớp 2B là 19 cây. Hỏi lớp 2B trồng bao nhiêu cây hoa?', fields:[{label:'Số cây lớp 2B:',answer:'19'}], explain:'2C nhiều hơn 2B → 2B ít hơn 2C → 38 – 19 = 19 cây.' },
+          { id:'e1_25', type:'multi_fill', topic:'Chủ đề 4 — Lời văn', text:'Câu 25. Nhà bà có 65 con cả gà và vịt. Trong đó có 38 con gà. Hỏi có bao nhiêu con vịt?', fields:[{label:'Số con vịt:',answer:'27'}], explain:'65 – 38 = 27 con vịt.' },
+          { id:'e1_26', type:'multi_fill', topic:'Chủ đề 7 — Tính nhanh', text:'Câu 26. Tính nhanh:', fields:[{label:'a) 12 + 23 + 27 + 38 =',answer:'100'},{label:'b) 48 + 49 – 8 – 9 =',answer:'80'}], explain:'a) (12+38)+(23+27)=50+50=100; b) (48–8)+(49–9)=40+40=80.' }
+        ]
+      },
+
+      exam2: {
+        short: '📗 Đề 2: Ôn Tập CKI Lần 1', desc: '100% file ÔN TẬP CKI LẦN 1.docx',
+        title: 'Đề 2: Ôn Tập Cuối Kì 1 Toán — Lần 1',
+        questions: [
+          { id:'e2_1a', type:'mcq', topic:'Chủ đề 1', text:'Câu 1a. Số gồm 9 chục và 0 đơn vị là:', options:['9','19','900','90'], answer:3, explain:'9 chục và 0 đơn vị là 90.' },
+          { id:'e2_1b', type:'mcq', topic:'Chủ đề 1', text:'Câu 1b. Số 47 gồm:', options:['4 chục và 7 đơn vị','7 chục và 4 đơn vị','4 chục và 0 đơn vị','40 chục và 7 đơn vị'], answer:0, explain:'47 gồm 4 chục và 7 đơn vị.' },
+          { id:'e2_2', type:'mcq', topic:'Chủ đề 3', text:'Câu 2. Đơn vị dùng để đo lượng nước trong một cái can là:', options:['l (lít)','cm','kg','giờ'], answer:0, explain:'Lượng nước đo bằng lít (l).' },
+          { id:'e2_3a', type:'mcq', topic:'Chủ đề 1', text:'Câu 3a. Trong phép tính 25 + 14 = 39, số 39 gọi là:', options:['Tổng','Hiệu','Số trừ','Số hạng'], answer:0, explain:'39 là Tổng.' },
+          { id:'e2_3b', type:'mcq', topic:'Chủ đề 1', text:'Câu 3b. Số bị trừ là 75, số trừ là 32. Hiệu của hai số đó là:', options:['107','43','33','53'], answer:1, explain:'75 – 32 = 43.' },
+          { id:'e2_4a', type:'mcq', topic:'Chủ đề 1', text:'Câu 4a. Dãy số xếp theo thứ tự tăng dần:', options:['45, 54, 50','54, 50, 45','50, 45, 54','45, 50, 54'], answer:3, explain:'45 < 50 < 54.' },
+          { id:'e2_4b', type:'mcq', topic:'Chủ đề 1', text:'Câu 4b. Lấy số lớn nhất có hai chữ số trừ đi 9 thì được:', options:['80','89','91','90'], answer:3, explain:'99 – 9 = 90.' },
+          { id:'e2_5', type:'mcq', topic:'Chủ đề 2', text:'Câu 5. Hà có 33 nhãn vở. Hà nhiều hơn Lan 8 nhãn vở. Lan có:', options:['25 nhãn vở','41 nhãn vở','35 nhãn vở','15 nhãn vở'], answer:0, explain:'Lan ít hơn Hà 8 nhãn vở → 33 – 8 = 25 nhãn vở.' },
+          { id:'e2_6', type:'mcq', topic:'Chủ đề 5', text:'Câu 6. Độ dài đường gấp khúc ABCD là:', visual:()=>svgPolyline(12,15,20), options:['47 cm','37 cm','35 cm','27 cm'], answer:0, explain:'12 + 15 + 20 = 47 cm.' },
+          { id:'e2_b1', type:'multi_fill', topic:'Chủ đề 4 — Đặt tính', text:'Bài 1. Đặt tính rồi tính:', fields:[{label:'47 + 39 =',answer:'86'},{label:'67 + 13 =',answer:'80'},{label:'90 – 34 =',answer:'56'},{label:'42 – 6 =',answer:'36'}], explain:'47+39=86; 67+13=80; 90–34=56; 42–6=36.' },
+          { id:'e2_b2', type:'sign_fill', topic:'Chủ đề 4 — Điền dấu', text:'Bài 2. Điền dấu ( > ; < ; = ):', fields:[{label:'36 + 8 [?] 45',answer:'<'},{label:'72 – 9 [?] 63',answer:'='},{label:'90 – 25 [?] 56 + 7',answer:'>'},{label:'47 + 6 [?] 60 – 7',answer:'='}], explain:'44 < 45; 63 = 63; 65 > 63; 53 = 53.' },
+          { id:'e2_b3', type:'multi_fill', topic:'Chủ đề 4 — Lời văn', text:'Bài 3. Lớp 2C tiết kiệm ít hơn lớp 2B 15 kg giấy, biết lớp 2B được 58 kg giấy. Hỏi lớp 2C được bao nhiêu kg?', fields:[{label:'Số kg lớp 2C:',answer:'43'}], explain:'58 – 15 = 43 kg giấy.' },
+          { id:'e2_b4', type:'multi_fill', topic:'Chủ đề 7 — Tính nhanh', text:'Bài 4. Tính nhanh:', fields:[{label:'a) 1+2+3+4+5+6+7+8+9 =',answer:'45'},{label:'b) 12+13+15+17+18 =',answer:'75'}], explain:'a) (1+9)+(2+8)+(3+7)+(4+6)+5 = 45; b) (12+18)+(13+17)+15 = 75.' }
+        ]
+      },
+
+      exam3: {
+        short: '🔟 Đề 3: SGK Chủ Đề 1 & 2', desc: 'Tia số, Cộng/Trừ qua 10 (Phạm vi 20)',
+        title: 'Đề 3: Luyện Tập SGK Chủ Đề 1 & 2 (Số đến 100 & Qua 10)',
+        questions: [
+          { id:'e3_1', type:'mcq', topic:'SGK Bài 2 — Tia số', text:'Câu 1. Số liền sau của số 89 là:', options:['88','90','91','80'], answer:1, explain:'Số liền sau thêm 1 đơn vị: 89 + 1 = 90.' },
+          { id:'e3_2', type:'mcq', topic:'SGK Bài 2 — Tia số', text:'Câu 2. Số liền trước của số 50 là:', options:['51','49','40','48'], answer:1, explain:'Số liền trước bớt 1 đơn vị: 50 – 1 = 49.' },
+          { id:'e3_3', type:'mcq', topic:'SGK Bài 7 — Cộng qua 10', text:'Câu 3. Tính nhẩm: 9 + 6 = ?', options:['14','15','16','13'], answer:1, explain:'Tách 6 = 1 + 5 → (9 + 1) + 5 = 10 + 5 = 15.' },
+          { id:'e3_4', type:'mcq', topic:'SGK Bài 7 — Cộng qua 10', text:'Câu 4. Tính nhẩm: 8 + 5 = ?', options:['12','13','14','15'], answer:1, explain:'Tách 5 = 2 + 3 → (8 + 2) + 3 = 13.' },
+          { id:'e3_5', type:'mcq', topic:'SGK Bài 11 — Trừ qua 10', text:'Câu 5. Tính nhẩm: 14 – 6 = ?', options:['7','8','9','6'], answer:1, explain:'Tách 6 = 4 + 2 → 14 – 4 = 10; 10 – 2 = 8.' },
+          { id:'e3_6', type:'mcq', topic:'SGK Bài 11 — Trừ qua 10', text:'Câu 6. Tính nhẩm: 12 – 7 = ?', options:['4','5','6','3'], answer:1, explain:'12 – 2 = 10; 10 – 5 = 5.' },
+          { id:'e3_7', type:'mcq', topic:'SGK Bài 4 — Hơn kém', text:'Câu 7. 15 hơn 8 bao nhiêu đơn vị?', options:['6','7','8','23'], answer:1, explain:'Muốn biết 15 hơn 8 mấy đơn vị ta làm phép trừ: 15 – 8 = 7.' },
+          { id:'e3_8', type:'multi_fill', topic:'SGK Bài 9 — Thêm bớt', text:'Câu 8. Trên cành có 9 con chim, có thêm 7 con chim bay tới. Hỏi có tất cả bao nhiêu con chim?', fields:[{label:'Tất cả (con chim):',answer:'16'}], explain:'9 + 7 = 16 con chim.' },
+          { id:'e3_9', type:'mcq', topic:'SGK Bài 8 — Bảng cộng', text:'Câu 9. Phép tính nào sau đây có kết quả bằng 13?', options:['7 + 5','6 + 8','9 + 4','8 + 4'], answer:2, explain:'9 + 4 = 13 (7+5=12, 6+8=14, 8+4=12).' },
+          { id:'e3_10', type:'mcq', topic:'SGK Bài 12 — Bảng trừ', text:'Câu 10. Kết quả của 17 – 9 + 5 là:', options:['12','13','14','11'], answer:1, explain:'17 – 9 = 8; 8 + 5 = 13.' },
+          { id:'e3_11', type:'mcq', topic:'SGK Bài 3 — Thành phần', text:'Câu 11. Hiệu của 16 và 7 là:', options:['23','8','9','10'], answer:2, explain:'Hiệu là phép trừ: 16 – 7 = 9.' },
+          { id:'e3_12', type:'multi_fill', topic:'SGK Bài 13 — Ít hơn', text:'Câu 12. Nam có 15 viên bi, Dũng có ít hơn Nam 6 viên bi. Hỏi Dũng có bao nhiêu viên bi?', fields:[{label:'Số bi của Dũng:',answer:'9'}], explain:'15 – 6 = 9 viên bi.' },
+          { id:'e3_13', type:'mcq', topic:'SGK Bài 7 — Cộng qua 10', text:'Câu 13. Kết quả phép tính 7 + 8 là:', options:['14','15','16','13'], answer:1, explain:'Tách 8 = 3 + 5 → (7+3)+5 = 15.' },
+          { id:'e3_14', type:'mcq', topic:'SGK Bài 11 — Trừ qua 10', text:'Câu 14. Kết quả phép tính 13 – 8 là:', options:['4','5','6','7'], answer:1, explain:'13 – 3 = 10; 10 – 5 = 5.' },
+          { id:'e3_15', type:'multi_fill', topic:'SGK Bài 13 — Nhiều hơn', text:'Câu 15. Hà có 8 bông hoa, Mai có nhiều hơn Hà 6 bông hoa. Hỏi Mai có bao nhiêu bông hoa?', fields:[{label:'Số hoa của Mai:',answer:'14'}], explain:'8 + 6 = 14 bông hoa.' }
+        ]
+      },
+
+      exam4: {
+        short: '⚖️ Đề 4: SGK Chủ Đề 3 & 6', desc: 'Cân kg, Lít, Đồng hồ 24h & Lịch tháng',
+        title: 'Đề 4: Luyện Tập SGK Chủ Đề 3 & 6 (Đo Lường & Thời Gian)',
+        questions: [
+          { id:'e4_1', type:'mcq', topic:'SGK Bài 29 — Giờ 24h', text:'Câu 1. 15 giờ còn gọi là mấy giờ chiều?', options:['5 giờ chiều','3 giờ chiều','4 giờ chiều','2 giờ chiều'], answer:1, explain:'15 – 12 = 3 giờ chiều.' },
+          { id:'e4_2', type:'mcq', topic:'SGK Bài 29 — Giờ 24h', text:'Câu 2. 9 giờ tối trên đồng hồ 24 giờ là:', options:['19 giờ','20 giờ','21 giờ','22 giờ'], answer:2, explain:'9 + 12 = 21 giờ.' },
+          { id:'e4_3', type:'mcq', topic:'SGK Bài 30 — Đồng hồ', text:'Câu 3. Đồng hồ dưới đây chỉ mấy giờ?', visual:()=>svgClock(7,30,'',105), options:['7 giờ 30 phút','6 giờ 30 phút','8 giờ 30 phút','7 giờ 15 phút'], answer:0, explain:'Kim ngắn giữa 7 và 8, kim dài chỉ 6 → 7 giờ 30 phút.' },
+          { id:'e4_4', type:'mcq', topic:'SGK Bài 31 — Lịch', text:'Câu 4. Thứ Tư tuần này là ngày 8/12. Thứ Tư tuần sau là ngày:', options:['Ngày 14','Ngày 15','Ngày 16','Ngày 13'], answer:1, explain:'8 + 7 = 15.' },
+          { id:'e4_5', type:'mcq', topic:'SGK Bài 31 — Lịch', text:'Câu 5. Ngày 10 là Thứ Sáu. Ngày 13 cùng tháng là thứ mấy?', options:['Thứ Bảy','Chủ nhật','Thứ Hai','Thứ Ba'], answer:2, explain:'10 (T6) → 11 (T7) → 12 (CN) → 13 (Thứ Hai).' },
+          { id:'e4_6', type:'mcq', topic:'SGK Bài 14 — Cân kg', text:'Câu 6. Cân thăng bằng, túi gạo nặng bao nhiêu kg?', visual:()=>svgBalanceScale('Gạo',[5,3]), options:['2 kg','5 kg','8 kg','10 kg'], answer:2, explain:'5 + 3 = 8 kg.' },
+          { id:'e4_7', type:'mcq', topic:'SGK Bài 15 — Lít', text:'Câu 7. 18 l + 27 l – 9 l = ..... l. Điền số thích hợp:', options:['36 l','36','45','26 l'], answer:1, explain:'18 + 27 – 9 = 36 (đã có chữ l nên chỉ điền 36).' },
+          { id:'e4_8', type:'multi_fill', topic:'SGK Bài 16 — Lít', text:'Câu 8. Can lớn có 25 lít nước, rót đầy can nhỏ 9 lít. Can lớn còn lại mấy lít?', fields:[{label:'Còn lại (lít):',answer:'16'}], explain:'25 – 9 = 16 lít.' },
+          { id:'e4_9', type:'mcq', topic:'SGK Bài 15 — Cân kg', text:'Câu 9. Bao gạo nặng 15 kg, bao ngô nặng 18 kg. Cả hai bao nặng:', options:['32 kg','33 kg','23 kg','33'], answer:1, explain:'15 kg + 18 kg = 33 kg.' },
+          { id:'e4_10', type:'mcq', topic:'SGK Bài 29 — Giờ', text:'Câu 10. 1 ngày có bao nhiêu giờ?', options:['12 giờ','20 giờ','24 giờ','60 giờ'], answer:2, explain:'Một ngày có đúng 24 giờ.' },
+          { id:'e4_11', type:'mcq', topic:'SGK Bài 30 — Đồng hồ', text:'Câu 11. Lúc 5 giờ 15 phút, kim phút chỉ vào số nào?', options:['Số 12','Số 3','Số 5','Số 6'], answer:1, explain:'15 phút thì kim phút luôn chỉ số 3.' },
+          { id:'e4_12', type:'multi_fill', topic:'SGK Bài 15 — Cân đồng hồ', text:'Câu 12. Trên cân đồng hồ có 1 quả dưa và 1 quả cân 2 kg, kim cân chỉ 7 kg. Quả dưa nặng mấy kg?', fields:[{label:'Quả dưa (kg):',answer:'5'}], explain:'7 – 2 = 5 kg.' },
+          { id:'e4_13', type:'mcq', topic:'SGK Bài 29 — Giờ 24h', text:'Câu 13. 14 giờ còn gọi là mấy giờ chiều?', options:['1 giờ chiều','2 giờ chiều','3 giờ chiều','4 giờ chiều'], answer:1, explain:'14 – 12 = 2 giờ chiều.' },
+          { id:'e4_14', type:'mcq', topic:'SGK Bài 30 — Đồng hồ', text:'Câu 14. Đồng hồ nào chỉ 8 giờ 30 phút?', visual:()=>svgClock(8,15,'A',86)+svgClock(8,30,'B',86)+svgClock(9,30,'C',86)+svgClock(6,40,'D',86), options:['Đồng hồ A','Đồng hồ B','Đồng hồ C','Đồng hồ D'], answer:1, explain:'Đồng hồ B có kim ngắn qua 8, kim dài chỉ 6 → 8 giờ 30 phút.' },
+          { id:'e4_15', type:'multi_fill', topic:'SGK Bài 16 — Lít', text:'Câu 15. Mẹ mua 12 lít mật ong, đã biếu ông bà 5 lít. Hỏi mẹ còn lại mấy lít mật ong?', fields:[{label:'Còn lại (lít):',answer:'7'}], explain:'12 – 5 = 7 lít.' }
+        ]
+      },
+
+      exam5: {
+        short: '➕ Đề 5: SGK Chủ Đề 4 (Có Nhớ)', desc: 'Đặt tính cộng trừ có nhớ & Lời văn',
+        title: 'Đề 5: Luyện Tập SGK Chủ Đề 4 (Cộng, Trừ Có Nhớ Trong Phạm Vi 100)',
+        questions: [
+          { id:'e5_1', type:'mcq', topic:'SGK Bài 17 — Cộng có nhớ', text:'Câu 1. Kết quả phép tính 28 + 7 là:', options:['34','35','25','36'], answer:1, explain:'8 + 7 = 15 viết 5 nhớ 1; 2 + 1 = 3 → 35.' },
+          { id:'e5_2', type:'mcq', topic:'SGK Bài 20 — Trừ có nhớ', text:'Câu 2. Kết quả phép tính 61 – 8 là:', options:['53','52','54','63'], answer:0, explain:'11 – 8 = 3 viết 3 nhớ 1; 6 – 1 = 5 → 53.' },
+          { id:'e5_3', type:'mcq', topic:'SGK Bài 12 — Bẫy nhiều hơn', text:'Câu 3. Minh có 42 viên bi. Minh nhiều hơn Hùng 14 viên bi. Hỏi Hùng có mấy viên?', options:['56 viên','28 viên','38 viên','32 viên'], answer:1, explain:'Hùng ít hơn Minh → 42 – 14 = 28 viên.' },
+          { id:'e5_4', type:'mcq', topic:'SGK Bài 12 — Bẫy ít hơn', text:'Câu 4. Mai gấp được 27 ngôi sao. Mai ít hơn Lan 15 ngôi sao. Lan gấp được:', options:['12 ngôi sao','42 ngôi sao','32 ngôi sao','41 ngôi sao'], answer:1, explain:'Lan nhiều hơn Mai → 27 + 15 = 42 ngôi sao!' },
+          { id:'e5_5', type:'multi_fill', topic:'SGK Bài 19 & 22', text:'Câu 5. Đặt tính rồi tính:', fields:[{label:'39 + 48 =',answer:'87'},{label:'64 + 36 =',answer:'100'},{label:'80 – 27 =',answer:'53'},{label:'53 – 18 =',answer:'35'}], explain:'39+48=87; 64+36=100; 80–27=53; 53–18=35.' },
+          { id:'e5_6', type:'sign_fill', topic:'So sánh biểu thức', text:'Câu 6. Điền dấu ( > ; < ; = ):', fields:[{label:'45 + 18 [?] 62',answer:'>'},{label:'81 – 19 [?] 62',answer:'='},{label:'37 + 26 [?] 90 – 25',answer:'<'}], explain:'63 > 62; 62 = 62; 63 < 65.' },
+          { id:'e5_7', type:'multi_fill', topic:'Giải toán lời văn', text:'Câu 7. Hai lớp 2A và 2B có tất cả 72 học sinh. Lớp 2A có 37 học sinh. Lớp 2B có:', fields:[{label:'Lớp 2B (học sinh):',answer:'35'}], explain:'72 – 37 = 35 học sinh.' },
+          { id:'e5_8', type:'mcq', topic:'SGK Bài 20 — Cộng có nhớ', text:'Câu 8. Tổng của 46 và 38 là:', options:['74','84','83','73'], answer:1, explain:'6+8=14 viết 4 nhớ 1; 4+3+1=8 → 84.' },
+          { id:'e5_9', type:'mcq', topic:'SGK Bài 23 — Trừ có nhớ', text:'Câu 9. Hiệu của 100 và 28 là:', options:['82','72','62','78'], answer:1, explain:'100 – 28 = 72.' },
+          { id:'e5_10', type:'multi_fill', topic:'SGK Bài 24 — Lời văn', text:'Câu 10. Cửa hàng có 64 chiếc bánh, buổi sáng bán được 28 chiếc. Hỏi còn lại bao nhiêu chiếc bánh?', fields:[{label:'Còn lại (chiếc):',answer:'36'}], explain:'64 – 28 = 36 chiếc bánh.' },
+          { id:'e5_11', type:'multi_fill', topic:'SGK Bài 19 — Đặt tính', text:'Câu 11. Đặt tính rồi tính:', fields:[{label:'57 + 8 =',answer:'65'},{label:'74 – 9 =',answer:'65'},{label:'48 + 47 =',answer:'95'},{label:'91 – 56 =',answer:'35'}], explain:'57+8=65; 74–9=65; 48+47=95; 91–56=35.' },
+          { id:'e5_12', type:'multi_fill', topic:'SGK Bài 24 — Lời văn', text:'Câu 12. Thư viện có 85 quyển truyện, cho học sinh mượn 39 quyển. Hỏi thư viện còn lại bao nhiêu quyển truyện?', fields:[{label:'Còn lại (quyển):',answer:'46'}], explain:'85 – 39 = 46 quyển truyện.' }
+        ]
+      },
+
+      exam6: {
+        short: '📐 Đề 6: SGK Chủ Đề 5 (Hình Phẳng)', desc: '3 điểm thẳng hàng, Đường gấp khúc, Tứ giác',
+        title: 'Đề 6: Luyện Tập SGK Chủ Đề 5 (Hình Phẳng & Đường Gấp Khúc)',
+        questions: [
+          { id:'e6_1', type:'mcq', topic:'SGK Bài 25 — 3 điểm thẳng hàng', text:'Câu 1. Quan sát hình vẽ, ba điểm nào thẳng hàng?', visual:()=>svgCollinearPoints(), options:['A, B, D','A, B, C','B, C, D','A, C, D'], answer:1, explain:'Ba điểm A, B, C cùng nằm trên một đường thẳng nên thẳng hàng!' },
+          { id:'e6_2', type:'mcq', topic:'SGK Bài 26 — Đường gấp khúc', text:'Câu 2. Đường gấp khúc ABCD có AB=14cm, BC=16cm, CD=25cm. Độ dài là:', visual:()=>svgPolyline(14,16,25), options:['45 cm','55 cm','50 cm','30 cm'], answer:1, explain:'14 + 16 + 25 = 55 cm.' },
+          { id:'e6_3', type:'mcq', topic:'SGK Bài 25 — Đoạn thẳng', text:'Câu 3. Đoạn thẳng AB có A ở vạch 3 cm, B ở vạch 10 cm. AB dài:', visual:()=>svgRulerAB(3,10), options:['10 cm','13 cm','7 cm','6 cm'], answer:2, explain:'10 – 3 = 7 cm.' },
+          { id:'e6_4', type:'mcq', topic:'SGK Bài 27 — Hình tứ giác', text:'Câu 4. Hình tứ giác là hình có mấy cạnh thẳng?', options:['3 cạnh','4 cạnh','5 cạnh','2 cạnh'], answer:1, explain:'Tứ = 4 → Hình tứ giác luôn có đúng 4 cạnh.' },
+          { id:'e6_5', type:'multi_fill', topic:'SGK Bài 28 — Đếm hình', text:'Câu 5. Hình dưới đây có mấy tam giác và mấy tứ giác?', visual:()=>svgCau22Shape(false), explainVisual:()=>svgCau22Shape(true), fields:[{label:'Tam giác:',answer:'2'},{label:'Tứ giác:',answer:'4'}], explain:'Nhìn hình đánh số (1),(2),(3): Tam giác gồm (1),(2) = 2 hình. Tứ giác gồm (3), (1+2), (2+3), (1+2+3) = 4 hình.' },
+          { id:'e6_6', type:'mcq', topic:'SGK Bài 25 — Đoạn thẳng', text:'Câu 6. Đoạn thẳng AC dài 13 cm, điểm B nằm giữa A và C sao cho AB = 6 cm. Độ dài đoạn thẳng BC là:', options:['19 cm','7 cm','6 cm','8 cm'], answer:1, explain:'BC = AC – AB = 13 – 6 = 7 cm (SGK trang 130).' },
+          { id:'e6_7', type:'mcq', topic:'SGK Bài 26 — Đường gấp khúc', text:'Câu 7. Đường gấp khúc MNPQ có MN = 4 cm, NP = 3 cm, PQ = 6 cm. Độ dài MNPQ là:', visual:()=>svgPolyline(4,3,6), options:['7 cm','12 cm','13 cm','14 cm'], answer:2, explain:'4 + 3 + 6 = 13 cm (SGK trang 136).' },
+          { id:'e6_8', type:'multi_fill', topic:'SGK Tr.137 — Đếm hình', text:'Câu 8. Hình thang dưới đây có bao nhiêu hình tam giác và hình tứ giác?', visual:()=>svgSgk137Shape(false), explainVisual:()=>svgSgk137Shape(true), fields:[{label:'Tam giác:',answer:'2'},{label:'Tứ giác:',answer:'4'}], explain:'Nhìn hình đánh số (1),(2),(3): Tam giác gồm (2),(3) = 2 hình. Tứ giác gồm (1), (1+2), (2+3), (1+2+3) = 4 hình!' },
+          { id:'e6_9', type:'mcq', topic:'SGK Bài 26 — Đường gấp khúc', text:'Câu 9. Đường gấp khúc gồm 3 đoạn thẳng dài 10 cm, 25 cm và 15 cm. Tổng độ dài là:', visual:()=>svgPolyline(10,25,15), options:['40 cm','50 cm','45 cm','35 cm'], answer:1, explain:'10 + 25 + 15 = 50 cm.' },
+          { id:'e6_10', type:'multi_fill', topic:'SGK Bài 28 — Đếm hình', text:'Câu 10. Hình tam giác chia 3 phần có mấy hình tam giác?', visual:()=>svgTriParts(3,false), explainVisual:()=>svgTriParts(3,true), fields:[{label:'Số tam giác:',answer:'6'}], explain:'3 + 2 + 1 = 6 hình tam giác!' },
+          { id:'e6_11', type:'mcq', topic:'SGK Bài 25 — Thước đo', text:'Câu 11. Điểm A ở vạch 2 cm, điểm B ở vạch 8 cm. Đoạn thẳng AB dài:', visual:()=>svgRulerAB(2,8), options:['8 cm','10 cm','6 cm','5 cm'], answer:2, explain:'8 – 2 = 6 cm.' },
+          { id:'e6_12', type:'multi_fill', topic:'SGK Bài 28 — Đếm hình', text:'Câu 12. Hình chữ nhật chia 3 cột có bao nhiêu hình tứ giác?', visual:()=>svgRectCols(3,false), explainVisual:()=>svgRectCols(3,true), fields:[{label:'Số tứ giác:',answer:'6'}], explain:'3 + 2 + 1 = 6 hình tứ giác!' }
+        ]
+      },
+
+      exam7: {
+        short: '🔺 Đề 7: Chuyên Sâu Đếm Hình (8 bài)', desc: '8 dạng đếm hình khó nhất thi HK1 (Có ký hiệu khi giải)',
+        title: 'Đề 7: Chuyên Đề Luyện Đếm Hình Siêu Chuẩn',
+        questions: [
+          { id:'e7_1', type:'multi_fill', topic:'Đếm hình (Câu 22)', text:'Bài 1. Hình bình hành chia 3 mảnh:', visual:()=>svgCau22Shape(false), explainVisual:()=>svgCau22Shape(true), fields:[{label:'Tam giác:',answer:'2'},{label:'Tứ giác:',answer:'4'}], explain:'Nhìn hình đã đánh số (1),(2),(3) ở trên:<br>• <b>Tam giác:</b> (1), (2) → 2 hình.<br>• <b>Tứ giác:</b> (3), ghép (1+2), ghép (2+3), cả hình (1+2+3) → 4 hình.' },
+          { id:'e7_2', type:'multi_fill', topic:'Đếm tam giác (SGK Tr.131)', text:'Bài 2. Hình tam giác chia 3 phần từ đỉnh:', visual:()=>svgTriParts(3,false), explainVisual:()=>svgTriParts(3,true), fields:[{label:'Số tam giác:',answer:'6'}], explain:'Nhìn hình đánh số (1),(2),(3):<br>• 1 mảnh: (1), (2), (3) → 3 hình.<br>• 2 mảnh: (1+2), (2+3) → 2 hình.<br>• 3 mảnh: (1+2+3) → 1 hình. Tổng = 6 tam giác!' },
+          { id:'e7_3', type:'multi_fill', topic:'Đếm tam giác (Khó)', text:'Bài 3. Hình tam giác chia 4 phần từ đỉnh:', visual:()=>svgTriParts(4,false), explainVisual:()=>svgTriParts(4,true), fields:[{label:'Số tam giác:',answer:'10'}], explain:'Nhìn hình đánh số (1),(2),(3),(4): 4 đơn + 3 đôi (1+2, 2+3, 3+4) + 2 ba (1+2+3, 2+3+4) + 1 to (1+2+3+4) = 10 tam giác!' },
+          { id:'e7_4', type:'multi_fill', topic:'Hình chữ nhật 2 đường chéo', text:'Bài 4. Hình chữ nhật có 2 đường chéo cắt nhau:', visual:()=>svgRectDiag(false), explainVisual:()=>svgRectDiag(true), fields:[{label:'Tam giác:',answer:'8'},{label:'Tứ giác:',answer:'1'}], explain:'Nhìn hình đánh số (1),(2),(3),(4):<br>• <b>8 Tam giác:</b> 4 mảnh đơn (1),(2),(3),(4) + 4 mảnh ghép đôi (1+2), (2+3), (3+4), (4+1).<br>• <b>1 Tứ giác:</b> cả hình (1+2+3+4).' },
+          { id:'e7_5', type:'multi_fill', topic:'Đếm tứ giác', text:'Bài 5. Hình chữ nhật chia thành 3 cột:', visual:()=>svgRectCols(3,false), explainVisual:()=>svgRectCols(3,true), fields:[{label:'Số tứ giác:',answer:'6'}], explain:'Nhìn hình đánh số (1),(2),(3): 3 đơn (1),(2),(3) + 2 đôi (1+2),(2+3) + 1 to (1+2+3) = 6 tứ giác!' },
+          { id:'e7_6', type:'multi_fill', topic:'Đếm hình ngôi nhà', text:'Bài 6. Hình ngôi nhà gồm mái chia đôi và thân:', visual:()=>svgHouseShape(false), explainVisual:()=>svgHouseShape(true), fields:[{label:'Tam giác:',answer:'3'},{label:'Tứ giác:',answer:'1'}], explain:'Nhìn hình đánh số (1),(2),(3):<br>• <b>3 Tam giác:</b> (1), (2), ghép mái (1+2).<br>• <b>1 Tứ giác:</b> thân nhà (3). (Cả ngôi nhà có 5 cạnh nên không phải tứ giác!)' },
+          { id:'e7_7', type:'multi_fill', topic:'SGK Tr.137 — Bài 5', text:'Bài 7. Hình thang chia 3 mảnh (Bài 5 Trang 137 SGK):', visual:()=>svgSgk137Shape(false), explainVisual:()=>svgSgk137Shape(true), fields:[{label:'Tam giác:',answer:'2'},{label:'Tứ giác:',answer:'4'}], explain:'Nhìn hình đánh số (1),(2),(3):<br>• <b>2 Tam giác:</b> (2), (3).<br>• <b>4 Tứ giác:</b> (1), ghép (1+2), ghép (2+3), cả hình (1+2+3)!' },
+          { id:'e7_8', type:'multi_fill', topic:'Đếm tứ giác (Khó)', text:'Bài 8. Hình chữ nhật chia thành 4 cột bằng nhau:', visual:()=>svgRectCols(4,false), explainVisual:()=>svgRectCols(4,true), fields:[{label:'Số tứ giác:',answer:'10'}], explain:'Nhìn hình đánh số (1),(2),(3),(4): 4 + 3 + 2 + 1 = 10 hình tứ giác!' }
+        ]
+      },
+
+      exam8: {
+        short: '⚡ Đề 8: Tính Nhanh & Điểm 10', desc: 'Ghép cặp tròn chục & Tìm x cơ bản',
+        title: 'Đề 8: Chuyên Đề Tính Nhanh & Toán Tư Duy Điểm 10',
+        questions: [
+          { id:'e8_1', type:'multi_fill', topic:'Ghép cặp cộng', text:'Bài 1. Tính nhanh:', fields:[{label:'11 + 22 + 28 + 39 =',answer:'100'},{label:'16 + 25 + 24 + 15 =',answer:'80'}], explain:'(11+39)+(22+28)=100; (16+24)+(25+15)=80.' },
+          { id:'e8_2', type:'multi_fill', topic:'Ghép cặp trừ', text:'Bài 2. Tính nhanh:', fields:[{label:'54 + 38 – 4 – 8 =',answer:'80'},{label:'67 + 29 – 7 – 9 =',answer:'80'}], explain:'(54–4)+(38–8)=80; (67–7)+(29–9)=80.' },
+          { id:'e8_3', type:'multi_fill', topic:'Dãy số cộng', text:'Bài 3. Tính nhanh dãy số:', fields:[{label:'1 + 3 + 5 + 7 + 9 =',answer:'25'},{label:'2 + 4 + 6 + 8 + 10 =',answer:'30'}], explain:'(1+9)+(3+7)+5=25; (2+8)+(4+6)+10=30.' },
+          { id:'e8_4', type:'mcq', topic:'Tìm số hạng', text:'Bài 4. Tìm số điền vào ? để: ? + 28 = 63', options:['35','45','91','34'], answer:0, explain:'63 – 28 = 35.' },
+          { id:'e8_5', type:'mcq', topic:'Tìm số bị trừ', text:'Bài 5. Tìm số điền vào ? để: ? – 19 = 36', options:['17','45','55','54'], answer:2, explain:'36 + 19 = 55.' },
+          { id:'e8_6', type:'mcq', topic:'Tư duy số', text:'Bài 6. Hiệu của số lớn nhất có 2 chữ số (99) và số bé nhất có 2 chữ số (10) là:', options:['88','89','90','79'], answer:1, explain:'99 – 10 = 89.' },
+          { id:'e8_7', type:'multi_fill', topic:'Tính nhanh', text:'Bài 7. Tính nhanh:', fields:[{label:'21 + 22 + 28 + 29 =',answer:'100'},{label:'45 + 37 – 5 – 7 =',answer:'70'}], explain:'(21+29)+(22+28)=50+50=100; (45–5)+(37–7)=40+30=70.' },
+          { id:'e8_8', type:'mcq', topic:'Tìm số trừ', text:'Bài 8. Tìm số điền vào dấu ? để: 72 – ? = 28', options:['44','54','100','46'], answer:0, explain:'Muốn tìm số trừ ta lấy Số bị trừ trừ Hiệu: 72 – 28 = 44.' },
+          { id:'e8_9', type:'multi_fill', topic:'Chuỗi phép tính', text:'Bài 9. Tính nhẩm nhanh:', fields:[{label:'35 + 15 – 20 + 40 =',answer:'70'},{label:'90 – 30 + 25 – 15 =',answer:'70'}], explain:'35+15=50, 50–20=30, 30+40=70; 90–30=60, 60+25=85, 85–15=70.' },
+          { id:'e8_10', type:'mcq', topic:'Tư duy số', text:'Bài 10. Số lớn nhất có hai chữ số mà tổng hai chữ số bằng 9 là:', options:['81','90','72','99'], answer:1, explain:'Để số lớn nhất thì hàng chục phải lớn nhất (chọn 9), hàng đơn vị là 0 → 90 (9+0=9).' }
+        ]
+      },
+
+      exam9: {
+        short: '📖 Đề 9: Chuẩn SGK Bài 34–36', desc: 'Đúng các bài trang 129–137 SGK Tập 1',
+        title: 'Đề 9: Ôn Tập Chuẩn SGK Toán 2 KNTT (Bài 34, 35, 36 — Trang 129–137)',
+        questions: [
+          { id:'e9_1', type:'mcq', topic:'SGK Tr.135 — Tia số', text:'Câu 1 (SGK tr.135). Trên tia số có các vạch liên tiếp: 34, 35, 36, ..., ?, ..., 44 (dấu ? cách số 44 đúng 3 vạch về bên trái). Số thích hợp với ? là:', options:['39','40','41','42'], answer:2, explain:'Đếm lùi từ 44: 43, 42, 41 (hoặc đếm tiến từ 36: 37, 38, 39, 40, 41) → 41!' },
+          { id:'e9_2', type:'mcq', topic:'SGK Tr.135 — Lịch', text:'Câu 2 (SGK tr.135). Nếu ngày 19 tháng 12 là thứ Hai thì ngày 22 tháng 12 là:', options:['Thứ Tư','Thứ Năm','Thứ Sáu','Thứ Ba'], answer:1, explain:'19 (Thứ Hai) → 20 (Thứ Ba) → 21 (Thứ Tư) → 22 (Thứ Năm).' },
+          { id:'e9_3', type:'mcq', topic:'SGK Tr.132 — Cân đồng hồ', text:'Câu 3 (SGK tr.132). Trên đĩa cân đồng hồ có 1 túi gạo và 1 quả cân 1 kg. Kim cân chỉ đúng số 6 kg. Hỏi túi gạo cân nặng mấy kg?', options:['7 kg','5 kg','6 kg','4 kg'], answer:1, explain:'Cả túi gạo và quả cân 1 kg nặng 6 kg → Túi gạo nặng: 6 – 1 = 5 kg!', wrongHints:{0:'Cẩn thận bẫy! Kim cân chỉ 6 kg là TỔNG cả gạo và quả cân 1 kg, nên phải lấy 6 – 1 = 5 kg.'} },
+          { id:'e9_4', type:'mcq', topic:'SGK Tr.134 — Lít nước', text:'Câu 4 (SGK tr.134). Trong thùng có 15 lít nước. Múc hết nước từ thùng rót vừa đầy 3 can nào sau đây?', options:['Can 3 l, 10 l, 5 l','Can 2 l, 5 l, 15 l','Can 10 l, 2 l, 3 l','Can 10 l, 4 l, 2 l'], answer:2, explain:'Tính tổng 3 can: 10 + 2 + 3 = 15 lít (vừa khít thùng 15 lít!).' },
+          { id:'e9_5', type:'mcq', topic:'SGK Tr.136 — Đường gấp khúc', text:'Câu 5 (SGK tr.136). Kiến đi đến miếng bánh theo 2 đường: đường ABC gồm 52 cm và 38 cm; đường MNPQ gồm 39 cm, 23 cm và 35 cm. Đường nào ngắn hơn?', options:['Đường ABC ngắn hơn (90 cm < 97 cm)','Đường MNPQ ngắn hơn','Hai đường dài bằng nhau','Đường ABC dài 80 cm'], answer:0, explain:'ABC = 52 + 38 = 90 cm; MNPQ = 39 + 23 + 35 = 97 cm → Đường ABC ngắn hơn!' },
+          { id:'e9_6', type:'mcq', topic:'SGK Tr.137 — Đếm hình', text:'Câu 6 (SGK tr.137 — Bài 5). Số hình tứ giác có trong hình dưới đây là:', visual:()=>svgSgk137Shape(false), explainVisual:()=>svgSgk137Shape(true), options:['2','3','4','5'], answer:2, explain:'Nhìn hình đã đánh số (1),(2),(3): Tứ giác gồm (1), ghép (1+2), ghép (2+3), và cả hình (1+2+3) → 4 hình tứ giác!' },
+          { id:'e9_7', type:'multi_fill', topic:'SGK Tr.137 — Dung tích', text:'Câu 7 (SGK tr.137). Từ một can đầy 10 lít nước, rót đầy vào 2 cái ca (mỗi ca 2 lít). Hỏi trong can còn lại bao nhiêu lít nước?', fields:[{label:'Còn lại (lít):',answer:'6'}], explain:'10 – 2 – 2 = 6 lít nước.' },
+          { id:'e9_8', type:'multi_fill', topic:'SGK Tr.137 — Lời văn', text:'Câu 8 (SGK tr.137). Lớp 2A quyên góp được 83 quyển sách, lớp 2B quyên góp ít hơn lớp 2A là 18 quyển sách. Hỏi lớp 2B quyên góp bao nhiêu quyển sách?', fields:[{label:'Lớp 2B (quyển):',answer:'65'}], explain:'83 – 18 = 65 quyển sách.' },
+          { id:'e9_9', type:'multi_fill', topic:'SGK Tr.137 — Chuỗi tính', text:'Câu 9 (SGK tr.137). Điền kết quả cuối cùng của 2 chuỗi phép tính:', fields:[{label:'a) 62 – 6 + 27 – 40 =',answer:'43'},{label:'b) 27 + 5 – 19 + 30 =',answer:'43'}], explain:'a) 62–6=56; 56+27=83; 83–40=43. b) 27+5=32; 32–19=13; 13+30=43.' }
+        ]
+      },
+
+      exam10: {
+        short: '🏆 Đề 10: Tổng Hợp Thi Thử Số 1 (20 câu)', desc: 'Chuẩn 40 phút — Đa dạng đủ 7 Chủ đề như 2 file ôn tập',
+        title: 'Đề 10: Đề Thi Thử Tổng Hợp HK1 — Số 1 (20 câu — 40 phút)',
+        questions: [
+          { id:'e10_1', type:'mcq', topic:'Cấu tạo số', text:'Câu 1. Số liền trước của số lớn nhất có 2 chữ số là:', options:['100','99','98','90'], answer:2, explain:'Số lớn nhất có 2 chữ số là 99 → Số liền trước là 98.' },
+          { id:'e10_2', type:'mcq', topic:'Đọc viết số', text:'Câu 2. Số "Bảy mươi tư" viết là:', options:['47','74','70','40'], answer:1, explain:'7 chục và 4 đơn vị viết là 74.' },
+          { id:'e10_3', type:'mcq', topic:'Thành phần phép tính', text:'Câu 3. Trong phép tính 73 – 28 = 45, số 28 gọi là:', options:['Số bị trừ','Số trừ','Hiệu','Tổng'], answer:1, explain:'28 đứng sau dấu trừ nên gọi là Số trừ.' },
+          { id:'e10_4', type:'mcq', topic:'Thành phần phép tính', text:'Câu 4. Tổng của 39 và 25 là:', options:['54','64','14','65'], answer:1, explain:'39 + 25 = 64.' },
+          { id:'e10_5', type:'mcq', topic:'So sánh số', text:'Câu 5. Sắp xếp 49, 94, 54, 45 theo thứ tự tăng dần:', options:['45; 49; 54; 94','49; 45; 54; 94','94; 54; 49; 45','45; 54; 49; 94'], answer:0, explain:'Tăng dần: 45 < 49 < 54 < 94.' },
+          { id:'e10_6', type:'mcq', topic:'Cộng qua 10', text:'Câu 6. Phép tính nào có tổng bằng 14?', options:['8 + 5','9 + 6','7 + 7','6 + 7'], answer:2, explain:'7 + 7 = 14.' },
+          { id:'e10_7', type:'mcq', topic:'Bẫy đơn vị đo', text:'Câu 7. 26 l + 19 l = .... l. Số thích hợp điền vào chỗ chấm là:', options:['45 l','45','35','44 l'], answer:1, explain:'26 + 19 = 45 (đã có chữ l sau chỗ chấm nên chỉ điền 45!).', wrongHints:{0:'Bẫy đơn vị! Sau chỗ chấm đã ghi sẵn chữ l rồi.'} },
+          { id:'e10_8', type:'mcq', topic:'Đơn vị đo', text:'Câu 8. Đơn vị thích hợp đo khối lượng một con gà là:', options:['lít','cm','kg','giờ'], answer:2, explain:'Khối lượng đo bằng kg.' },
+          { id:'e10_9', type:'mcq', topic:'Cân đĩa', text:'Câu 9. Cân thăng bằng, túi muối nặng mấy kg?', visual:()=>svgBalanceScale('Muối',[5,1]), options:['5 kg','1 kg','6 kg','4 kg'], answer:2, explain:'5 + 1 = 6 kg.' },
+          { id:'e10_10', type:'mcq', topic:'Xem đồng hồ 24h', text:'Câu 10. 17 giờ còn gọi là:', options:['5 giờ chiều','6 giờ chiều','7 giờ tối','4 giờ chiều'], answer:0, explain:'17 – 12 = 5 giờ chiều.' },
+          { id:'e10_11', type:'mcq', topic:'Xem đồng hồ', text:'Câu 11. Đồng hồ dưới đây chỉ mấy giờ?', visual:()=>svgClock(2,15,'',105), options:['2 giờ 15 phút','3 giờ 10 phút','2 giờ 30 phút','3 giờ 15 phút'], answer:0, explain:'Kim ngắn chỉ số 2, kim dài chỉ số 3 → 2 giờ 15 phút.' },
+          { id:'e10_12', type:'mcq', topic:'Xem đồng hồ', text:'Câu 12. Đồng hồ nào dưới đây chỉ 6 giờ 30 phút?', visual:()=>svgClock(6,15,'A',86)+svgClock(6,30,'B',86)+svgClock(3,30,'C',86)+svgClock(12,30,'D',86), options:['Đồng hồ A','Đồng hồ B','Đồng hồ C','Đồng hồ D'], answer:1, explain:'Đồng hồ B có kim ngắn qua số 6, kim dài chỉ số 6 → 6 giờ 30 phút.' },
+          { id:'e10_13', type:'mcq', topic:'Xem lịch', text:'Câu 13. Hôm nay thứ Ba ngày 10/12. Thứ Ba tuần sau là ngày:', options:['Ngày 16','Ngày 17','Ngày 18','Ngày 15'], answer:1, explain:'10 + 7 = 17.' },
+          { id:'e10_14', type:'mcq', topic:'Thước đo cm', text:'Câu 14. Đoạn thẳng AB dài bao nhiêu cm?', visual:()=>svgRulerAB(1,9), options:['9 cm','10 cm','8 cm','7 cm'], answer:2, explain:'9 – 1 = 8 cm.' },
+          { id:'e10_15', type:'mcq', topic:'Đường gấp khúc', text:'Câu 15. Độ dài đường gấp khúc ABCD là:', visual:()=>svgPolyline(15,17,20), options:['42 cm','52 cm','32 cm','51 cm'], answer:1, explain:'15 + 17 + 20 = 52 cm.' },
+          { id:'e10_16', type:'multi_fill', topic:'Đếm hình', text:'Câu 16. Hình dưới đây có bao nhiêu hình tam giác?', visual:()=>svgTriParts(3,false), explainVisual:()=>svgTriParts(3,true), fields:[{label:'Số tam giác:',answer:'6'}], explain:'Nhìn hình đánh số (1),(2),(3): 3 đơn + 2 đôi (1+2, 2+3) + 1 to (1+2+3) = 6 tam giác!' },
+          { id:'e10_17', type:'multi_fill', topic:'Tự luận — Đặt tính', text:'Câu 17. Đặt tính rồi tính:', fields:[{label:'48 + 37 =',answer:'85'},{label:'75 + 25 =',answer:'100'},{label:'92 – 46 =',answer:'46'},{label:'60 – 24 =',answer:'36'}], explain:'48+37=85; 75+25=100; 92–46=46; 60–24=36.' },
+          { id:'e10_18', type:'sign_fill', topic:'Tự luận — So sánh', text:'Câu 18. Điền dấu ( > ; < ; = ):', fields:[{label:'56 + 18 [?] 75',answer:'<'},{label:'84 – 29 [?] 55',answer:'='},{label:'49 + 23 [?] 90 – 19',answer:'>'}], explain:'74 < 75; 55 = 55; 72 > 71.' },
+          { id:'e10_19', type:'multi_fill', topic:'Tự luận — Lời văn', text:'Câu 19. Thùng thứ nhất có 54 lít dầu. Thùng thứ nhất nhiều hơn thùng thứ hai 18 lít dầu. Hỏi thùng thứ hai có bao nhiêu lít dầu?', fields:[{label:'Thùng thứ hai (lít):',answer:'36'}], explain:'Thùng hai ít hơn thùng nhất → 54 – 18 = 36 lít.' },
+          { id:'e10_20', type:'multi_fill', topic:'Tự luận — Tính nhanh', text:'Câu 20. Tính nhanh:', fields:[{label:'a) 17 + 26 + 24 + 33 =',answer:'100'},{label:'b) 55 + 34 – 5 – 4 =',answer:'80'}], explain:'a) (17+33)+(26+24)=50+50=100; b) (55–5)+(34–4)=50+30=80.' }
+        ]
+      },
+
+      exam11: {
+        short: '🏆 Đề 11: Tổng Hợp Thi Thử Số 2 (20 câu)', desc: 'Chuẩn 40 phút — Đầy đủ Trắc nghiệm + Tự luận',
+        title: 'Đề 11: Đề Thi Thử Tổng Hợp HK1 — Số 2 (20 câu — 40 phút)',
+        questions: [
+          { id:'e11_1', type:'mcq', topic:'Đọc viết số', text:'Câu 1. Số 85 đọc là:', options:['Tám năm','Tám mươi năm','Tám mươi lăm','Năm mươi tám'], answer:2, explain:'85 đọc là Tám mươi lăm.' },
+          { id:'e11_2', type:'mcq', topic:'Cấu tạo số', text:'Câu 2. Số gồm 7 chục và 0 đơn vị là:', options:['7','70','700','17'], answer:1, explain:'7 chục và 0 đơn vị là 70.' },
+          { id:'e11_3', type:'mcq', topic:'Thành phần phép tính', text:'Câu 3. Số bị trừ là 64, số trừ là 29. Hiệu là:', options:['93','35','45','36'], answer:1, explain:'64 – 29 = 35.' },
+          { id:'e11_4', type:'mcq', topic:'So sánh số', text:'Câu 4. Sắp xếp 67, 76, 59, 71 theo thứ tự giảm dần (lớn đến bé):', options:['59; 67; 71; 76','76; 71; 67; 59','76; 67; 71; 59','71; 76; 67; 59'], answer:1, explain:'Giảm dần: 76 > 71 > 67 > 59.' },
+          { id:'e11_5', type:'mcq', topic:'Trừ qua 10', text:'Câu 5. Kết quả của 15 – 8 + 7 là:', options:['13','14','15','12'], answer:1, explain:'15 – 8 = 7; 7 + 7 = 14.' },
+          { id:'e11_6', type:'mcq', topic:'Đơn vị đo', text:'Câu 6. Để đo dung tích chai nước mắm, ta dùng đơn vị:', options:['kg','cm','lít','phút'], answer:2, explain:'Chất lỏng đo bằng lít.' },
+          { id:'e11_7', type:'mcq', topic:'Cân đĩa', text:'Câu 7. Cân thăng bằng. Quả bí ngô nặng:', visual:()=>svgBalanceScale('Bí ngô',[5,4]), options:['5 kg','4 kg','9 kg','1 kg'], answer:2, explain:'5 + 4 = 9 kg.' },
+          { id:'e11_8', type:'mcq', topic:'Cân đồng hồ', text:'Câu 8. Trên cân đồng hồ có 1 túi cam và quả cân 2 kg, kim cân chỉ 8 kg. Túi cam nặng:', options:['10 kg','6 kg','8 kg','5 kg'], answer:1, explain:'8 – 2 = 6 kg.' },
+          { id:'e11_9', type:'mcq', topic:'Xem lịch', text:'Câu 9. Thứ Sáu ngày 15/12. Thứ Sáu tuần sau là ngày nào?', options:['Ngày 21','Ngày 22','Ngày 23','Ngày 20'], answer:1, explain:'15 + 7 = 22.' },
+          { id:'e11_10', type:'mcq', topic:'Xem lịch', text:'Câu 10. Ngày 8/10 là Thứ Bảy. Ngày 11/10 cùng năm là thứ mấy?', options:['Chủ nhật','Thứ Hai','Thứ Ba','Thứ Tư'], answer:2, explain:'8(T7) → 9(CN) → 10(T2) → 11(Thứ Ba).' },
+          { id:'e11_11', type:'mcq', topic:'Xem đồng hồ', text:'Câu 11. 21 giờ còn gọi là:', options:['7 giờ tối','8 giờ tối','9 giờ tối','10 giờ tối'], answer:2, explain:'21 – 12 = 9 giờ tối.' },
+          { id:'e11_12', type:'mcq', topic:'Xem đồng hồ', text:'Câu 12. Đồng hồ dưới đây chỉ mấy giờ?', visual:()=>svgClock(9,30,'',105), options:['9 giờ 30 phút','10 giờ 30 phút','6 giờ 45 phút','9 giờ 15 phút'], answer:0, explain:'Kim ngắn qua số 9, kim dài chỉ số 6 → 9 giờ 30 phút.' },
+          { id:'e11_13', type:'mcq', topic:'Ba điểm thẳng hàng', text:'Câu 13. Ba điểm nào thẳng hàng trong hình dưới đây?', visual:()=>svgCollinearPoints(), options:['A, B, D','A, B, C','B, C, D','A, C, D'], answer:1, explain:'A, B, C cùng nằm trên 1 đường thẳng.' },
+          { id:'e11_14', type:'mcq', topic:'Đường gấp khúc', text:'Câu 14. Độ dài đường gấp khúc ABCD là:', visual:()=>svgPolyline(18,22,15), options:['45 cm','55 cm','50 cm','40 cm'], answer:1, explain:'18 + 22 + 15 = 55 cm.' },
+          { id:'e11_15', type:'mcq', topic:'Thước đo cm', text:'Câu 15. Điểm A ở vạch 3 cm, điểm B ở vạch 10 cm. AB dài:', visual:()=>svgRulerAB(3,10), options:['10 cm','13 cm','7 cm','6 cm'], answer:2, explain:'10 – 3 = 7 cm.' },
+          { id:'e11_16', type:'multi_fill', topic:'Đếm hình', text:'Câu 16. Hình chữ nhật có 2 đường chéo dưới đây có bao nhiêu tam giác và tứ giác?', visual:()=>svgRectDiag(false), explainVisual:()=>svgRectDiag(true), fields:[{label:'Tam giác:',answer:'8'},{label:'Tứ giác:',answer:'1'}], explain:'Nhìn hình đánh số (1),(2),(3),(4): 4 đơn + 4 ghép đôi (1+2, 2+3, 3+4, 4+1) = 8 tam giác; và 1 tứ giác to.' },
+          { id:'e11_17', type:'multi_fill', topic:'Tự luận — Đặt tính', text:'Câu 17. Đặt tính rồi tính:', fields:[{label:'69 + 24 =',answer:'93'},{label:'81 – 35 =',answer:'46'},{label:'70 – 18 =',answer:'52'},{label:'37 + 45 =',answer:'82'}], explain:'69+24=93; 81–35=46; 70–18=52; 37+45=82.' },
+          { id:'e11_18', type:'multi_fill', topic:'Tự luận — Lời văn', text:'Câu 18. Nhà Lan nuôi 28 con gà. Số gà ít hơn số vịt là 17 con. Hỏi nhà Lan nuôi bao nhiêu con vịt?', fields:[{label:'Số con vịt:',answer:'45'}], explain:'Gà ít hơn vịt → Vịt NHIỀU HƠN gà → 28 + 17 = 45 con vịt!' },
+          { id:'e11_19', type:'multi_fill', topic:'Tự luận — Lời văn', text:'Câu 19. Cửa hàng có 75 kg gạo, đã bán 38 kg gạo. Hỏi cửa hàng còn lại bao nhiêu kg gạo?', fields:[{label:'Còn lại (kg):',answer:'37'}], explain:'75 – 38 = 37 kg gạo.' },
+          { id:'e11_20', type:'multi_fill', topic:'Tự luận — Tính nhanh', text:'Câu 20. Tính nhanh:', fields:[{label:'a) 63 + 45 – 3 – 5 =',answer:'100'},{label:'b) 14 + 25 + 16 + 25 =',answer:'80'}], explain:'a) (63–3)+(45–5)=100; b) (14+16)+(25+25)=80.' }
+        ]
+      },
+
+      exam12: {
+        short: '🌟 Đề 12: Tổng Hợp Nâng Cao (15 câu)', desc: 'Thử thách chống mọi loại bẫy HK1 lấy điểm 10',
+        title: 'Đề 12: Đề Thi Thử Tổng Hợp Nâng Cao — Chinh Phục Điểm 10 (15 câu)',
+        questions: [
+          { id:'e12_1', type:'mcq', topic:'Tư duy số', text:'Câu 1. Từ ba chữ số 2, 5, 8, số lớn nhất có 2 chữ số khác nhau lập được là:', options:['88','85','82','58'], answer:1, explain:'Hai chữ số khác nhau lớn nhất là 8 và 5 → 85.' },
+          { id:'e12_2', type:'mcq', topic:'Tư duy số', text:'Câu 2. Tổng của số lớn nhất có 1 chữ số và số bé nhất có 2 chữ số là:', options:['19','20','18','99'], answer:0, explain:'9 + 10 = 19.' },
+          { id:'e12_3', type:'mcq', topic:'Tư duy số', text:'Câu 3. Có bao nhiêu số có hai chữ số mà chữ số hàng chục bằng 4?', options:['9 số','10 số','11 số','8 số'], answer:1, explain:'Từ 40 đến 49 có đúng 10 số.' },
+          { id:'e12_4', type:'mcq', topic:'Thời gian', text:'Câu 4. Lan đi học từ 7 giờ sáng đến 11 giờ trưa. Lan ở trường mấy giờ?', options:['3 giờ','4 giờ','5 giờ','6 giờ'], answer:1, explain:'11 – 7 = 4 giờ.' },
+          { id:'e12_5', type:'mcq', topic:'Tư duy dung tích', text:'Câu 5. Can A có 16 lít nước, rót sang can B 7 lít thì hai can bằng nhau. Lúc đầu can B có:', options:['9 lít','2 lít','7 lít','8 lít'], answer:1, explain:'Sau khi rót can A còn 16 – 7 = 9 lít (= can B lúc sau). Lúc đầu can B có: 9 – 7 = 2 lít!' },
+          { id:'e12_6', type:'mcq', topic:'Bẫy đơn vị', text:'Câu 6. 19 kg + 28 kg + 13 kg = .... kg. Điền số thích hợp:', options:['60 kg','60','50','50 kg'], answer:1, explain:'19 + 28 + 13 = 60 (đã có chữ kg nên chỉ điền 60).' },
+          { id:'e12_7', type:'mcq', topic:'Lịch tháng', text:'Câu 7. Thứ Hai tuần này là ngày 25/12. Thứ Hai tuần trước là ngày:', options:['Ngày 17','Ngày 18','Ngày 19','Ngày 20'], answer:1, explain:'Tuần trước thì trừ đi 7 ngày: 25 – 7 = 18.' },
+          { id:'e12_8', type:'mcq', topic:'Đoạn thẳng', text:'Câu 8. Đoạn thẳng AC dài 15 cm, B nằm giữa A và C, AB = 7 cm. BC dài:', options:['22 cm','8 cm','9 cm','7 cm'], answer:1, explain:'15 – 7 = 8 cm.' },
+          { id:'e12_9', type:'multi_fill', topic:'Đếm hình SGK Tr.137', text:'Câu 9. Hình dưới đây (Bài 5 tr.137 SGK) có mấy tam giác và mấy tứ giác?', visual:()=>svgSgk137Shape(false), explainVisual:()=>svgSgk137Shape(true), fields:[{label:'Tam giác:',answer:'2'},{label:'Tứ giác:',answer:'4'}], explain:'Nhìn hình đánh số (1),(2),(3): Tam giác (2),(3) = 2; Tứ giác (1), (1+2), (2+3), (1+2+3) = 4!' },
+          { id:'e12_10', type:'multi_fill', topic:'Đếm hình khó', text:'Câu 10. Hình tam giác chia 4 phần từ đỉnh có mấy hình tam giác?', visual:()=>svgTriParts(4,false), explainVisual:()=>svgTriParts(4,true), fields:[{label:'Số tam giác:',answer:'10'}], explain:'Nhìn hình đánh số (1),(2),(3),(4): 4 + 3 + 2 + 1 = 10 hình tam giác!' },
+          { id:'e12_11', type:'multi_fill', topic:'Đếm tứ giác', text:'Câu 11. Hình chữ nhật chia thành 4 cột bằng nhau có mấy hình tứ giác?', visual:()=>svgRectCols(4,false), explainVisual:()=>svgRectCols(4,true), fields:[{label:'Số tứ giác:',answer:'10'}], explain:'Nhìn hình đánh số (1),(2),(3),(4): 4 + 3 + 2 + 1 = 10 hình tứ giác!' },
+          { id:'e12_12', type:'multi_fill', topic:'Tìm số còn thiếu', text:'Câu 12. Tìm số điền vào dấu ?:', fields:[{label:'? + 36 = 82 → ? =',answer:'46'},{label:'? – 28 = 47 → ? =',answer:'75'}], explain:'82 – 36 = 46; 47 + 28 = 75.' },
+          { id:'e12_13', type:'sign_fill', topic:'So sánh biểu thức', text:'Câu 13. Điền dấu ( > ; < ; = ):', fields:[{label:'38 + 27 [?] 100 – 35',answer:'='},{label:'91 – 26 [?] 48 + 18',answer:'<'}], explain:'38+27=65 = 100–35; 91–26=65 < 66 (48+18).' },
+          { id:'e12_14', type:'multi_fill', topic:'Lời văn 2 bước', text:'Câu 14. Lớp 2A trồng 26 cây, lớp 2B trồng nhiều hơn 2A là 8 cây. Hỏi cả hai lớp trồng được bao nhiêu cây?', fields:[{label:'Cả hai lớp (cây):',answer:'60'}], explain:'Lớp 2B: 26 + 8 = 34 cây. Cả hai lớp: 26 + 34 = 60 cây!' },
+          { id:'e12_15', type:'multi_fill', topic:'Tính nhanh điểm 10', text:'Câu 15. Tính nhanh:', fields:[{label:'a) 11 + 12 + 13 + 17 + 18 + 19 =',answer:'90'},{label:'b) 1 + 2 + 3 + 4 + 5 + 6 + 7 + 8 + 9 =',answer:'45'}], explain:'a) (11+19)+(12+18)+(13+17)=90; b) (1+9)+(2+8)+(3+7)+(4+6)+5=45.' }
+        ]
+      },
+
+      exam13: {
+        short: '🎲 Đề 13: Máy Tạo Đề Vô Hạn!', desc: 'Bấm để sinh đề mới toanh mỗi lần luyện',
+        title: 'Đề 13: Đề Thi Thử Ngẫu Nhiên (Mới Tạo)',
+        questions: []
+      }
+    };
+
+    function randInt(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
+    function generateRandomExam(reloadUI = false) {
+      const t = randInt(2, 9), o = randInt(1, 9), num1 = t * 10 + o;
+      const a1 = randInt(24, 58), b1 = randInt(16, 39), sum1 = a1 + b1;
+      const sbt = randInt(55, 92), st = randInt(18, 44), hieu = sbt - st;
+      const w1 = randInt(2, 6), w2 = randInt(1, 5);
+      const rs = randInt(1, 3), re = randInt(6, 10);
+      const hr = randInt(1, 11), minOpt = [0, 15, 30][randInt(0, 2)];
+      const pmH = randInt(13, 21);
+      const pA = randInt(10, 20), pB = randInt(11, 22), pC = randInt(12, 25);
+      const moreA = randInt(35, 68), moreDiff = randInt(12, 26);
+      const qx = randInt(1, 8), qy = randInt(1, 8);
+      const f1 = 10 + qx, f2 = 20 + qy, f3 = 30 - qy, f4 = 40 - qx;
+      EXAMS.exam13.questions = [
+        { id:'r_1', type:'mcq', topic:'Chủ đề 1', text:`Câu 1. Số gồm ${t} chục và ${o} đơn vị được viết là:`, options:[String(o*10+t), String(num1), String(t*10), String(num1+10)], answer:1, explain:`${t} chục, ${o} đơn vị → ${num1}.` },
+        { id:'r_2', type:'mcq', topic:'Chủ đề 1', text:`Câu 2. Trong phép tính ${sbt} – ${st} = ${hieu}. Số ${sbt} gọi là:`, options:['Hiệu','Số trừ','Số bị trừ','Tổng'], answer:2, explain:`${sbt} đứng đầu phép trừ → Số bị trừ.` },
+        { id:'r_3', type:'mcq', topic:'Chủ đề 3', text:'Câu 3. Cân thăng bằng. Túi đường nặng mấy kg?', visual:()=>svgBalanceScale('Đường',[w1,w2]), options:[`${w1} kg`,`${w2} kg`,`${w1+w2} kg`,`${w1+w2+1} kg`], answer:2, explain:`${w1} + ${w2} = ${w1+w2} kg.` },
+        { id:'r_4', type:'mcq', topic:'Chủ đề 6', text:`Câu 4. ${pmH} giờ còn được gọi là:`, options:[`${pmH-12} giờ chiều/tối`,`${pmH-11} giờ chiều/tối`,`${pmH-13} giờ chiều/tối`,`${pmH-10} giờ chiều/tối`], answer:0, explain:`${pmH} – 12 = ${pmH-12} giờ chiều/tối.` },
+        { id:'r_5', type:'mcq', topic:'Chủ đề 6', text:'Câu 5. Đồng hồ chỉ mấy giờ?', visual:()=>svgClock(hr, minOpt, '', 105), options:[`${hr} giờ ${minOpt===0?'đúng':minOpt+' phút'}`,`${hr===12?1:hr+1} giờ ${minOpt===0?'đúng':minOpt+' phút'}`,`${hr} giờ ${minOpt===30?'15 phút':'30 phút'}`,`12 giờ`], answer:0, explain:`Kim ngắn chỉ giờ ${hr}, kim dài chỉ ${minOpt} phút.` },
+        { id:'r_6', type:'mcq', topic:'Chủ đề 5', text:'Câu 6. Đoạn thẳng AB dài bao nhiêu cm?', visual:()=>svgRulerAB(rs, re), options:[`${re} cm`,`${re-rs} cm`,`${rs} cm`,`${re+rs} cm`], answer:1, explain:`${re} – ${rs} = ${re-rs} cm.` },
+        { id:'r_7', type:'mcq', topic:'Chủ đề 5', text:'Câu 7. Độ dài đường gấp khúc ABCD là:', visual:()=>svgPolyline(pA, pB, pC), options:[`${pA+pB+pC} cm`,`${pA+pB} cm`,`${pB+pC} cm`,`${pA+pB+pC-10} cm`], answer:0, explain:`${pA} + ${pB} + ${pC} = ${pA+pB+pC} cm.` },
+        { id:'r_8', type:'multi_fill', topic:'Chủ đề 4', text:'Câu 8. Đặt tính rồi tính:', fields:[{label:`${a1} + ${b1} =`,answer:String(sum1)},{label:`${sbt} – ${st} =`,answer:String(hieu)}], explain:`${a1}+${b1}=${sum1}; ${sbt}–${st}=${hieu}.` },
+        { id:'r_9', type:'multi_fill', topic:'Chủ đề 2', text:`Câu 9. An có ${moreA} bông hoa. An có nhiều hơn Bình ${moreDiff} bông hoa. Hỏi Bình có bao nhiêu bông hoa?`, fields:[{label:'Số hoa của Bình:',answer:String(moreA-moreDiff)}], explain:`Bình ít hơn An → ${moreA} – ${moreDiff} = ${moreA-moreDiff}.` },
+        { id:'r_10', type:'multi_fill', topic:'Chủ đề 7', text:'Câu 10. Tính nhanh:', fields:[{label:`${f1} + ${f2} + ${f3} + ${f4} =`,answer:'100'}], explain:`(${f1}+${f4}) + (${f2}+${f3}) = 50 + 50 = 100.` }
+      ];
+      if (reloadUI) loadExam('exam13');
+    }
+
+    let currentExamKey = 'exam1', userAnswers = {}, gradedState = {}, retryWrongMode = false;
+    let timerInterval = null, timerSeconds = 2400, timerElapsed = 0, timerRunning = false;
+
+    function formatClockSec(sec) {
+      const m = Math.floor(Math.max(0, sec) / 60), s = Math.max(0, sec) % 60;
+      return `${m < 10 ? '0' + m : m}:${s < 10 ? '0' + s : s}`;
+    }
+    function updateTimerDisplay() {
+      const el = document.getElementById('timerDisplay');
+      if (el) el.textContent = formatClockSec(timerSeconds);
+    }
+    function resetTimer() {
+      stopTimer();
+      const mode = document.getElementById('timerMode') ? document.getElementById('timerMode').value : 'down40';
+      timerSeconds = mode === 'down40' ? 2400 : 0;
+      timerElapsed = 0;
+      updateTimerDisplay();
+    }
+    function startTimer() {
+      if (timerRunning) return;
+      timerRunning = true;
+      const btn = document.getElementById('btnTimerToggle');
+      if (btn) btn.textContent = '⏸️ Tạm dừng';
+      timerInterval = setInterval(() => {
+        const mode = document.getElementById('timerMode').value;
+        timerElapsed++;
+        if (mode === 'down40') {
+          timerSeconds--;
+          updateTimerDisplay();
+          if (timerSeconds <= 0) { stopTimer(); alert('⏰ Hết 40 phút làm bài! Hệ thống sẽ tự động chấm bài nhé!'); gradeExam(); }
+        } else {
+          timerSeconds++;
+          updateTimerDisplay();
+        }
+      }, 1000);
+    }
+    function stopTimer() {
+      timerRunning = false;
+      if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+      const btn = document.getElementById('btnTimerToggle');
+      if (btn) btn.textContent = '▶️ Bắt đầu';
+    }
+    function toggleTimer() { if (timerRunning) stopTimer(); else startTimer(); }
+
+    function buildExamPicker() {
+      const grid = document.getElementById('examPickerGrid');
+      const printSel = document.getElementById('printExamSelect');
+      grid.innerHTML = ''; printSel.innerHTML = '';
+      Object.keys(EXAMS).forEach(k => {
+        const ex = EXAMS[k];
+        const b = document.createElement('button');
+        b.className = 'exam-pick' + (k === currentExamKey ? ' active' : '');
+        b.id = 'pick_' + k;
+        b.innerHTML = `<strong>${ex.short}</strong><span>${ex.desc}</span>`;
+        b.onclick = () => loadExam(k);
+        grid.appendChild(b);
+        const opt = document.createElement('option');
+        opt.value = k; opt.textContent = ex.short;
+        printSel.appendChild(opt);
+      });
+      const csOpt = document.createElement('option');
+      csOpt.value = 'cheatsheet'; csOpt.textContent = '🔺 Phiếu Bí Kíp 7 Chủ Đề SGK & Đếm Hình';
+      printSel.appendChild(csOpt);
+    }
+
+    function loadExam(key) {
+      if (key === 'exam13' && EXAMS.exam13.questions.length === 0) generateRandomExam(false);
+      currentExamKey = key; userAnswers = {}; gradedState = {}; retryWrongMode = false;
+      resetTimer();
+      document.querySelectorAll('.exam-pick').forEach(b => b.classList.remove('active'));
+      const activeBtn = document.getElementById('pick_' + key);
+      if (activeBtn) activeBtn.classList.add('active');
+      document.getElementById('btnRetryWrong').style.display = 'none';
+      document.getElementById('btnRegenRandom').style.display = key === 'exam13' ? 'inline-flex' : 'none';
+      document.getElementById('examSummaryArea').innerHTML = '';
+      renderExamQuestions();
+    }
+    function resetCurrentExam() { loadExam(currentExamKey); }
+
+    function renderExamQuestions() {
+      const exam = EXAMS[currentExamKey];
+      const container = document.getElementById('examQuestionsContainer');
+      const qs = retryWrongMode ? exam.questions.filter(q => gradedState[q.id] === false) : exam.questions;
+      document.getElementById('examProgressText').textContent = retryWrongMode
+        ? `🔁 ĐANG LÀM LẠI CÂU SAI: Còn ${qs.length} câu cần hiểu 100%!`
+        : `Đang làm: ${exam.title} (${exam.questions.length} câu)`;
+      container.innerHTML = '';
+      qs.forEach(q => {
+        const st = gradedState[q.id];
+        const card = document.createElement('div');
+        card.className = 'q-card' + (st === true ? ' q-correct' : (st === false ? ' q-wrong' : '')) + (retryWrongMode ? ' q-retry-highlight' : '');
+        card.id = 'card_' + q.id;
+        let visualHtml = q.visual ? `<div class="q-visual">${q.visual()}</div>` : '';
+        let inputHtml = '';
+        if (q.type === 'mcq') {
+          inputHtml = `<div class="options-grid">` + q.options.map((opt, idx) => {
+            const sel = userAnswers[q.id] === idx;
+            let cls = 'opt-btn' + (sel ? ' selected' : '');
+            if (st === true && idx === q.answer) cls += ' opt-correct';
+            if (st === false && sel && idx !== q.answer) cls += ' opt-wrong';
+            return `<button class="${cls}" onclick="selectMcq('${q.id}', ${idx})"><span class="opt-letter">${String.fromCharCode(65 + idx)}</span><span>${opt}</span></button>`;
+          }).join('') + `</div>`;
+        } else if (q.type === 'multi_fill') {
+          const vals = userAnswers[q.id] || [];
+          inputHtml = `<div class="fill-inputs">` + q.fields.map((f, idx) => `<div class="fill-group"><span>${f.label}</span><input type="text" value="${vals[idx] || ''}" placeholder="?" oninput="setFillAns('${q.id}', ${idx}, this.value)" /></div>`).join('') + `</div>`;
+        } else if (q.type === 'sign_fill') {
+          const vals = userAnswers[q.id] || [];
+          inputHtml = `<div class="fill-inputs">` + q.fields.map((f, idx) => `<div class="fill-group"><span>${f.label}</span><select onchange="setFillAns('${q.id}', ${idx}, this.value)"><option value="">?</option><option value=">" ${vals[idx]==='>'?'selected':''}>&gt;</option><option value="<" ${vals[idx]==='<'?'selected':''}>&lt;</option><option value="=" ${vals[idx]==='='?'selected':''}>=</option></select></div>`).join('') + `</div>`;
+        }
+        let feedbackHtml = '';
+        const btn3DExplain = `<button class="btn btn-primary btn-sm" style="margin-top:8px;" onclick="open3DExplanationForQuestion('${q.id}', '${q.topic.replace(/'/g,'')}')">🧊 Xem Giải Thích 3D + Giọng Đọc Cho Câu Này</button>`;
+        const numVisualHtml = q.explainVisual ? `<div style="display:flex; flex-direction:column; align-items:center; margin:8px 0; background:#fff; padding:8px; border-radius:10px; border:1px solid #cbd5e1;"><div style="font-size:12px; font-weight:800; color:#4f46e5; margin-bottom:4px;">🔢 Hình đã đánh số mảnh ghép để bé dễ đối chiếu:</div>${q.explainVisual()}</div>` : '';
+        if (st === true) feedbackHtml = `<div class="explain-box ok">${numVisualHtml}<b>✅ Chính xác!</b> ${q.explain}<div>${btn3DExplain}</div></div>`;
+        else if (st === false) {
+          let specific = '';
+          if (q.type === 'mcq' && q.wrongHints && q.wrongHints[userAnswers[q.id]]) specific = `<div style="color:#991b1b; margin-bottom:4px;"><b>🔍 Tại sao sai?</b> ${q.wrongHints[userAnswers[q.id]]}</div>`;
+          else if (userAnswers[q.id] === undefined) specific = `<div style="color:#991b1b; margin-bottom:4px;"><b>⚠️ Con chưa làm câu này!</b></div>`;
+          feedbackHtml = `<div class="explain-box">${specific}${numVisualHtml}<div><b>💡 Giải thích chuẩn:</b> ${q.explain}</div><div style="margin-top:6px; font-weight:800; color:#b45309;">👉 Hãy xem mô hình 3D nếu chưa hiểu, rồi sửa lại đáp án và bấm "Chấm câu này" nhé!</div><div>${btn3DExplain}</div></div>`;
+        }
+        card.innerHTML = `<div class="q-meta"><span class="q-tag">📌 ${q.topic}</span><div style="display:flex; gap:6px; align-items:center;">${st===true?'<span class="q-status ok">✅ Đã hiểu</span>':(st===false?'<span class="q-status err">❌ Cần làm lại</span>':'')}<button class="btn btn-outline btn-sm" onclick="gradeSingleQuestion('${q.id}')">✔️ Chấm câu này</button></div></div><div class="q-title">${q.text}</div>${visualHtml}${inputHtml}${feedbackHtml}`;
+        container.appendChild(card);
+      });
+    }
+
+    function selectMcq(qid, idx) {
+      if (!timerRunning && timerElapsed === 0) startTimer();
+      userAnswers[qid] = idx;
+      const card = document.getElementById('card_' + qid);
+      if (card) card.querySelectorAll('.opt-btn').forEach((b, i) => { b.classList.toggle('selected', i === idx); b.classList.remove('opt-wrong'); });
+    }
+    function setFillAns(qid, idx, val) {
+      if (!timerRunning && timerElapsed === 0) startTimer();
+      if (!Array.isArray(userAnswers[qid])) userAnswers[qid] = [];
+      userAnswers[qid][idx] = val.trim();
+    }
+
+    function gradeSingleQuestion(qid) {
+      const exam = EXAMS[currentExamKey];
+      const q = exam.questions.find(item => item.id === qid);
+      if (!q) return;
+      let ok = false;
+      if (q.type === 'mcq') ok = userAnswers[q.id] === q.answer;
+      else ok = q.fields.every((f, i) => ((userAnswers[q.id] || [])[i] || '').trim() === f.answer);
+      if (ok && gradedState[q.id] !== true) addStars(1);
+      gradedState[q.id] = ok;
+      renderExamQuestions();
+      const el = document.getElementById('card_' + qid);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function gradeExam() {
+      stopTimer();
+      const exam = EXAMS[currentExamKey];
+      const qs = retryWrongMode ? exam.questions.filter(q => gradedState[q.id] === false) : exam.questions;
+      let gained = 0;
+      qs.forEach(q => {
+        let ok = false;
+        if (q.type === 'mcq') ok = userAnswers[q.id] === q.answer;
+        else ok = q.fields.every((f, i) => ((userAnswers[q.id] || [])[i] || '').trim() === f.answer);
+        if (ok && gradedState[q.id] !== true) gained++;
+        gradedState[q.id] = ok;
+      });
+      if (gained > 0) addStars(gained);
+      const total = exam.questions.length, right = exam.questions.filter(q => gradedState[q.id] === true).length, wrong = total - right;
+      const score = ((right / total) * 10).toFixed(1);
+      const timeStr = timerElapsed > 0 ? ` • ⏱️ Thời gian: ${Math.floor(timerElapsed/60)} phút ${timerElapsed%60} giây` : '';
+      const summary = document.getElementById('examSummaryArea');
+      if (wrong === 0) {
+        retryWrongMode = false; document.getElementById('btnRetryWrong').style.display = 'none';
+        summary.innerHTML = `<div class="summary-banner mastered"><div><h3 style="font-size:20px;">🏆 XUẤT SẮC! BÉ ĐÃ HIỂU BÀI 100% (10.0 điểm)!</h3><p style="font-size:13.5px;">Đúng hết ${right}/${total} câu${timeStr}. Bé đã làm chủ đề này!</p></div><button class="btn" style="background:#fff; color:#059669;" onclick="resetCurrentExam()">🔄 Làm lại</button></div>`;
+      } else {
+        document.getElementById('btnRetryWrong').style.display = 'inline-flex';
+        summary.innerHTML = `<div class="summary-banner needs-retry"><div><h3 style="font-size:18px;">📊 Đúng ${right}/${total} câu (${score} điểm) — Còn ${wrong} câu sai!</h3><p style="font-size:13.5px;">${timeStr ? timeStr.slice(3) + ' • ' : ''}Đọc kỹ giải thích (có hình đánh số) ở khung đỏ rồi bấm "Làm Lại Các Câu Sai" nhé!</p></div><button class="btn" style="background:#fff; color:#dc2626;" onclick="startRetryWrongOnly()">🔁 Làm Lại ${wrong} Câu Sai</button></div>`;
+      }
+      renderExamQuestions();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    function startRetryWrongOnly() {
+      EXAMS[currentExamKey].questions.forEach(q => { if (gradedState[q.id] === false) delete userAnswers[q.id]; });
+      retryWrongMode = true; renderExamQuestions();
+    }
+
+    /* =========================================================================
+       TAB 4: PRINT A4 & WORD DOWNLOAD
+       ========================================================================= */
+    function renderPrintSheet() {
+      const key = document.getElementById('printExamSelect').value;
+      const includeAns = document.getElementById('chkIncludeAnswers').checked;
+      const area = document.getElementById('printSheetArea');
+      if (key === 'cheatsheet') {
+        area.innerHTML = `<div class="a4-header-box"><div><b>TOÁN LỚP 2 TẬP 1 — KẾT NỐI TRI THỨC</b></div><div><b>TÓM TẮT 7 CHỦ ĐỀ SGK & BÍ KÍP ĐẾM HÌNH</b></div></div>
+          <h2>PHIẾU TỔNG HỢP KIẾN THỨC ÔN THI HỌC KÌ 1</h2>
+          <ol style="padding-left:20px; line-height:1.65; margin-top:10px;">
+            <li><b>Chủ đề 1 (Số đến 100):</b> Số liền trước bớt 1, liền sau thêm 1. Số hạng + Số hạng = Tổng; Số bị trừ – Số trừ = Hiệu.</li>
+            <li><b>Chủ đề 2 (Qua 10 phạm vi 20):</b> Tách số cho đủ 10 (<code>9+5 = 9+1+4 = 14</code>; <code>13–5 = 13–3–2 = 8</code>).</li>
+            <li><b>Chủ đề 3 (kg & lít):</b> kg đo khối lượng; lít (l) đo dung tích. Chú ý bẫy đơn vị sau dấu chấm!</li>
+            <li><b>Chủ đề 4 (Có nhớ phạm vi 100):</b> Đặt tính thẳng cột, tính từ phải sang trái, không quên cộng/trừ số nhớ!</li>
+            <li><b>Chủ đề 5 (Hình phẳng & Đếm hình):</b> Đánh số 1, 2, 3... từng mảnh nhỏ → đếm 1 mảnh → ghép 2 mảnh → ghép 3 mảnh!</li>
+            <li><b>Chủ đề 6 (Giờ & Lịch):</b> 18h = 6h chiều (trừ 12). 1 tuần = 7 ngày (tuần sau cộng 7).</li>
+            <li><b>Chủ đề 7 (Lời văn & Tính nhanh):</b> Hỏi bạn ít hơn thì Trừ, nhiều hơn thì Cộng. Tính nhanh ghép cặp tròn chục!</li>
+          </ol>
+          <div style="text-align:center; margin:12px 0;">${svgCau22Shape(true)}</div>
+          <p style="text-align:center;"><b>Mẫu Câu 22:</b> 2 hình tam giác (1), (2) • 4 hình tứ giác (3), (1+2), (2+3), (1+2+3).</p>`;
+        return;
+      }
+      if (key === 'exam13' && EXAMS.exam13.questions.length === 0) generateRandomExam(false);
+      const exam = EXAMS[key];
+      let html = `<div class="a4-header-box"><div><b>Họ và tên:</b> ............................................<br><b>Lớp:</b> 2......</div><div style="text-align:right;"><b>PHIẾU ÔN TẬP TOÁN LỚP 2 (KNTT)</b><br><b>Điểm:</b> ......... / 10</div></div>
+        <h2 style="margin-bottom:4px;">${exam.title.toUpperCase()}</h2>
+        <p style="text-align:center; font-style:italic; margin-bottom:14px;">Khoanh tròn vào chữ cái trước đáp án đúng hoặc làm theo yêu cầu</p>`;
+      let ansList = [];
+      exam.questions.forEach((q, idx) => {
+        html += `<div class="a4-q"><b>${q.text}</b>`;
+        if (q.visual) html += `<div style="text-align:center; margin:6px 0;">${q.visual()}</div>`;
+        if (q.type === 'mcq') {
+          const longOpt = q.options.some(o => o.length > 16);
+          html += `<div class="a4-opts ${longOpt ? 'cols-2' : ''}">` + q.options.map((o, i) => `<div><b>${String.fromCharCode(65 + i)}.</b> ${o}</div>`).join('') + `</div>`;
+          ansList.push(`<b>${idx + 1}.</b> ${String.fromCharCode(65 + q.answer)} (${q.options[q.answer]}) — ${q.explain}`);
+        } else {
+          html += `<div style="margin-top:4px;">` + q.fields.map(f => `<div>• ${f.label} ..............................</div>`).join('') + `</div>`;
+          if (q.topic.includes('Lời văn') || q.topic.includes('Tính nhanh') || q.topic.includes('Đặt tính')) html += `<div class="oly-grid"></div>`;
+          ansList.push(`<b>${idx + 1}.</b> ${q.fields.map(f => `${f.label} <b>${f.answer}</b>`).join(' | ')} — ${q.explain}`);
+        }
+        html += `</div>`;
+      });
+      if (includeAns) html += `<div class="a4-ans-box"><h3 style="margin-bottom:8px;">ĐÁP ÁN & HƯỚNG DẪN CHẤM</h3>${ansList.map(a => `<div style="margin-bottom:5px; font-size:13.5px;">${a}</div>`).join('')}</div>`;
+      area.innerHTML = html;
+    }
+
+    function downloadWordDoc() {
+      const key = document.getElementById('printExamSelect').value;
+      const content = document.getElementById('printSheetArea').innerHTML;
+      const docHtml = `<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'><head><meta charset='utf-8'><style>body{font-family:"Times New Roman",serif;font-size:13pt;line-height:1.45}.a4-header-box{border-bottom:1.5pt solid #000;padding-bottom:6pt;margin-bottom:10pt}.a4-q{margin-bottom:10pt}.oly-grid{border:1pt dashed #999;height:55pt;margin-top:5pt}</style></head><body>${content}</body></html>`;
+      const blob = new Blob(['\ufeff', docHtml], { type: 'application/msword;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href = url; a.download = `Toan2_KNTT_HK1_${key}.doc`;
+      document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
+    }
+
+    window.addEventListener('resize', () => { resizeShapeCanvas(); resizeLessonCanvas(); });
+    window.addEventListener('DOMContentLoaded', () => {
+      generateRandomExam(false);
+      buildExamPicker();
+      initLessonUI();
+      initShapeUI();
+      loadExam('exam1');
+      renderPrintSheet();
+    });
+  </script>
+</body>
+</html>
