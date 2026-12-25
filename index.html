@@ -279,6 +279,65 @@
     .combo-group-label.tri { color: #be123c; }
     .combo-group-label.quad { color: #0369a1; }
 
+    .nav-badge {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-width: 19px; height: 19px; padding: 0 5px; margin-left: 5px;
+      border-radius: 999px; background: #ef4444; color: #fff;
+      font-size: 11px; font-weight: 900; line-height: 1;
+    }
+    .history-grid { display: grid; grid-template-columns: 1fr 1.25fr; gap: 16px; align-items: start; }
+    @media (max-width: 960px) { .history-grid { grid-template-columns: 1fr; } }
+    .mistake-skill-card {
+      background: #fff7ed; border: 2px solid #fdba74; border-radius: 12px;
+      padding: 12px 14px; margin-bottom: 10px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+    }
+    .mistake-skill-card h4 { font-size: 14px; font-weight: 800; color: #9a3412; }
+    .mistake-skill-card p { font-size: 12.5px; color: #7c2d12; }
+    .history-item {
+      background: #fff; border: 2px solid var(--border); border-radius: 12px;
+      padding: 12px 14px; margin-bottom: 10px;
+    }
+    .history-item-head {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
+    }
+    .history-score-tag {
+      font-size: 13px; font-weight: 900; padding: 3px 10px; border-radius: 999px;
+      background: #fef3c7; color: #92400e; border: 1.5px solid #f59e0b;
+    }
+    .history-score-tag.good { background: #d1fae5; color: #065f46; border-color: #10b981; }
+    .history-score-tag.low { background: #fee2e2; color: #991b1b; border-color: #ef4444; }
+    .history-wrong-list {
+      margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border);
+      display: none; flex-direction: column; gap: 8px;
+    }
+    .history-wrong-list.open { display: flex; }
+    .history-wrong-card {
+      background: #fef2f2; border: 1.5px solid #fca5a5; border-radius: 10px;
+      padding: 9px 12px; font-size: 13px;
+    }
+
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 999;
+      background: rgba(15, 23, 42, 0.58); backdrop-filter: blur(3px);
+      display: none; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-backdrop.show { display: flex; }
+    .modal-card {
+      background: #fff; border-radius: 18px; max-width: 540px; width: 100%;
+      padding: 22px; box-shadow: 0 20px 50px rgba(15, 23, 42, 0.35);
+      border: 2px solid #fbbf24; animation: modalPop 0.22s ease-out;
+    }
+    @keyframes modalPop {
+      from { opacity: 0; transform: scale(0.94) translateY(8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .modal-skill-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 14px; }
+    .modal-skill-chip {
+      background: #fef2f2; color: #991b1b; border: 1.5px solid #fca5a5;
+      padding: 4px 10px; border-radius: 999px; font-size: 12.5px; font-weight: 800;
+    }
+
     .slider-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 8px 0; font-weight: 700; font-size: 13.5px; }
     .slider-row input[type=range] { flex: 1; accent-color: var(--primary); }
 
@@ -318,7 +377,7 @@
 
     @media print {
       body { background: #fff !important; }
-      .topbar, .no-print, #tab-3d, #tab-shapes, #tab-exam { display: none !important; }
+      .topbar, .no-print, #tab-3d, #tab-shapes, #tab-exam, #tab-history, #mistakeReviewModal { display: none !important; }
       #tab-print { display: block !important; }
       .container { max-width: 100%; padding: 0; }
       .a4-sheet { border: none !important; max-width: 100% !important; padding: 8mm !important; }
@@ -332,13 +391,14 @@
       <div class="brand-logo">2</div>
       <div>
         <h1>Toán Lớp 2 Tập 1 — Kết Nối Tri Thức (3D)</h1>
-        <p>Đủ 7 Chủ đề SGK + 2 File Ôn Tập • 10 Bộ Đề + Tạo Đề Vô Hạn • Không Cần Đăng Nhập</p>
+        <p>Đủ 7 Chủ đề SGK + 2 File Ôn Tập • Tạo Đề Mới Mọi Dạng + Ôn Lỗi Sai • Không Cần Đăng Nhập</p>
       </div>
     </div>
     <nav class="nav-tabs">
       <button class="nav-btn active" onclick="switchTab('tab-3d', this)">📚 7 Chủ Đề SGK (3D)</button>
       <button class="nav-btn" onclick="switchTab('tab-shapes', this)">🔺 Lò Đếm Hình 3D</button>
-      <button class="nav-btn" onclick="switchTab('tab-exam', this)">📝 Kho 13 Đề Online</button>
+      <button class="nav-btn" onclick="switchTab('tab-exam', this)">📝 Kho Đề Online</button>
+      <button class="nav-btn" id="navBtnHistory" onclick="switchTab('tab-history', this)">🎯 Lịch Sử & Ôn Lỗi Sai<span id="mistakeNavBadge" class="nav-badge" style="display:none;">0</span></button>
       <button class="nav-btn" onclick="switchTab('tab-print', this)">🖨️ In & Tải Đề A4</button>
     </nav>
     <div class="star-pill">⭐ <span id="starCount">0</span> sao</div>
@@ -556,7 +616,8 @@
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
             <button class="btn btn-success" onclick="gradeExam()">✅ Nộp Cả Bài & Chấm Điểm</button>
             <button class="btn btn-warning" id="btnRetryWrong" style="display:none;" onclick="startRetryWrongOnly()">🔁 Làm Lại Các Câu Sai</button>
-            <button class="btn btn-primary" id="btnRegenRandom" style="display:none;" onclick="generateRandomExam(true)">🎲 Tạo Đề Mới Khác</button>
+            <button class="btn btn-primary" id="btnRegenExam" onclick="regenerateCurrentExam()">🎲 Tạo Đề Mới Khác</button>
+            <button class="btn btn-outline btn-sm" id="btnRestoreOriginal" style="display:none;" onclick="restoreOriginalCurrentExam()">↩️ Về Đề Gốc</button>
             <button class="btn btn-outline btn-sm" onclick="resetCurrentExam()">🔄 Làm lại từ đầu</button>
           </div>
         </div>
@@ -564,6 +625,40 @@
 
       <div id="examSummaryArea"></div>
       <div id="examQuestionsContainer"></div>
+    </section>
+
+    <!-- TAB 5: LỊCH SỬ LÀM BÀI & TỔNG HỢP ÔN LỖI SAI -->
+    <section id="tab-history" class="tab-panel">
+      <div class="card" style="margin-bottom:16px;">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">
+          <div>
+            <h2 style="font-size:19px; font-weight:800; color:var(--primary-dark);">🎯 Lịch Sử Làm Bài & Ôn Tập Lỗi Sai (Lưu Riêng Trên Máy Này)</h2>
+            <p style="font-size:13px; color:var(--muted);">Tự động ghi lại kết quả mọi lần làm bài, xem lại từng lỗi sai và sinh <b>đề ôn tập mới 5–6 câu cho mỗi dạng đã sai</b> bám sát SGK Toán 2 Tập 1 KNTT!</p>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-primary" id="btnStartAllMistakeReview" onclick="startMistakeReviewExam(null)">🚀 Ôn Tất Cả Dạng Sai (5–6 câu/dạng)</button>
+            <button class="btn btn-outline btn-sm" onclick="clearAllHistoryData()">🗑️ Xóa lịch sử máy này</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="history-grid">
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px; flex-wrap:wrap;">
+            <h3 style="font-size:16px; font-weight:800; color:#9a3412;">📌 Tổng Hợp Các Dạng Bài Bé Hay Sai</h3>
+            <span class="q-tag" id="mistakeSummaryCount">0 dạng cần ôn</span>
+          </div>
+          <div id="mistakeSkillsContainer"></div>
+        </div>
+
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px; flex-wrap:wrap;">
+            <h3 style="font-size:16px; font-weight:800; color:var(--primary-dark);">🕒 Lịch Sử Các Lần Làm Bài</h3>
+            <span class="q-tag" id="historyTotalCount">0 lần làm</span>
+          </div>
+          <div id="examHistoryContainer"></div>
+        </div>
+      </div>
     </section>
 
     <!-- TAB 4: IN & TẢI ĐỀ A4 -->
@@ -586,6 +681,25 @@
       </div>
       <div id="printSheetArea" class="a4-sheet"></div>
     </section>
+
+    <!-- MODAL GỢI Ý ÔN TẬP LỖI SAI KHI KẾT THÚC ĐỀ -->
+    <div id="mistakeReviewModal" class="modal-backdrop no-print" onclick="if(event.target===this) closeMistakeModal()">
+      <div class="modal-card">
+        <div style="display:flex; justify-content:space-between; align-items:start; gap:10px;">
+          <h3 style="font-size:18px; font-weight:900; color:#9a3412;" id="mistakeModalTitle">🎯 Gợi Ý Ôn Tập Các Dạng Bé Vừa Sai</h3>
+          <button class="btn btn-outline btn-sm" onclick="closeMistakeModal()" style="padding:3px 8px;">✕</button>
+        </div>
+        <p style="font-size:13.5px; color:#334155; margin-top:8px;" id="mistakeModalDesc"></p>
+        <div class="modal-skill-chips" id="mistakeModalSkills"></div>
+        <div class="tip-box" style="margin-bottom:16px; font-size:13px;">
+          💡 Hệ thống sẽ tạo ngay một <b>Đề Ôn Tập Lỗi Sai mới</b> gồm <b>5–6 câu cho mỗi dạng đã sai</b>, bám sát SGK Toán 2 Tập 1 Kết Nối Tri Thức. Nếu chọn <b>Để sau</b>, các lỗi sai đã được lưu sẵn trong mục <b>🎯 Lịch Sử & Ôn Lỗi Sai</b> trên máy này!
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:10px; justify-content:flex-end;">
+          <button class="btn btn-outline" onclick="closeMistakeModal()">⏳ Để sau (Đã lưu lỗi sai)</button>
+          <button class="btn btn-primary" id="btnModalStartReview" onclick="startReviewFromModal()">🚀 Ôn Tập Ngay Bây Giờ!</button>
+        </div>
+      </div>
+    </div>
 
   </main>
 
@@ -610,6 +724,7 @@
       if (btn) btn.classList.add('active');
       if (tabId === 'tab-shapes') setTimeout(resizeShapeCanvas, 40);
       if (tabId === 'tab-3d') setTimeout(resizeLessonCanvas, 40);
+      if (tabId === 'tab-history' && typeof renderHistoryAndMistakesTab === 'function') renderHistoryAndMistakesTab();
       if (tabId === 'tab-print') renderPrintSheet();
     }
 
@@ -2427,32 +2542,747 @@
       }
     };
 
+    /* =========================================================================
+       BỘ SINH CÂU HỎI CHUẨN SGK TOÁN 2 TẬP 1 KNTT (12 DẠNG BÀI)
+       + TẠO ĐỀ MỚI CHO MỌI ĐỀ (26 CÂU TỔNG HỢP / 12-14 CÂU ÔN BÀI)
+       + LỊCH SỬ LÀM BÀI & TỔNG HỢP ÔN LỖI SAI (5-6 CÂU/DẠNG)
+       ========================================================================= */
     function randInt(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
+    function pickRandom(arr) { return arr[randInt(0, arr.length - 1)]; }
+    function shuffleArr(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = randInt(0, i);
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+    function buildShuffledMcq(correctStr, distractorList) {
+      const set = new Set([String(correctStr)]);
+      const opts = [String(correctStr)];
+      for (const d of distractorList) {
+        const s = String(d);
+        if (!set.has(s)) { set.add(s); opts.push(s); }
+        if (opts.length === 4) break;
+      }
+      let pad = 1;
+      while (opts.length < 4) {
+        const fallback = /^\d+$/.test(String(correctStr)) ? String(Math.max(0, parseInt(correctStr, 10) + pad)) : `${correctStr} (${pad})`;
+        if (!set.has(fallback)) { set.add(fallback); opts.push(fallback); }
+        pad++;
+      }
+      const shuffled = shuffleArr(opts);
+      return { options: shuffled, answer: shuffled.indexOf(String(correctStr)) };
+    }
+
+    const SKILL_CATALOG = {
+      so_cau_tao: { name: 'Cấu tạo số, đọc viết & tia số (Chủ đề 1)', short: 'Cấu tạo số & Tia số' },
+      thanh_phan: { name: 'Thành phần phép tính: Tổng, Hiệu, Số hạng... (Chủ đề 1)', short: 'Thành phần phép tính' },
+      cong_tru_qua10: { name: 'Cộng, trừ qua 10 trong phạm vi 20 (Chủ đề 2)', short: 'Cộng, trừ qua 10' },
+      don_vi_can_lit: { name: 'Đo khối lượng (kg), dung tích (lít) & Cân đĩa (Chủ đề 3)', short: 'Cân kg & Lít' },
+      dat_tinh_co_nho: { name: 'Đặt tính cộng, trừ có nhớ phạm vi 100 (Chủ đề 4)', short: 'Đặt tính có nhớ' },
+      so_sanh_bieu_thuc: { name: 'So sánh biểu thức, điền dấu > ; < ; = (Chủ đề 4)', short: 'So sánh biểu thức' },
+      doan_thang_gap_khuc: { name: 'Thước đo cm, 3 điểm thẳng hàng & Đường gấp khúc (Chủ đề 5)', short: 'Thước đo & Đường gấp khúc' },
+      dem_hinh: { name: 'Đếm hình tam giác & hình tứ giác (Chủ đề 5)', short: 'Đếm tam giác & tứ giác' },
+      dong_ho_24h: { name: 'Xem đồng hồ & Giờ 24 giờ (Chủ đề 6)', short: 'Đồng hồ & Giờ 24h' },
+      lich_thang: { name: 'Xem lịch tuần & ngày trong tháng (Chủ đề 6)', short: 'Xem lịch tuần/tháng' },
+      loi_van: { name: 'Giải toán lời văn: Nhiều hơn, ít hơn, còn lại (Chủ đề 2 & 4)', short: 'Toán lời văn' },
+      tinh_nhanh_tu_duy: { name: 'Tính nhanh ghép cặp tròn chục & Tìm số ? (Chủ đề 7)', short: 'Tính nhanh & Tìm ?' }
+    };
+
+    function classifyQuestionSkill(q) {
+      if (q && q.skillKey && SKILL_CATALOG[q.skillKey]) return q.skillKey;
+      const s = ((q.topic || '') + ' ' + (q.text || '')).toLowerCase();
+      if (s.includes('đếm hình') || s.includes('tam giác') || s.includes('tứ giác')) return 'dem_hinh';
+      if (s.includes('điền dấu') || s.includes('so sánh biểu') || q.type === 'sign_fill') return 'so_sanh_bieu_thuc';
+      if (s.includes('tính nhanh') || s.includes('ghép cặp') || s.includes('tìm số') || s.includes('dấu ?') || s.includes('tư duy số')) return 'tinh_nhanh_tu_duy';
+      if (s.includes('lời văn') || s.includes('nhiều hơn') || s.includes('ít hơn') || s.includes('thêm bớt') || s.includes('hơn kém')) return 'loi_van';
+      if (s.includes('đồng hồ') || s.includes('giờ') || s.includes('phút') || s.includes('thời gian')) return 'dong_ho_24h';
+      if (s.includes('lịch') || s.includes('tuần sau') || s.includes('tuần trước') || s.includes('thứ mấy')) return 'lich_thang';
+      if (s.includes('thước') || s.includes('đoạn thẳng') || s.includes('gấp khúc') || s.includes('thẳng hàng') || s.includes('độ dài')) return 'doan_thang_gap_khuc';
+      if (s.includes('cân') || s.includes('kg') || s.includes('lít') || s.includes('đơn vị') || s.includes('dung tích') || s.includes('khối lượng')) return 'don_vi_can_lit';
+      if (s.includes('đặt tính') || s.includes('có nhớ') || s.includes('chủ đề 4') || s.includes('chuỗi')) return 'dat_tinh_co_nho';
+      if (s.includes('qua 10') || s.includes('bảng cộng') || s.includes('bảng trừ') || s.includes('chủ đề 2')) return 'cong_tru_qua10';
+      if (s.includes('thành phần') || s.includes('số bị trừ') || s.includes('số trừ') || s.includes('số hạng') || s.includes('tổng của') || s.includes('hiệu của')) return 'thanh_phan';
+      return 'so_cau_tao';
+    }
+
+    const VN_DIGITS = ['không', 'một', 'hai', 'ba', 'bốn', 'năm', 'sáu', 'bảy', 'tám', 'chín'];
+    function readNumVN(n) {
+      const t = Math.floor(n / 10), o = n % 10;
+      if (t === 0) return VN_DIGITS[o];
+      let s = (t === 1 ? 'mười' : VN_DIGITS[t] + ' mươi');
+      if (o === 0) return s;
+      if (o === 1 && t > 1) return s + ' mốt';
+      if (o === 4 && t > 1) return s + ' tư';
+      if (o === 5) return s + ' lăm';
+      return s + ' ' + VN_DIGITS[o];
+    }
+    function capFirst(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+
+    function generateSkillQuestion(skillKey, num, idPrefix = 'g', variantHint = null) {
+      const id = `${idPrefix}_${skillKey}_${num}_${randInt(100, 999)}`;
+      const v = variantHint !== null ? variantHint : randInt(0, 3);
+
+      if (skillKey === 'so_cau_tao') {
+        const mode = v % 4;
+        if (mode === 0) {
+          const t = randInt(2, 9), o = randInt(0, 9), val = t * 10 + o;
+          const mcq = buildShuffledMcq(String(val), [String(o * 10 + t), String(t * 10), String(val + 10), String(Math.max(10, val - 10))]);
+          return { id, skillKey, type: 'mcq', topic: 'Chủ đề 1 — Cấu tạo số', text: `Câu ${num}. Số gồm ${t} chục và ${o} đơn vị được viết là:`, ...mcq, explain: `${t} chục và ${o} đơn vị viết là ${val}.` };
+        }
+        if (mode === 1) {
+          const base = randInt(20, 98), isAfter = randInt(0, 1) === 1;
+          const ans = isAfter ? base + 1 : base - 1;
+          const mcq = buildShuffledMcq(String(ans), [String(isAfter ? base - 1 : base + 1), String(base + 10), String(base - 10), String(ans + 2)]);
+          return { id, skillKey, type: 'mcq', topic: 'Chủ đề 1 — Tia số', text: `Câu ${num}. Số liền ${isAfter ? 'sau' : 'trước'} của số ${base} là:`, ...mcq, explain: `Số liền ${isAfter ? 'sau thêm 1 đơn vị' : 'trước bớt 1 đơn vị'}: ${base} ${isAfter ? '+' : '–'} 1 = ${ans}.` };
+        }
+        if (mode === 2) {
+          const t = randInt(2, 9), o = pickRandom([1, 4, 5, 7, 8, 9]), val = t * 10 + o;
+          const word = capFirst(readNumVN(val));
+          const mcq = buildShuffledMcq(String(val), [String(o * 10 + t), String(t * 10), String(val + 1), String(val - 1)]);
+          return { id, skillKey, type: 'mcq', topic: 'Chủ đề 1 — Đọc viết số', text: `Câu ${num}. Số "${word}" được viết là:`, ...mcq, explain: `"${word}" gồm ${t} chục và ${o} đơn vị → viết là ${val}.` };
+        }
+        const arr = [];
+        while (arr.length < 4) { const x = randInt(21, 96); if (!arr.includes(x)) arr.push(x); }
+        const asc = randInt(0, 1) === 1;
+        const sorted = arr.slice().sort((a, b) => asc ? a - b : b - a);
+        const rev = sorted.slice().reverse();
+        const swap1 = sorted.slice(); [swap1[1], swap1[2]] = [swap1[2], swap1[1]];
+        const swap2 = sorted.slice(); [swap2[0], swap2[1]] = [swap2[1], swap2[0]];
+        const mcq = buildShuffledMcq(sorted.join('; '), [rev.join('; '), swap1.join('; '), swap2.join('; ')]);
+        return { id, skillKey, type: 'mcq', topic: 'Chủ đề 1 — So sánh số', text: `Câu ${num}. Sắp xếp các số ${arr.join(', ')} theo thứ tự ${asc ? 'tăng dần (bé đến lớn)' : 'giảm dần (lớn đến bé)'}:`, ...mcq, explain: `Thứ tự ${asc ? 'tăng dần' : 'giảm dần'} là: ${sorted.join(asc ? ' < ' : ' > ')}.` };
+      }
+
+      if (skillKey === 'thanh_phan') {
+        const mode = v % 3;
+        if (mode === 0) {
+          const a = randInt(14, 48), b = randInt(12, 45), sum = a + b;
+          const askTotal = randInt(0, 1) === 1;
+          const target = askTotal ? sum : a;
+          const ans = askTotal ? 'Tổng' : 'Số hạng';
+          const mcq = buildShuffledMcq(ans, ['Tổng', 'Số hạng', 'Số bị trừ', 'Hiệu']);
+          return { id, skillKey, type: 'mcq', topic: 'Chủ đề 1 — Thành phần phép tính', text: `Câu ${num}. Trong phép tính ${a} + ${b} = ${sum}, số ${target} được gọi là:`, ...mcq, explain: `Trong phép cộng, ${a} và ${b} là Số hạng, kết quả ${sum} là Tổng.` };
+        }
+        if (mode === 1) {
+          const sbt = randInt(48, 95), st = randInt(14, sbt - 12), hieu = sbt - st;
+          const pick = randInt(0, 2);
+          const target = [sbt, st, hieu][pick];
+          const ans = ['Số bị trừ', 'Số trừ', 'Hiệu'][pick];
+          const mcq = buildShuffledMcq(ans, ['Số bị trừ', 'Số trừ', 'Hiệu', 'Tổng']);
+          return { id, skillKey, type: 'mcq', topic: 'Chủ đề 1 — Thành phần phép tính', text: `Câu ${num}. Trong phép tính ${sbt} – ${st} = ${hieu}, số ${target} được gọi là:`, ...mcq, explain: `${sbt} là Số bị trừ, ${st} là Số trừ, ${hieu} là Hiệu.` };
+        }
+        const isSum = randInt(0, 1) === 1;
+        if (isSum) {
+          const a = randInt(18, 49), b = randInt(15, 48), ans = a + b;
+          const mcq = buildShuffledMcq(String(ans), [String(ans - 10), String(ans + 10), String(Math.abs(a - b)), String(ans - 1)]);
+          return { id, skillKey, type: 'mcq', topic: 'Chủ đề 1 — Tổng & Hiệu', text: `Câu ${num}. Tổng của ${a} và ${b} là:`, ...mcq, explain: `Tổng là phép cộng: ${a} + ${b} = ${ans}.` };
+        } else {
+          const a = randInt(52, 96), b = randInt(15, 42), ans = a - b;
+          const mcq = buildShuffledMcq(String(ans), [String(ans + 10), String(ans - 10), String(a + b), String(ans + 1)]);
+          return { id, skillKey, type: 'mcq', topic: 'Chủ đề 1 — Tổng & Hiệu', text: `Câu ${num}. Số bị trừ là ${a}, số trừ là ${b}. Hiệu của hai số đó là:`, ...mcq, explain: `Hiệu là phép trừ: ${a} – ${b} = ${ans}.` };
+        }
+      }
+
+      if (skillKey === 'cong_tru_qua10') {
+        const mode = v % 3;
+        if (mode === 0) {
+          const a = randInt(6, 9), b = randInt(11 - a, 9), ans = a + b;
+          const need = 10 - a, rem = b - need;
+          const mcq = buildShuffledMcq(String(ans), [String(ans - 1), String(ans + 1), String(ans - 2), String(ans + 2)]);
+          return { id, skillKey, type: 'mcq', topic: 'Chủ đề 2 — Cộng qua 10', text: `Câu ${num}. Tính nhẩm: ${a} + ${b} = ?`, ...mcq, explain: `Tách ${b} = ${need} + ${rem} → (${a} + ${need}) + ${rem} = 10 + ${rem} = ${ans}.` };
+        }
+        if (mode === 1) {
+          const a = randInt(11, 18), b = randInt(a - 9, 9), ans = a - b;
+          const cut1 = a - 10, cut2 = b - cut1;
+          const mcq = buildShuffledMcq(String(ans), [String(ans - 1), String(ans + 1), String(ans + 2), String(Math.max(1, ans - 2))]);
+          return { id, skillKey, type: 'mcq', topic: 'Chủ đề 2 — Trừ qua 10', text: `Câu ${num}. Tính nhẩm: ${a} – ${b} = ?`, ...mcq, explain: `Tách ${b} = ${cut1} + ${cut2} → ${a} – ${cut1} = 10; 10 – ${cut2} = ${ans}.` };
+        }
+        const a = randInt(12, 18), b = randInt(a - 9, 9), c = randInt(4, 9), ans = a - b + c;
+        const mcq = buildShuffledMcq(String(ans), [String(ans - 1), String(ans + 1), String(ans + 2), String(ans - 2)]);
+        return { id, skillKey, type: 'mcq', topic: 'Chủ đề 2 — Bảng cộng trừ', text: `Câu ${num}. Kết quả của phép tính ${a} – ${b} + ${c} là:`, ...mcq, explain: `Tính từ trái sang phải: ${a} – ${b} = ${a - b}; ${a - b} + ${c} = ${ans}.` };
+      }
+
+      if (skillKey === 'don_vi_can_lit') {
+        const mode = v % 4;
+        if (mode === 0) {
+          const items = ['Đường', 'Gạo', 'Muối', 'Bí ngô', 'Khoai'];
+          const item = pickRandom(items);
+          const w1 = randInt(2, 6), w2 = randInt(1, 5), ans = w1 + w2;
+          const mcq = buildShuffledMcq(`${ans} kg`, [`${w1} kg`, `${w2} kg`, `${Math.abs(w1 - w2) || ans + 2} kg`, `${ans + 1} kg`]);
+          return { id, skillKey, type: 'mcq', topic: 'Chủ đề 3 — Cân đĩa (kg)', text: `Câu ${num}. Cân thăng bằng như hình vẽ. Túi ${item.toLowerCase()} cân nặng bao nhiêu ki-lô-gam?`, visual: () => svgBalanceScale(item, [w1, w2]), ...mcq, explain: `Cân thăng bằng nên khối lượng bằng tổng 2 quả cân: ${w1} kg + ${w2} kg = ${ans} kg.` };
+        }
+        if (mode === 1) {
+          const isLit = randInt(0, 1) === 1;
+          const unit = isLit ? 'l' : 'kg';
+          const a = randInt(14, 42), b = randInt(12, 35), c = randInt(5, 15), ans = a + b - c;
+          const mcq = buildShuffledMcq(String(ans), [`${ans} ${unit}`, String(ans + 10), `${ans - 1} ${unit}`, String(ans - 10)]);
+          return { id, skillKey, type: 'mcq', topic: 'Chủ đề 3 — Bẫy đơn vị đo', text: `Câu ${num}. ${a} ${unit} + ${b} ${unit} – ${c} ${unit} = ..... ${unit}. Số thích hợp điền vào chỗ chấm là:`, ...mcq, explain: `${a} + ${b} – ${c} = ${ans}. Vì sau chỗ chấm đã có sẵn đơn vị "${unit}" nên chỉ điền số ${ans}!` };
+        }
+        if (mode === 2) {
+          const total = randInt(18, 45), pour = randInt(7, 15), left = total - pour;
+          return { id, skillKey, type: 'multi_fill', topic: 'Chủ đề 3 — Dung tích (Lít)', text: `Câu ${num}. Can lớn đựng ${total} lít nước, rót đầy sang can nhỏ ${pour} lít. Hỏi can lớn còn lại bao nhiêu lít nước?`, fields: [{ label: 'Còn lại (lít):', answer: String(left) }], explain: `Số lít còn lại: ${total} – ${pour} = ${left} lít.` };
+        }
+        const totalW = randInt(6, 12), wt = randInt(1, 3), fruitW = totalW - wt;
+        const mcq = buildShuffledMcq(`${fruitW} kg`, [`${totalW + wt} kg`, `${totalW} kg`, `${Math.max(1, fruitW - 1)} kg`, `${fruitW + 1} kg`]);
+        return { id, skillKey, type: 'mcq', topic: 'Chủ đề 3 — Cân đồng hồ (kg)', text: `Câu ${num}. Trên đĩa cân đồng hồ có 1 quả dưa và 1 quả cân ${wt} kg, kim cân chỉ đúng ${totalW} kg. Hỏi quả dưa nặng mấy kg?`, ...mcq, explain: `Tổng cả quả dưa và quả cân ${wt} kg là ${totalW} kg → Quả dưa nặng: ${totalW} – ${wt} = ${fruitW} kg!` };
+      }
+
+      if (skillKey === 'dat_tinh_co_nho') {
+        const genCarryAdd = () => {
+          const u1 = randInt(4, 9), u2 = randInt(10 - u1, 9);
+          const t1 = randInt(1, 6), t2 = randInt(1, 8 - t1);
+          return [t1 * 10 + u1, t2 * 10 + u2];
+        };
+        const genBorrowSub = () => {
+          const u1 = randInt(0, 6), u2 = randInt(u1 + 1, 9);
+          const t1 = randInt(4, 9), t2 = randInt(1, t1 - 2);
+          return [t1 * 10 + u1, t2 * 10 + u2];
+        };
+        const mode = v % 3;
+        if (mode === 0) {
+          const [a1, b1] = genCarryAdd(), [a2, b2] = genCarryAdd();
+          const [s1, t1] = genBorrowSub(), [s2, t2] = genBorrowSub();
+          return {
+            id, skillKey, type: 'multi_fill', topic: 'Chủ đề 4 — Đặt tính có nhớ',
+            text: `Câu ${num}. Đặt tính rồi tính:`,
+            fields: [
+              { label: `${a1} + ${b1} =`, answer: String(a1 + b1) },
+              { label: `${a2} + ${b2} =`, answer: String(a2 + b2) },
+              { label: `${s1} – ${t1} =`, answer: String(s1 - t1) },
+              { label: `${s2} – ${t2} =`, answer: String(s2 - t2) }
+            ],
+            explain: `${a1}+${b1}=${a1 + b1}; ${a2}+${b2}=${a2 + b2}; ${s1}–${t1}=${s1 - t1}; ${s2}–${t2}=${s2 - t2}.`
+          };
+        }
+        if (mode === 1) {
+          const [a, b] = genCarryAdd(), ans = a + b;
+          const mcq = buildShuffledMcq(String(ans), [String(ans - 10), String(ans + 10), String(ans - 1), String(ans + 1)]);
+          return { id, skillKey, type: 'mcq', topic: 'Chủ đề 4 — Cộng có nhớ', text: `Câu ${num}. Kết quả của phép tính ${a} + ${b} là:`, ...mcq, explain: `${a % 10} + ${b % 10} = ${(a % 10) + (b % 10)} (nhớ 1 sang hàng chục) → ${a} + ${b} = ${ans}.` };
+        }
+        const [a, b] = genBorrowSub(), ans = a - b;
+        const mcq = buildShuffledMcq(String(ans), [String(ans + 10), String(ans - 10), String(ans + 1), String(Math.max(1, ans - 1))]);
+        return { id, skillKey, type: 'mcq', topic: 'Chủ đề 4 — Trừ có nhớ', text: `Câu ${num}. Kết quả của phép tính ${a} – ${b} là:`, ...mcq, explain: `Trừ có nhớ ở hàng đơn vị, nhớ trả 1 vào hàng chục → ${a} – ${b} = ${ans}.` };
+      }
+
+      if (skillKey === 'so_sanh_bieu_thuc') {
+        const makePair = () => {
+          const l1 = randInt(25, 58), l2 = randInt(14, 34), lv = l1 + l2;
+          const r1 = randInt(Math.max(lv + 5, 65), 98), diff = randInt(-3, 3);
+          const rv = lv + diff;
+          const r2 = r1 - rv;
+          if (r2 > 5 && r2 < 65) {
+            const ans = lv > rv ? '>' : (lv < rv ? '<' : '=');
+            return { label: `${l1} + ${l2} [?] ${r1} – ${r2}`, answer: ans, exp: `${lv} ${ans} ${rv}` };
+          }
+          const numR = lv + pickRandom([-2, -1, 0, 1, 2]);
+          const ans = lv > numR ? '>' : (lv < numR ? '<' : '=');
+          return { label: `${l1} + ${l2} [?] ${numR}`, answer: ans, exp: `${lv} ${ans} ${numR}` };
+        };
+        const p1 = makePair(), p2 = makePair(), p3 = makePair();
+        return {
+          id, skillKey, type: 'sign_fill', topic: 'Chủ đề 4 — So sánh biểu thức',
+          text: `Câu ${num}. Điền dấu thích hợp ( > ; < ; = ) vào ô trống:`,
+          fields: [
+            { label: p1.label, answer: p1.answer },
+            { label: p2.label, answer: p2.answer },
+            { label: p3.label, answer: p3.answer }
+          ],
+          explain: `Tính từng vế rồi so sánh: ${p1.exp}; ${p2.exp}; ${p3.exp}.`
+        };
+      }
+
+      if (skillKey === 'doan_thang_gap_khuc') {
+        const mode = v % 4;
+        if (mode === 0) {
+          const rs = randInt(1, 4), re = randInt(rs + 3, 10), len = re - rs;
+          const mcq = buildShuffledMcq(`${len} cm`, [`${re} cm`, `${rs} cm`, `${re + rs} cm`, `${len + 1} cm`]);
+          return { id, skillKey, type: 'mcq', topic: 'Chủ đề 5 — Thước đo cm', text: `Câu ${num}. Quan sát thước đo, đoạn thẳng AB dài bao nhiêu xăng-ti-mét?`, visual: () => svgRulerAB(rs, re), ...mcq, explain: `Điểm A ở vạch ${rs} cm, điểm B ở vạch ${re} cm → AB = ${re} – ${rs} = ${len} cm!` };
+        }
+        if (mode === 1) {
+          const a = randInt(8, 25), b = randInt(9, 25), c = randInt(10, 25), total = a + b + c;
+          const mcq = buildShuffledMcq(`${total} cm`, [`${a + b} cm`, `${total - 10} cm`, `${total + 10} cm`, `${total - 2} cm`]);
+          return { id, skillKey, type: 'mcq', topic: 'Chủ đề 5 — Đường gấp khúc', text: `Câu ${num}. Độ dài đường gấp khúc ABCD dưới đây là:`, visual: () => svgPolyline(a, b, c), ...mcq, explain: `Độ dài đường gấp khúc bằng tổng các đoạn: ${a} + ${b} + ${c} = ${total} cm.` };
+        }
+        if (mode === 2) {
+          const mcq = buildShuffledMcq('A, B, C', ['A, B, D', 'B, C, D', 'A, C, D']);
+          return { id, skillKey, type: 'mcq', topic: 'Chủ đề 5 — 3 điểm thẳng hàng', text: `Câu ${num}. Quan sát hình vẽ, ba điểm nào thẳng hàng?`, visual: () => svgCollinearPoints(), ...mcq, explain: `Ba điểm A, B, C cùng nằm trên một đường thẳng nên thẳng hàng!` };
+        }
+        const ac = randInt(14, 30), ab = randInt(5, ac - 5), bc = ac - ab;
+        const mcq = buildShuffledMcq(`${bc} cm`, [`${ac + ab} cm`, `${bc + 2} cm`, `${Math.max(1, bc - 2)} cm`, `${ab} cm`]);
+        return { id, skillKey, type: 'mcq', topic: 'Chủ đề 5 — Đoạn thẳng', text: `Câu ${num}. Đoạn thẳng AC dài ${ac} cm, điểm B nằm giữa A và C sao cho AB = ${ab} cm. Độ dài đoạn thẳng BC là:`, ...mcq, explain: `BC = AC – AB = ${ac} – ${ab} = ${bc} cm.` };
+      }
+
+      if (skillKey === 'dem_hinh') {
+        const pool = [
+          { name: 'Hình bình hành chia 3 mảnh (Câu 22)', tri: 2, quad: 4, vis: () => svgCau22Shape(false), expVis: () => svgCau22Shape(true), exp: 'Đánh số (1),(2),(3): 2 hình tam giác là (1),(2); 4 hình tứ giác là (3), (1+2), (2+3), (1+2+3).' },
+          { name: 'Hình thang chia 3 mảnh (Bài 5 tr.137 SGK)', tri: 2, quad: 4, vis: () => svgSgk137Shape(false), expVis: () => svgSgk137Shape(true), exp: 'Đánh số (1),(2),(3): 2 hình tam giác là (2),(3); 4 hình tứ giác là (1), (1+2), (2+3), (1+2+3).' },
+          { name: 'Hình tam giác chia 3 phần từ đỉnh', tri: 6, quad: 0, vis: () => svgTriParts(3, false), expVis: () => svgTriParts(3, true), exp: 'Đánh số (1),(2),(3): 3 đơn + 2 đôi (1+2, 2+3) + 1 to (1+2+3) = 6 hình tam giác!' },
+          { name: 'Hình tam giác chia 4 phần từ đỉnh', tri: 10, quad: 0, vis: () => svgTriParts(4, false), expVis: () => svgTriParts(4, true), exp: 'Đánh số (1),(2),(3),(4): 4 + 3 + 2 + 1 = 10 hình tam giác!' },
+          { name: 'Hình chữ nhật có 2 đường chéo cắt nhau', tri: 8, quad: 1, vis: () => svgRectDiag(false), expVis: () => svgRectDiag(true), exp: 'Đánh số (1),(2),(3),(4): 4 tam giác đơn + 4 tam giác ghép đôi = 8 tam giác; và 1 tứ giác to.' },
+          { name: 'Hình ngôi nhà 3 mảnh', tri: 3, quad: 1, vis: () => svgHouseShape(false), expVis: () => svgHouseShape(true), exp: 'Mái có 3 tam giác: (1), (2), (1+2); thân nhà (3) là 1 tứ giác.' },
+          { name: 'Hình chữ nhật chia 3 cột', tri: 0, quad: 6, vis: () => svgRectCols(3, false), expVis: () => svgRectCols(3, true), exp: 'Đánh số (1),(2),(3): 3 đơn + 2 đôi + 1 to = 6 hình tứ giác!' },
+          { name: 'Hình chữ nhật chia 4 cột', tri: 0, quad: 10, vis: () => svgRectCols(4, false), expVis: () => svgRectCols(4, true), exp: 'Đánh số (1),(2),(3),(4): 4 + 3 + 2 + 1 = 10 hình tứ giác!' }
+        ];
+        const p = pool[(variantHint !== null ? variantHint : randInt(0, pool.length - 1)) % pool.length];
+        if (p.tri > 0 && p.quad > 0 && randInt(0, 1) === 0) {
+          return {
+            id, skillKey, type: 'multi_fill', topic: 'Chủ đề 5 — Đếm hình',
+            text: `Câu ${num}. Quan sát ${p.name}, điền số hình tam giác và hình tứ giác:`,
+            visual: p.vis, explainVisual: p.expVis,
+            fields: [{ label: 'Hình tam giác:', answer: String(p.tri) }, { label: 'Hình tứ giác:', answer: String(p.quad) }],
+            explain: p.exp
+          };
+        }
+        const askTri = p.quad === 0 ? true : (p.tri === 0 ? false : randInt(0, 1) === 0);
+        const targetVal = askTri ? p.tri : p.quad;
+        const label = askTri ? 'hình tam giác' : 'hình tứ giác';
+        const mcq = buildShuffledMcq(String(targetVal), [String(Math.max(1, targetVal - 1)), String(targetVal + 1), String(targetVal + 2), String(Math.max(1, targetVal - 2))]);
+        return {
+          id, skillKey, type: 'mcq', topic: 'Chủ đề 5 — Đếm hình',
+          text: `Câu ${num}. Trong hình vẽ dưới đây có bao nhiêu ${label}?`,
+          visual: p.vis, explainVisual: p.expVis, ...mcq, explain: p.exp
+        };
+      }
+
+      if (skillKey === 'dong_ho_24h') {
+        const mode = v % 3;
+        if (mode === 0) {
+          const hr = randInt(1, 11), min = pickRandom([0, 15, 30]);
+          const ans = min === 0 ? `${hr} giờ đúng` : `${hr} giờ ${min} phút`;
+          const wrongMin = min === 30 ? 15 : 30;
+          const mcq = buildShuffledMcq(ans, [`${hr === 12 ? 1 : hr + 1} giờ ${min === 0 ? 'đúng' : min + ' phút'}`, `${hr} giờ ${wrongMin} phút`, `${hr === 1 ? 12 : hr - 1} giờ ${min === 0 ? 'đúng' : min + ' phút'}`]);
+          return { id, skillKey, type: 'mcq', topic: 'Chủ đề 6 — Xem đồng hồ', text: `Câu ${num}. Đồng hồ dưới đây chỉ mấy giờ?`, visual: () => svgClock(hr, min, '', 105), ...mcq, explain: `Kim ngắn chỉ giờ ${hr}, kim dài chỉ ${min === 0 ? 'số 12 (giờ đúng)' : (min === 15 ? 'số 3 (15 phút)' : 'số 6 (30 phút)')} → ${ans}.` };
+        }
+        if (mode === 1) {
+          const h24 = randInt(13, 22), h12 = h24 - 12;
+          const period = h24 < 18 ? 'chiều' : 'tối';
+          const ans = `${h12} giờ ${period}`;
+          const mcq = buildShuffledMcq(ans, [`${h12 + 1} giờ ${period}`, `${Math.max(1, h12 - 1)} giờ ${period}`, `${h12 + 2} giờ ${period}`]);
+          return { id, skillKey, type: 'mcq', topic: 'Chủ đề 6 — Giờ 24 giờ', text: `Câu ${num}. ${h24} giờ còn được gọi là mấy giờ?`, ...mcq, explain: `Đổi sang giờ chiều/tối ta trừ đi 12: ${h24} – 12 = ${h12} giờ ${period}.` };
+        }
+        const h12 = randInt(2, 10), period = h12 <= 5 ? 'chiều' : 'tối', h24 = h12 + 12;
+        const mcq = buildShuffledMcq(`${h24} giờ`, [`${h24 - 1} giờ`, `${h24 + 1} giờ`, `${h24 - 2} giờ`]);
+        return { id, skillKey, type: 'mcq', topic: 'Chủ đề 6 — Giờ 24 giờ', text: `Câu ${num}. ${h12} giờ ${period} trên đồng hồ 24 giờ là mấy giờ?`, ...mcq, explain: `Đổi sang giờ 24 giờ ta cộng thêm 12: ${h12} + 12 = ${h24} giờ.` };
+      }
+
+      if (skillKey === 'lich_thang') {
+        const days = ['Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy', 'Chủ nhật'];
+        const mode = v % 3;
+        if (mode === 0) {
+          const dName = pickRandom(days), d = randInt(3, 20), ans = d + 7;
+          const mcq = buildShuffledMcq(`Ngày ${ans}`, [`Ngày ${ans - 1}`, `Ngày ${ans + 1}`, `Ngày ${ans - 2}`]);
+          return { id, skillKey, type: 'mcq', topic: 'Chủ đề 6 — Lịch tuần', text: `Câu ${num}. Hôm nay là ${dName} ngày ${d} tháng 12. Hỏi ${dName} tuần sau là ngày mấy?`, ...mcq, explain: `1 tuần có 7 ngày → Tuần sau cộng thêm 7: ${d} + 7 = ngày ${ans}.` };
+        }
+        if (mode === 1) {
+          const dName = pickRandom(days), d = randInt(12, 28), ans = d - 7;
+          const mcq = buildShuffledMcq(`Ngày ${ans}`, [`Ngày ${ans - 1}`, `Ngày ${ans + 1}`, `Ngày ${ans + 2}`]);
+          return { id, skillKey, type: 'mcq', topic: 'Chủ đề 6 — Lịch tuần', text: `Câu ${num}. ${dName} tuần này là ngày ${d} tháng 12. Hỏi ${dName} tuần trước là ngày mấy?`, ...mcq, explain: `1 tuần có 7 ngày → Tuần trước trừ đi 7: ${d} – 7 = ngày ${ans}.` };
+        }
+        const startIdx = randInt(0, 6), d1 = randInt(4, 22), delta = randInt(2, 4), d2 = d1 + delta;
+        const ansDay = days[(startIdx + delta) % 7];
+        const mcq = buildShuffledMcq(ansDay, [days[(startIdx + delta + 1) % 7], days[(startIdx + delta + 6) % 7], days[(startIdx + delta + 2) % 7]]);
+        return { id, skillKey, type: 'mcq', topic: 'Chủ đề 6 — Xem lịch', text: `Câu ${num}. Nếu ngày ${d1} tháng 12 là ${days[startIdx]} thì ngày ${d2} tháng 12 là thứ mấy?`, ...mcq, explain: `Đếm tiến thêm ${delta} ngày từ ${days[startIdx]} → ngày ${d2} là ${ansDay}.` };
+      }
+
+      if (skillKey === 'loi_van') {
+        const mode = v % 3;
+        const names = [['Lớp 2A', 'Lớp 2B'], ['An', 'Bình'], ['Hà', 'Lan'], ['Minh', 'Hùng']];
+        const [n1, n2] = pickRandom(names);
+        if (mode === 0) {
+          const a = randInt(34, 72), diff = randInt(12, 26), ans = a - diff;
+          return { id, skillKey, type: 'multi_fill', topic: 'Chủ đề 4 — Lời văn (Bẫy nhiều hơn)', text: `Câu ${num}. ${n1} trồng được ${a} cây hoa. ${n1} trồng nhiều hơn ${n2} là ${diff} cây. Hỏi ${n2} trồng được bao nhiêu cây hoa?`, fields: [{ label: `Số cây của ${n2}:`, answer: String(ans) }], explain: `${n1} nhiều hơn ${n2} → ${n2} ÍT HƠN ${n1} → Làm phép TRỪ: ${a} – ${diff} = ${ans} cây!` };
+        }
+        if (mode === 1) {
+          const a = randInt(24, 52), diff = randInt(12, 28), ans = a + diff;
+          return { id, skillKey, type: 'multi_fill', topic: 'Chủ đề 4 — Lời văn (Bẫy ít hơn)', text: `Câu ${num}. ${n1} gấp được ${a} ngôi sao. ${n1} gấp ít hơn ${n2} là ${diff} ngôi sao. Hỏi ${n2} gấp được bao nhiêu ngôi sao?`, fields: [{ label: `Số ngôi sao của ${n2}:`, answer: String(ans) }], explain: `${n1} ít hơn ${n2} → ${n2} NHIỀU HƠN ${n1} → Làm phép CỘNG: ${a} + ${diff} = ${ans} ngôi sao!` };
+        }
+        const total = randInt(56, 92), part = randInt(18, 44), left = total - part;
+        return { id, skillKey, type: 'multi_fill', topic: 'Chủ đề 4 — Lời văn (Tìm phần còn lại)', text: `Câu ${num}. Cửa hàng có ${total} quyển vở, buổi sáng đã bán ${part} quyển. Hỏi cửa hàng còn lại bao nhiêu quyển vở?`, fields: [{ label: 'Còn lại (quyển):', answer: String(left) }], explain: `Số quyển vở còn lại: ${total} – ${part} = ${left} quyển.` };
+      }
+
+      // tinh_nhanh_tu_duy
+      const mode = v % 3;
+      if (mode === 0) {
+        const x = randInt(1, 8), y = randInt(1, 8);
+        const a1 = 10 + x, a2 = 20 + y, a3 = 30 - y, a4 = 40 - x;
+        const b1 = randInt(4, 6) * 10 + x, b2 = randInt(2, 3) * 10 + y;
+        const ansB = (b1 - x) + (b2 - y);
+        return {
+          id, skillKey, type: 'multi_fill', topic: 'Chủ đề 7 — Tính nhanh',
+          text: `Câu ${num}. Tính nhanh bằng cách ghép cặp tròn chục:`,
+          fields: [
+            { label: `a) ${a1} + ${a2} + ${a3} + ${a4} =`, answer: '100' },
+            { label: `b) ${b1} + ${b2} – ${x} – ${y} =`, answer: String(ansB) }
+          ],
+          explain: `a) (${a1}+${a4}) + (${a2}+${a3}) = 50 + 50 = 100; b) (${b1}–${x}) + (${b2}–${y}) = ${b1 - x} + ${b2 - y} = ${ansB}.`
+        };
+      }
+      if (mode === 1) {
+        const b = randInt(18, 44), sum = randInt(b + 16, 92), ans = sum - b;
+        const mcq = buildShuffledMcq(String(ans), [String(sum + b > 100 ? ans + 10 : sum + b), String(ans + 10), String(Math.max(1, ans - 10)), String(ans + 1)]);
+        return { id, skillKey, type: 'mcq', topic: 'Chủ đề 7 — Tìm số hạng ?', text: `Câu ${num}. Tìm số điền vào dấu ? để: ? + ${b} = ${sum}`, ...mcq, explain: `Muốn tìm số hạng chưa biết ta lấy Tổng trừ đi số hạng đã biết: ${sum} – ${b} = ${ans}.` };
+      }
+      const st = randInt(16, 39), hieu = randInt(18, 48), ans = st + hieu;
+      const mcq = buildShuffledMcq(String(ans), [String(Math.abs(hieu - st)), String(ans - 10), String(ans + 10), String(ans - 1)]);
+      return { id, skillKey, type: 'mcq', topic: 'Chủ đề 7 — Tìm số bị trừ ?', text: `Câu ${num}. Tìm số điền vào dấu ? để: ? – ${st} = ${hieu}`, ...mcq, explain: `Muốn tìm số bị trừ ta lấy Hiệu cộng với Số trừ: ${hieu} + ${st} = ${ans}.` };
+    }
+
+    // Cấu hình sinh đề mới cho TẤT CẢ các đề:
+    // - Các đề tổng hợp: đúng 26 câu bám sát cấu trúc đề tổng hợp HK1
+    // - Các đề ôn theo bài/chủ đề: 12–14 câu (> 10 câu) bám sát đúng chủ đề của đề đó
+    const COMPREHENSIVE_BLUEPRINT_26 = [
+      'so_cau_tao', 'so_cau_tao', 'so_cau_tao',
+      'thanh_phan', 'thanh_phan',
+      'cong_tru_qua10', 'cong_tru_qua10', 'cong_tru_qua10',
+      'don_vi_can_lit', 'don_vi_can_lit', 'don_vi_can_lit',
+      'dat_tinh_co_nho', 'dat_tinh_co_nho',
+      'so_sanh_bieu_thuc',
+      'dong_ho_24h', 'dong_ho_24h', 'dong_ho_24h',
+      'lich_thang', 'lich_thang',
+      'doan_thang_gap_khuc', 'doan_thang_gap_khuc',
+      'dem_hinh', 'dem_hinh',
+      'loi_van', 'loi_van',
+      'tinh_nhanh_tu_duy'
+    ]; // 26 câu
+
+    const EXAM_GEN_CONFIG = {
+      exam1: { isComprehensive: true, count: 26, blueprint: COMPREHENSIVE_BLUEPRINT_26 },
+      exam2: { isComprehensive: true, count: 26, blueprint: COMPREHENSIVE_BLUEPRINT_26 },
+      exam3: { isComprehensive: false, count: 14, blueprint: ['so_cau_tao','so_cau_tao','so_cau_tao','thanh_phan','thanh_phan','thanh_phan','cong_tru_qua10','cong_tru_qua10','cong_tru_qua10','cong_tru_qua10','cong_tru_qua10','loi_van','loi_van','loi_van'] },
+      exam4: { isComprehensive: false, count: 14, blueprint: ['don_vi_can_lit','don_vi_can_lit','don_vi_can_lit','don_vi_can_lit','don_vi_can_lit','dong_ho_24h','dong_ho_24h','dong_ho_24h','dong_ho_24h','dong_ho_24h','lich_thang','lich_thang','lich_thang','lich_thang'] },
+      exam5: { isComprehensive: false, count: 12, blueprint: ['dat_tinh_co_nho','dat_tinh_co_nho','dat_tinh_co_nho','dat_tinh_co_nho','dat_tinh_co_nho','so_sanh_bieu_thuc','so_sanh_bieu_thuc','loi_van','loi_van','loi_van','loi_van','loi_van'] },
+      exam6: { isComprehensive: false, count: 12, blueprint: ['doan_thang_gap_khuc','doan_thang_gap_khuc','doan_thang_gap_khuc','doan_thang_gap_khuc','doan_thang_gap_khuc','doan_thang_gap_khuc','dem_hinh','dem_hinh','dem_hinh','dem_hinh','dem_hinh','dem_hinh'] },
+      exam7: { isComprehensive: false, count: 12, blueprint: Array(12).fill('dem_hinh') },
+      exam8: { isComprehensive: false, count: 12, blueprint: ['tinh_nhanh_tu_duy','tinh_nhanh_tu_duy','tinh_nhanh_tu_duy','tinh_nhanh_tu_duy','tinh_nhanh_tu_duy','tinh_nhanh_tu_duy','tinh_nhanh_tu_duy','tinh_nhanh_tu_duy','so_cau_tao','so_cau_tao','dat_tinh_co_nho','loi_van'] },
+      exam9: { isComprehensive: false, count: 12, blueprint: ['so_cau_tao','lich_thang','don_vi_can_lit','don_vi_can_lit','doan_thang_gap_khuc','dem_hinh','dem_hinh','dong_ho_24h','dat_tinh_co_nho','so_sanh_bieu_thuc','loi_van','loi_van'] },
+      exam10: { isComprehensive: true, count: 26, blueprint: COMPREHENSIVE_BLUEPRINT_26 },
+      exam11: { isComprehensive: true, count: 26, blueprint: COMPREHENSIVE_BLUEPRINT_26 },
+      exam12: { isComprehensive: true, count: 26, blueprint: COMPREHENSIVE_BLUEPRINT_26 },
+      exam13: { isComprehensive: true, count: 26, blueprint: COMPREHENSIVE_BLUEPRINT_26 }
+    };
+
+    const ORIGINAL_EXAM_SNAPSHOT = {};
+    const EXAM_IS_REGENERATED = {};
+    let currentMistakeReviewSkills = [];
+    let pendingModalSkillKeys = [];
+    let currentAttemptRecorded = false;
+
+    function initOriginalExamSnapshots() {
+      Object.keys(EXAMS).forEach(k => {
+        if (k !== 'exam13' && k !== 'mistake_review') {
+          ORIGINAL_EXAM_SNAPSHOT[k] = {
+            title: EXAMS[k].title,
+            questions: EXAMS[k].questions.slice()
+          };
+        }
+      });
+    }
+
+    function generateExamFromBlueprint(blueprint, idPrefix) {
+      const skillCounters = {};
+      return blueprint.map((skillKey, idx) => {
+        const cnt = skillCounters[skillKey] || 0;
+        skillCounters[skillKey] = cnt + 1;
+        return generateSkillQuestion(skillKey, idx + 1, idPrefix, cnt);
+      });
+    }
+
     function generateRandomExam(reloadUI = false) {
-      const t = randInt(2, 9), o = randInt(1, 9), num1 = t * 10 + o;
-      const a1 = randInt(24, 58), b1 = randInt(16, 39), sum1 = a1 + b1;
-      const sbt = randInt(55, 92), st = randInt(18, 44), hieu = sbt - st;
-      const w1 = randInt(2, 6), w2 = randInt(1, 5);
-      const rs = randInt(1, 3), re = randInt(6, 10);
-      const hr = randInt(1, 11), minOpt = [0, 15, 30][randInt(0, 2)];
-      const pmH = randInt(13, 21);
-      const pA = randInt(10, 20), pB = randInt(11, 22), pC = randInt(12, 25);
-      const moreA = randInt(35, 68), moreDiff = randInt(12, 26);
-      const qx = randInt(1, 8), qy = randInt(1, 8);
-      const f1 = 10 + qx, f2 = 20 + qy, f3 = 30 - qy, f4 = 40 - qx;
-      EXAMS.exam13.questions = [
-        { id:'r_1', type:'mcq', topic:'Chủ đề 1', text:`Câu 1. Số gồm ${t} chục và ${o} đơn vị được viết là:`, options:[String(o*10+t), String(num1), String(t*10), String(num1+10)], answer:1, explain:`${t} chục, ${o} đơn vị → ${num1}.` },
-        { id:'r_2', type:'mcq', topic:'Chủ đề 1', text:`Câu 2. Trong phép tính ${sbt} – ${st} = ${hieu}. Số ${sbt} gọi là:`, options:['Hiệu','Số trừ','Số bị trừ','Tổng'], answer:2, explain:`${sbt} đứng đầu phép trừ → Số bị trừ.` },
-        { id:'r_3', type:'mcq', topic:'Chủ đề 3', text:'Câu 3. Cân thăng bằng. Túi đường nặng mấy kg?', visual:()=>svgBalanceScale('Đường',[w1,w2]), options:[`${w1} kg`,`${w2} kg`,`${w1+w2} kg`,`${w1+w2+1} kg`], answer:2, explain:`${w1} + ${w2} = ${w1+w2} kg.` },
-        { id:'r_4', type:'mcq', topic:'Chủ đề 6', text:`Câu 4. ${pmH} giờ còn được gọi là:`, options:[`${pmH-12} giờ chiều/tối`,`${pmH-11} giờ chiều/tối`,`${pmH-13} giờ chiều/tối`,`${pmH-10} giờ chiều/tối`], answer:0, explain:`${pmH} – 12 = ${pmH-12} giờ chiều/tối.` },
-        { id:'r_5', type:'mcq', topic:'Chủ đề 6', text:'Câu 5. Đồng hồ chỉ mấy giờ?', visual:()=>svgClock(hr, minOpt, '', 105), options:[`${hr} giờ ${minOpt===0?'đúng':minOpt+' phút'}`,`${hr===12?1:hr+1} giờ ${minOpt===0?'đúng':minOpt+' phút'}`,`${hr} giờ ${minOpt===30?'15 phút':'30 phút'}`,`12 giờ`], answer:0, explain:`Kim ngắn chỉ giờ ${hr}, kim dài chỉ ${minOpt} phút.` },
-        { id:'r_6', type:'mcq', topic:'Chủ đề 5', text:'Câu 6. Đoạn thẳng AB dài bao nhiêu cm?', visual:()=>svgRulerAB(rs, re), options:[`${re} cm`,`${re-rs} cm`,`${rs} cm`,`${re+rs} cm`], answer:1, explain:`${re} – ${rs} = ${re-rs} cm.` },
-        { id:'r_7', type:'mcq', topic:'Chủ đề 5', text:'Câu 7. Độ dài đường gấp khúc ABCD là:', visual:()=>svgPolyline(pA, pB, pC), options:[`${pA+pB+pC} cm`,`${pA+pB} cm`,`${pB+pC} cm`,`${pA+pB+pC-10} cm`], answer:0, explain:`${pA} + ${pB} + ${pC} = ${pA+pB+pC} cm.` },
-        { id:'r_8', type:'multi_fill', topic:'Chủ đề 4', text:'Câu 8. Đặt tính rồi tính:', fields:[{label:`${a1} + ${b1} =`,answer:String(sum1)},{label:`${sbt} – ${st} =`,answer:String(hieu)}], explain:`${a1}+${b1}=${sum1}; ${sbt}–${st}=${hieu}.` },
-        { id:'r_9', type:'multi_fill', topic:'Chủ đề 2', text:`Câu 9. An có ${moreA} bông hoa. An có nhiều hơn Bình ${moreDiff} bông hoa. Hỏi Bình có bao nhiêu bông hoa?`, fields:[{label:'Số hoa của Bình:',answer:String(moreA-moreDiff)}], explain:`Bình ít hơn An → ${moreA} – ${moreDiff} = ${moreA-moreDiff}.` },
-        { id:'r_10', type:'multi_fill', topic:'Chủ đề 7', text:'Câu 10. Tính nhanh:', fields:[{label:`${f1} + ${f2} + ${f3} + ${f4} =`,answer:'100'}], explain:`(${f1}+${f4}) + (${f2}+${f3}) = 50 + 50 = 100.` }
-      ];
+      EXAMS.exam13.questions = generateExamFromBlueprint(COMPREHENSIVE_BLUEPRINT_26, 'r13_' + Date.now());
+      EXAMS.exam13.title = 'Đề 13: Đề Thi Thử Tổng Hợp Ngẫu Nhiên (26 câu — Mới Tạo)';
+      EXAM_IS_REGENERATED.exam13 = true;
       if (reloadUI) loadExam('exam13');
+    }
+
+    function regenerateCurrentExam() {
+      if (currentExamKey === 'mistake_review') {
+        startMistakeReviewExam(currentMistakeReviewSkills.length ? currentMistakeReviewSkills : null);
+        return;
+      }
+      if (currentExamKey === 'exam13') {
+        generateRandomExam(true);
+        return;
+      }
+      const cfg = EXAM_GEN_CONFIG[currentExamKey] || { isComprehensive: true, count: 26, blueprint: COMPREHENSIVE_BLUEPRINT_26 };
+      const orig = ORIGINAL_EXAM_SNAPSHOT[currentExamKey];
+      EXAMS[currentExamKey].questions = generateExamFromBlueprint(cfg.blueprint, `gen_${currentExamKey}_${Date.now()}`);
+      EXAMS[currentExamKey].title = `${orig ? orig.title.split(' (Đề Mới')[0] : EXAMS[currentExamKey].title} (Đề Mới Tạo — ${cfg.blueprint.length} câu)`;
+      EXAM_IS_REGENERATED[currentExamKey] = true;
+      loadExam(currentExamKey);
+      renderPrintSheet();
+    }
+
+    function restoreOriginalCurrentExam() {
+      const orig = ORIGINAL_EXAM_SNAPSHOT[currentExamKey];
+      if (!orig) return;
+      EXAMS[currentExamKey].questions = orig.questions.slice();
+      EXAMS[currentExamKey].title = orig.title;
+      EXAM_IS_REGENERATED[currentExamKey] = false;
+      loadExam(currentExamKey);
+      renderPrintSheet();
+    }
+
+    /* =========================================================================
+       LƯU LỊCH SỬ LÀM BÀI & TỔNG HỢP LỖI SAI TRÊN MÁY (localStorage)
+       ========================================================================= */
+    const HISTORY_STORAGE_KEY = 'toan2_kntt_exam_history_v1';
+    const MISTAKES_STORAGE_KEY = 'toan2_kntt_mistake_bank_v1';
+
+    function getExamHistory() {
+      try { return JSON.parse(localStorage.getItem(HISTORY_STORAGE_KEY) || '[]'); }
+      catch (e) { return []; }
+    }
+    function saveExamHistory(list) {
+      try { localStorage.setItem(HISTORY_STORAGE_KEY, JSON.stringify(list.slice(0, 50))); } catch (e) {}
+    }
+    function getMistakeBank() {
+      try { return JSON.parse(localStorage.getItem(MISTAKES_STORAGE_KEY) || '{}'); }
+      catch (e) { return {}; }
+    }
+    function saveMistakeBank(bank) {
+      try { localStorage.setItem(MISTAKES_STORAGE_KEY, JSON.stringify(bank)); } catch (e) {}
+    }
+
+    function formatQuestionUserAnswer(q, ans) {
+      if (q.type === 'mcq') {
+        if (ans === undefined || ans === null) return '(Chưa chọn)';
+        return `${String.fromCharCode(65 + ans)}. ${q.options[ans] || ''}`;
+      }
+      const arr = Array.isArray(ans) ? ans : [];
+      return q.fields.map((f, i) => `${f.label} ${arr[i] ? arr[i] : '(trống)'}`).join(' | ');
+    }
+    function formatQuestionCorrectAnswer(q) {
+      if (q.type === 'mcq') return `${String.fromCharCode(65 + q.answer)}. ${q.options[q.answer]}`;
+      return q.fields.map(f => `${f.label} ${f.answer}`).join(' | ');
+    }
+
+    function updateMistakeNavBadge() {
+      const bank = getMistakeBank();
+      const activeSkills = Object.keys(bank).filter(k => bank[k] && bank[k].count > 0);
+      const badge = document.getElementById('mistakeNavBadge');
+      if (badge) {
+        if (activeSkills.length > 0) {
+          badge.textContent = String(activeSkills.length);
+          badge.style.display = 'inline-flex';
+        } else {
+          badge.style.display = 'none';
+        }
+      }
+    }
+
+    function recordExamAttempt(exam, metrics) {
+      if (currentAttemptRecorded) return [];
+      currentAttemptRecorded = true;
+      const wrongQs = exam.questions.filter(q => gradedState[q.id] === false);
+      const wrongItems = wrongQs.map(q => {
+        const sk = classifyQuestionSkill(q);
+        return {
+          skillKey: sk,
+          skillName: (SKILL_CATALOG[sk] && SKILL_CATALOG[sk].short) || q.topic,
+          topic: q.topic,
+          text: q.text,
+          userAns: formatQuestionUserAnswer(q, userAnswers[q.id]),
+          correctAns: formatQuestionCorrectAnswer(q),
+          explain: q.explain
+        };
+      });
+
+      const entry = {
+        id: 'h_' + Date.now(),
+        timestamp: new Date().toLocaleString('vi-VN'),
+        examKey: currentExamKey,
+        examTitle: exam.title,
+        score: metrics.scoreNum,
+        scoreStr: metrics.scoreStr,
+        right: metrics.right,
+        total: metrics.total,
+        wrongCount: wrongItems.length,
+        durationSec: timerElapsed,
+        wrongItems
+      };
+
+      const hist = getExamHistory();
+      hist.unshift(entry);
+      saveExamHistory(hist);
+
+      const bank = getMistakeBank();
+      const nowIso = new Date().toLocaleString('vi-VN');
+      wrongItems.forEach(item => {
+        if (!bank[item.skillKey]) bank[item.skillKey] = { count: 0, lastAt: nowIso, lastQuestion: item.text };
+        bank[item.skillKey].count += 1;
+        bank[item.skillKey].lastAt = nowIso;
+        bank[item.skillKey].lastQuestion = item.text;
+      });
+
+      // Nếu bé làm đề Ôn Lỗi Sai đạt 10/10, đánh dấu các dạng vừa ôn là đã vững!
+      if (currentExamKey === 'mistake_review' && wrongItems.length === 0) {
+        currentMistakeReviewSkills.forEach(sk => { delete bank[sk]; });
+      }
+      saveMistakeBank(bank);
+      updateMistakeNavBadge();
+
+      return [...new Set(wrongItems.map(w => w.skillKey))];
+    }
+
+    function startMistakeReviewExam(skillKeys) {
+      closeMistakeModal();
+      const bank = getMistakeBank();
+      let keys = Array.isArray(skillKeys) && skillKeys.length > 0
+        ? skillKeys.filter(k => SKILL_CATALOG[k])
+        : Object.keys(bank).filter(k => bank[k] && bank[k].count > 0);
+
+      if (keys.length === 0) {
+        alert('🎉 Tuyệt vời! Hiện tại trên máy này chưa có dạng lỗi sai nào cần ôn tập. Bé cứ làm các đề ôn tập bình thường nhé!');
+        return;
+      }
+
+      // Mỗi dạng đã sai sinh 5–6 câu (1-2 dạng: 6 câu/dạng; >=3 dạng: 5 câu/dạng)
+      const perSkill = keys.length <= 2 ? 6 : 5;
+      const blueprint = [];
+      keys.forEach(k => { for (let i = 0; i < perSkill; i++) blueprint.push(k); });
+      currentMistakeReviewSkills = keys.slice();
+
+      const namesList = keys.map(k => SKILL_CATALOG[k].short).join(', ');
+      EXAMS.mistake_review = {
+        short: '🎯 Đề Ôn Lỗi Sai (5–6 câu/dạng)',
+        desc: `Ôn chuyên sâu: ${namesList}`,
+        title: `Đề Ôn Tập Lỗi Sai (${perSkill} câu/dạng × ${keys.length} dạng = ${blueprint.length} câu)`,
+        questions: generateExamFromBlueprint(blueprint, 'rev_' + Date.now())
+      };
+
+      const examNavBtn = document.querySelectorAll('.nav-btn')[2];
+      switchTab('tab-exam', examNavBtn);
+      buildExamPicker();
+      loadExam('mistake_review');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openMistakeModal(wrongSkillKeys, metrics) {
+      if (!wrongSkillKeys || wrongSkillKeys.length === 0) return;
+      pendingModalSkillKeys = wrongSkillKeys.slice();
+      const perSkill = wrongSkillKeys.length <= 2 ? 6 : 5;
+      const totalReviewQ = perSkill * wrongSkillKeys.length;
+      document.getElementById('mistakeModalTitle').textContent = `🎯 Đạt ${metrics.scoreStr}/10 — Có ${wrongSkillKeys.length} Dạng Bài Bé Còn Nhầm!`;
+      document.getElementById('mistakeModalDesc').innerHTML = `Bé vừa làm đúng <b>${metrics.right}/${metrics.total} câu</b>. Hệ thống đã lưu lại các câu sai vào máy này và phân loại thành <b>${wrongSkillKeys.length} dạng bài</b> dưới đây:`;
+      document.getElementById('mistakeModalSkills').innerHTML = wrongSkillKeys.map(k => `<span class="modal-skill-chip">⚠️ ${SKILL_CATALOG[k].short} (${perSkill} câu ôn)</span>`).join('');
+      document.getElementById('btnModalStartReview').textContent = `🚀 Ôn Tập Ngay (${totalReviewQ} câu)`;
+      document.getElementById('mistakeReviewModal').classList.add('show');
+    }
+    function closeMistakeModal() {
+      const m = document.getElementById('mistakeReviewModal');
+      if (m) m.classList.remove('show');
+    }
+    function startReviewFromModal() {
+      const keys = pendingModalSkillKeys.slice();
+      closeMistakeModal();
+      startMistakeReviewExam(keys);
+    }
+
+    function markSkillMastered(skillKey) {
+      const bank = getMistakeBank();
+      delete bank[skillKey];
+      saveMistakeBank(bank);
+      updateMistakeNavBadge();
+      renderHistoryAndMistakesTab();
+    }
+
+    function clearAllHistoryData() {
+      if (!confirm('Bạn có chắc muốn xóa toàn bộ lịch sử làm bài và danh sách lỗi sai trên máy này không?')) return;
+      try {
+        localStorage.removeItem(HISTORY_STORAGE_KEY);
+        localStorage.removeItem(MISTAKES_STORAGE_KEY);
+      } catch (e) {}
+      delete EXAMS.mistake_review;
+      updateMistakeNavBadge();
+      buildExamPicker();
+      renderHistoryAndMistakesTab();
+    }
+
+    function toggleHistoryWrongDetails(id) {
+      const el = document.getElementById('hw_' + id);
+      if (el) el.classList.toggle('open');
+    }
+
+    function renderHistoryAndMistakesTab() {
+      const bank = getMistakeBank();
+      const hist = getExamHistory();
+      const skillKeys = Object.keys(bank).filter(k => bank[k] && bank[k].count > 0 && SKILL_CATALOG[k])
+        .sort((a, b) => bank[b].count - bank[a].count);
+
+      const mCount = document.getElementById('mistakeSummaryCount');
+      const mWrap = document.getElementById('mistakeSkillsContainer');
+      const allBtn = document.getElementById('btnStartAllMistakeReview');
+      if (mCount) mCount.textContent = `${skillKeys.length} dạng cần ôn`;
+      if (allBtn) {
+        const per = skillKeys.length <= 2 ? 6 : 5;
+        allBtn.disabled = skillKeys.length === 0;
+        allBtn.style.opacity = skillKeys.length === 0 ? '0.55' : '1';
+        allBtn.textContent = skillKeys.length > 0
+          ? `🚀 Ôn Tất Cả ${skillKeys.length} Dạng Sai (${skillKeys.length * per} câu)`
+          : '🚀 Ôn Tất Cả Dạng Sai (Chưa có lỗi sai)';
+      }
+
+      if (mWrap) {
+        if (skillKeys.length === 0) {
+          mWrap.innerHTML = `<div class="tip-box">🎉 <b>Chưa có dạng bài nào bị sai!</b> Khi bé làm bài ở tab <b>📝 Kho Đề Online</b> và nộp bài, hệ thống sẽ tự động tổng hợp các dạng bé hay nhầm lẫn tại đây để tạo đề ôn 5–6 câu/dạng.</div>`;
+        } else {
+          mWrap.innerHTML = skillKeys.map(sk => {
+            const info = bank[sk];
+            const cat = SKILL_CATALOG[sk];
+            return `<div class="mistake-skill-card">
+              <div style="flex:1; min-width:200px;">
+                <h4>⚠️ ${cat.name}</h4>
+                <p>Đã sai <b>${info.count} lần</b> • Gần nhất: ${info.lastAt}</p>
+              </div>
+              <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                <button class="btn btn-primary btn-sm" onclick="startMistakeReviewExam(['${sk}'])">🎯 Ôn dạng này (6 câu)</button>
+                <button class="btn btn-outline btn-sm" onclick="markSkillMastered('${sk}')">✅ Đã vững</button>
+              </div>
+            </div>`;
+          }).join('');
+        }
+      }
+
+      const hCount = document.getElementById('historyTotalCount');
+      const hWrap = document.getElementById('examHistoryContainer');
+      if (hCount) hCount.textContent = `${hist.length} lần làm`;
+      if (hWrap) {
+        if (hist.length === 0) {
+          hWrap.innerHTML = `<div class="tip-box">📝 Chưa có lịch sử làm bài trên máy này. Hãy chọn 1 đề ở tab <b>📝 Kho Đề Online</b>, làm bài và bấm <b>✅ Nộp Cả Bài & Chấm Điểm</b> nhé!</div>`;
+        } else {
+          hWrap.innerHTML = hist.map(item => {
+            const scCls = item.score >= 8 ? 'good' : (item.score < 5 ? 'low' : '');
+            const dur = item.durationSec > 0 ? ` • ⏱️ ${Math.floor(item.durationSec / 60)}p ${item.durationSec % 60}s` : '';
+            const itemSkills = [...new Set((item.wrongItems || []).map(w => w.skillKey).filter(Boolean))];
+            const wrongBtn = item.wrongCount > 0
+              ? `<button class="btn btn-outline btn-sm" onclick="toggleHistoryWrongDetails('${item.id}')">🔍 Xem ${item.wrongCount} lỗi sai</button>
+                 <button class="btn btn-warning btn-sm" onclick='startMistakeReviewExam(${JSON.stringify(itemSkills)})'>🎯 Ôn dạng sai đề này</button>`
+              : `<span class="q-status ok">🏆 Không sai câu nào!</span>`;
+            const wrongDetailHtml = (item.wrongItems || []).map((w, idx) => `
+              <div class="history-wrong-card">
+                <div style="font-weight:800; color:#991b1b; margin-bottom:3px;">${idx + 1}. [${w.skillName}] ${w.text}</div>
+                <div>• <b>Bé đã chọn:</b> <span style="color:#dc2626; font-weight:700;">${w.userAns}</span></div>
+                <div>• <b>Đáp án đúng:</b> <span style="color:#059669; font-weight:800;">${w.correctAns}</span></div>
+                <div style="margin-top:3px; color:#334155;">💡 <b>Giải thích:</b> ${w.explain}</div>
+              </div>
+            `).join('');
+            return `<div class="history-item">
+              <div class="history-item-head">
+                <div>
+                  <div style="font-weight:800; font-size:14px; color:var(--primary-dark);">${item.examTitle}</div>
+                  <div style="font-size:12px; color:var(--muted);">🕒 ${item.timestamp} • Đúng ${item.right}/${item.total} câu${dur}</div>
+                </div>
+                <span class="history-score-tag ${scCls}">${item.scoreStr} / 10 điểm</span>
+              </div>
+              <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:8px; align-items:center;">
+                ${wrongBtn}
+              </div>
+              ${item.wrongCount > 0 ? `<div id="hw_${item.id}" class="history-wrong-list">${wrongDetailHtml}</div>` : ''}
+            </div>`;
+          }).join('');
+        }
+      }
     }
 
     let currentExamKey = 'exam1', userAnswers = {}, gradedState = {}, retryWrongMode = false;
@@ -2575,18 +3405,33 @@
       const csOpt = document.createElement('option');
       csOpt.value = 'cheatsheet'; csOpt.textContent = '🔺 Phiếu Bí Kíp 7 Chủ Đề SGK & Đếm Hình';
       printSel.appendChild(csOpt);
-      if (prevPrintVal) printSel.value = prevPrintVal;
+      if (prevPrintVal && printSel.querySelector(`option[value="${prevPrintVal}"]`)) printSel.value = prevPrintVal;
     }
 
     function loadExam(key) {
       if (key === 'exam13' && EXAMS.exam13.questions.length === 0) generateRandomExam(false);
-      currentExamKey = key; userAnswers = {}; gradedState = {}; retryWrongMode = false;
+      currentExamKey = key; userAnswers = {}; gradedState = {}; retryWrongMode = false; currentAttemptRecorded = false;
       resetTimer();
       document.querySelectorAll('.exam-pick').forEach(b => b.classList.remove('active'));
       const activeBtn = document.getElementById('pick_' + key);
       if (activeBtn) activeBtn.classList.add('active');
       document.getElementById('btnRetryWrong').style.display = 'none';
-      document.getElementById('btnRegenRandom').style.display = key === 'exam13' ? 'inline-flex' : 'none';
+
+      const regenBtn = document.getElementById('btnRegenExam');
+      if (regenBtn) {
+        if (key === 'mistake_review') {
+          regenBtn.textContent = '🎲 Tạo Bộ Câu Ôn Lỗi Sai Mới';
+        } else {
+          const cfg = EXAM_GEN_CONFIG[key];
+          const c = cfg ? cfg.count : 26;
+          regenBtn.textContent = `🎲 Tạo Đề Mới (${c} câu)`;
+        }
+      }
+      const restoreBtn = document.getElementById('btnRestoreOriginal');
+      if (restoreBtn) {
+        restoreBtn.style.display = (ORIGINAL_EXAM_SNAPSHOT[key] && EXAM_IS_REGENERATED[key]) ? 'inline-flex' : 'none';
+      }
+
       document.getElementById('examSummaryArea').innerHTML = '';
       updateExamScorePill();
       renderExamQuestions();
@@ -2656,7 +3501,7 @@
       userAnswers[qid][idx] = val.trim();
     }
 
-    function renderExamSummaryBanner() {
+    function renderExamSummaryBanner(promptMistakeModal = false) {
       const exam = EXAMS[currentExamKey];
       const m = calcExamMetrics(exam);
       const rank = getScoreRank(m.scoreNum);
@@ -2664,13 +3509,21 @@
       const timeStr = timerElapsed > 0 ? ` • ⏱️ Thời gian: ${Math.floor(timerElapsed/60)} phút ${timerElapsed%60} giây` : '';
       const summary = document.getElementById('examSummaryArea');
       saveBestExamScore(currentExamKey, m.scoreNum);
+      const wrongSkillKeys = recordExamAttempt(exam, m);
       buildExamPicker();
       if (m.wrong === 0) {
         retryWrongMode = false; document.getElementById('btnRetryWrong').style.display = 'none';
-        summary.innerHTML = `<div class="summary-banner mastered"><div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap;"><div class="score-box-10"><div class="score-val">10</div><div class="score-max">/ 10 ĐIỂM</div></div><div><h3 style="font-size:19px;">🏆 XUẤT SẮC! ĐẠT 10/10 ĐIỂM — ${rank}</h3><p style="font-size:13.5px;">Đúng trọn vẹn ${m.right}/${m.total} câu (${formatPts(m.ptsPerQ)} điểm/câu)${timeStr}. Bé đã làm chủ đề này!</p><div class="score-bar-track"><div class="score-bar-fill" style="width:100%;"></div></div></div></div><button class="btn" style="background:#fff; color:#059669;" onclick="resetCurrentExam()">🔄 Làm lại</button></div>`;
+        summary.innerHTML = `<div class="summary-banner mastered"><div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap;"><div class="score-box-10"><div class="score-val">10</div><div class="score-max">/ 10 ĐIỂM</div></div><div><h3 style="font-size:19px;">🏆 XUẤT SẮC! ĐẠT 10/10 ĐIỂM — ${rank}</h3><p style="font-size:13.5px;">Đúng trọn vẹn ${m.right}/${m.total} câu (${formatPts(m.ptsPerQ)} điểm/câu)${timeStr}. Kết quả đã được lưu vào Lịch Sử!</p><div class="score-bar-track"><div class="score-bar-fill" style="width:100%;"></div></div></div></div><div style="display:flex; gap:8px; flex-wrap:wrap;"><button class="btn" style="background:#fff; color:#059669;" onclick="regenerateCurrentExam()">🎲 Tạo Đề Mới</button><button class="btn" style="background:rgba(255,255,255,0.2); color:#fff; border:1.5px solid #fff;" onclick="resetCurrentExam()">🔄 Làm lại</button></div></div>`;
       } else {
         document.getElementById('btnRetryWrong').style.display = 'inline-flex';
-        summary.innerHTML = `<div class="summary-banner needs-retry"><div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap;"><div class="score-box-10"><div class="score-val">${m.scoreStr}</div><div class="score-max">/ 10 ĐIỂM</div></div><div><h3 style="font-size:18px;">📊 KẾT QUẢ: ${m.scoreStr} / 10 ĐIỂM (${rank})</h3><p style="font-size:13.5px;">Đúng ${m.right}/${m.total} câu • Còn ${m.wrong} câu sai (${formatPts(m.ptsPerQ)}đ/câu)${timeStr}. Đọc kỹ giải thích rồi bấm "Làm Lại Các Câu Sai" nhé!</p><div class="score-bar-track"><div class="score-bar-fill" style="width:${pct}%;"></div></div></div></div><button class="btn" style="background:#fff; color:#dc2626;" onclick="startRetryWrongOnly()">🔁 Làm Lại ${m.wrong} Câu Sai</button></div>`;
+        const perSk = wrongSkillKeys.length <= 2 ? 6 : 5;
+        const reviewBtnHtml = wrongSkillKeys.length > 0
+          ? `<button class="btn" style="background:#fef08a; color:#854d0e;" onclick='startMistakeReviewExam(${JSON.stringify(wrongSkillKeys)})'>🎯 Ôn ${wrongSkillKeys.length} Dạng Sai (${wrongSkillKeys.length * perSk} câu)</button>`
+          : '';
+        summary.innerHTML = `<div class="summary-banner needs-retry"><div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap;"><div class="score-box-10"><div class="score-val">${m.scoreStr}</div><div class="score-max">/ 10 ĐIỂM</div></div><div><h3 style="font-size:18px;">📊 KẾT QUẢ: ${m.scoreStr} / 10 ĐIỂM (${rank})</h3><p style="font-size:13.5px;">Đúng ${m.right}/${m.total} câu • Còn ${m.wrong} câu sai (${formatPts(m.ptsPerQ)}đ/câu)${timeStr}. Đã lưu vào <b>Lịch Sử & Ôn Lỗi Sai</b>!</p><div class="score-bar-track"><div class="score-bar-fill" style="width:${pct}%;"></div></div></div></div><div style="display:flex; gap:8px; flex-wrap:wrap;">${reviewBtnHtml}<button class="btn" style="background:#fff; color:#dc2626;" onclick="startRetryWrongOnly()">🔁 Làm Lại ${m.wrong} Câu Sai</button></div></div>`;
+        if (promptMistakeModal && wrongSkillKeys.length > 0) {
+          setTimeout(() => openMistakeModal(wrongSkillKeys, m), 350);
+        }
       }
     }
 
@@ -2684,7 +3537,7 @@
       if (ok && gradedState[q.id] !== true) addStars(1);
       gradedState[q.id] = ok;
       const m = calcExamMetrics(exam);
-      if (m.gradedCount === m.total) renderExamSummaryBanner();
+      if (m.gradedCount === m.total) renderExamSummaryBanner(true);
       renderExamQuestions();
       const el = document.getElementById('card_' + qid);
       if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -2703,13 +3556,13 @@
         gradedState[q.id] = ok;
       });
       if (gained > 0) addStars(gained);
-      renderExamSummaryBanner();
+      renderExamSummaryBanner(true);
       renderExamQuestions();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
     function startRetryWrongOnly() {
       EXAMS[currentExamKey].questions.forEach(q => { if (gradedState[q.id] === false) delete userAnswers[q.id]; });
-      retryWrongMode = true; renderExamQuestions();
+      retryWrongMode = true; currentAttemptRecorded = false; renderExamQuestions();
     }
 
     /* =========================================================================
@@ -2771,12 +3624,15 @@
 
     window.addEventListener('resize', () => { resizeShapeCanvas(); resizeLessonCanvas(); });
     window.addEventListener('DOMContentLoaded', () => {
+      initOriginalExamSnapshots();
       generateRandomExam(false);
       buildExamPicker();
       initLessonUI();
       initShapeUI();
       loadExam('exam1');
       renderPrintSheet();
+      updateMistakeNavBadge();
+      renderHistoryAndMistakesTab();
     });
   </script>
 </body>
