@@ -2885,18 +2885,18 @@
     }
 
     const SKILL_CATALOG = {
-      so_cau_tao: { name: 'Cấu tạo số, đọc viết & tia số (Chủ đề 1)', short: 'Cấu tạo số & Tia số' },
-      thanh_phan: { name: 'Thành phần phép tính: Tổng, Hiệu, Số hạng... (Chủ đề 1)', short: 'Thành phần phép tính' },
-      cong_tru_qua10: { name: 'Cộng, trừ qua 10 trong phạm vi 20 (Chủ đề 2)', short: 'Cộng, trừ qua 10' },
-      don_vi_can_lit: { name: 'Đo khối lượng (kg), dung tích (lít) & Cân đĩa (Chủ đề 3)', short: 'Cân kg & Lít' },
-      dat_tinh_co_nho: { name: 'Đặt tính cộng, trừ có nhớ phạm vi 100 (Chủ đề 4)', short: 'Đặt tính có nhớ' },
-      so_sanh_bieu_thuc: { name: 'So sánh biểu thức, điền dấu > ; < ; = (Chủ đề 4)', short: 'So sánh biểu thức' },
-      doan_thang_gap_khuc: { name: 'Thước đo cm, 3 điểm thẳng hàng & Đường gấp khúc (Chủ đề 5)', short: 'Thước đo & Đường gấp khúc' },
-      dem_hinh: { name: 'Đếm hình tam giác & hình tứ giác (Chủ đề 5)', short: 'Đếm tam giác & tứ giác' },
-      dong_ho_24h: { name: 'Xem đồng hồ & Giờ 24 giờ (Chủ đề 6)', short: 'Đồng hồ & Giờ 24h' },
-      lich_thang: { name: 'Xem lịch tuần & ngày trong tháng (Chủ đề 6)', short: 'Xem lịch tuần/tháng' },
-      loi_van: { name: 'Giải toán lời văn: Nhiều hơn, ít hơn, còn lại (Chủ đề 2 & 4)', short: 'Toán lời văn' },
-      tinh_nhanh_tu_duy: { name: 'Tính nhanh ghép cặp tròn chục & Tìm số ? (Chủ đề 7)', short: 'Tính nhanh & Tìm ?' }
+      so_cau_tao: { name: 'Chủ đề 1 (Bài 1–2): Cấu tạo số, đọc viết, tia số & sắp xếp số', short: 'Cấu tạo số & Tia số' },
+      thanh_phan: { name: 'Chủ đề 1 (Bài 3–4): Thành phần phép tính (Số hạng, Tổng, Số bị trừ, Hiệu)', short: 'Thành phần phép tính' },
+      cong_tru_qua10: { name: 'Chủ đề 2 (Bài 7–13): Phép cộng, phép trừ qua 10 trong phạm vi 20', short: 'Cộng, trừ qua 10' },
+      don_vi_can_lit: { name: 'Chủ đề 3 (Bài 14–16): Đơn vị đo (kg, lít, cm), Cân đĩa & Bẫy đơn vị', short: 'Đơn vị kg, lít, cm & Cân' },
+      dat_tinh_co_nho: { name: 'Chủ đề 4 (Bài 17–24): Đặt tính cộng, trừ có nhớ phạm vi 100', short: 'Đặt tính có nhớ' },
+      so_sanh_bieu_thuc: { name: 'Chủ đề 4 (Bài 19–24): So sánh biểu thức, điền dấu > ; < ; =', short: 'So sánh biểu thức' },
+      doan_thang_gap_khuc: { name: 'Chủ đề 5 (Bài 25–26): Đo thước cm, 3 điểm thẳng hàng & Đường gấp khúc', short: 'Thước đo & Đường gấp khúc' },
+      dem_hinh: { name: 'Chủ đề 5 (Bài 26–28, 34): Đếm hình tam giác & hình tứ giác', short: 'Đếm tam giác & tứ giác' },
+      dong_ho_24h: { name: 'Chủ đề 6 (Bài 29–30): Đọc đồng hồ, nối giờ, giờ ngày/đêm & kim phút', short: 'Đồng hồ, nối giờ & ngày/đêm' },
+      lich_thang: { name: 'Chủ đề 6 (Bài 31): Xem lịch tuần sau/trước & tìm thứ trong tháng', short: 'Xem lịch tuần/tháng' },
+      loi_van: { name: 'Chủ đề 2 & 4 (Bài 9, 13, 24): Bài toán lời văn (Nhiều hơn, ít hơn, còn lại)', short: 'Bài toán giải lời văn' },
+      tinh_nhanh_tu_duy: { name: 'Chủ đề 7 (Bài 32–36 & Đề Ôn): Tính nhanh ghép cặp tròn chục & Tư duy số', short: 'Tính nhanh & Tư duy số' }
     };
 
     function classifyQuestionSkill(q) {
@@ -3013,22 +3013,41 @@
       }
 
       if (skillKey === 'don_vi_can_lit') {
-        const mode = v % 4;
+        const mode = v % 6;
         if (mode === 0) {
-          const items = ['Đường', 'Gạo', 'Muối', 'Bí ngô', 'Khoai'];
-          const item = pickRandom(items);
-          const w1 = randInt(2, 6), w2 = randInt(1, 5), ans = w1 + w2;
-          const mcq = buildShuffledMcq(`${ans} kg`, [`${w1} kg`, `${w2} kg`, `${Math.abs(w1 - w2) || ans + 2} kg`, `${ans + 1} kg`]);
-          return { id, skillKey, type: 'mcq', topic: 'Chủ đề 3 — Cân đĩa (kg)', text: `Câu ${num}. Cân thăng bằng như hình vẽ. Túi ${item.toLowerCase()} cân nặng bao nhiêu ki-lô-gam?`, visual: () => svgBalanceScale(item, [w1, w2]), ...mcq, explain: `Cân thăng bằng nên khối lượng bằng tổng 2 quả cân: ${w1} kg + ${w2} kg = ${ans} kg.` };
-        }
-        if (mode === 1) {
           const isLit = randInt(0, 1) === 1;
           const unit = isLit ? 'l' : 'kg';
           const a = randInt(14, 42), b = randInt(12, 35), c = randInt(5, 15), ans = a + b - c;
           const mcq = buildShuffledMcq(String(ans), [`${ans} ${unit}`, String(ans + 10), `${ans - 1} ${unit}`, String(ans - 10)]);
           return { id, skillKey, type: 'mcq', topic: 'Chủ đề 3 — Bẫy đơn vị đo', text: `Câu ${num}. ${a} ${unit} + ${b} ${unit} – ${c} ${unit} = ..... ${unit}. Số thích hợp điền vào chỗ chấm là:`, ...mcq, explain: `${a} + ${b} – ${c} = ${ans}. Vì sau chỗ chấm đã có sẵn đơn vị "${unit}" nên chỉ điền số ${ans}!` };
         }
+        if (mode === 1) {
+          const realUnits = [
+            { q: 'Đơn vị thường dùng để đo khối lượng của một bao gạo là:', ans: 'Ki-lô-gam (kg)', wrong: ['Lít (l)', 'Xăng-ti-mét (cm)', 'Phút'], exp: 'Khối lượng (nặng hay nhẹ) đo bằng ki-lô-gam (kg).' },
+            { q: 'Đơn vị thích hợp để đo chiều dài chiếc bút chì hoặc bảng lớp là:', ans: 'Xăng-ti-mét (cm)', wrong: ['Ki-lô-gam (kg)', 'Lít (l)', 'Ngày'], exp: 'Độ dài vật nhỏ hoặc bảng lớp đo bằng xăng-ti-mét (cm).' },
+            { q: 'Đơn vị dùng để đo lượng nước trong một cái can là:', ans: 'Lít (l)', wrong: ['Xăng-ti-mét (cm)', 'Ki-lô-gam (kg)', 'Giờ'], exp: 'Dung tích chất lỏng (nước, sữa, dầu) đo bằng lít (l).' }
+          ];
+          const ru = pickRandom(realUnits);
+          const mcq = buildShuffledMcq(ru.ans, ru.wrong);
+          return { id, skillKey, type: 'mcq', topic: 'Chủ đề 3 — Đơn vị đo thực tế (SGK Bài 14–16)', text: `Câu ${num}. ${ru.q}`, ...mcq, explain: ru.exp };
+        }
         if (mode === 2) {
+          const items = ['Đường', 'Gạo', 'Muối', 'Bí ngô', 'Khoai'];
+          const item = pickRandom(items);
+          const w1 = randInt(2, 6), w2 = randInt(1, 5), ans = w1 + w2;
+          const mcq = buildShuffledMcq(`${ans} kg`, [`${w1} kg`, `${w2} kg`, `${Math.abs(w1 - w2) || ans + 2} kg`, `${ans + 1} kg`]);
+          return { id, skillKey, type: 'mcq', topic: 'Chủ đề 3 — Cân đĩa (kg)', text: `Câu ${num}. Cân thăng bằng như hình vẽ. Túi ${item.toLowerCase()} cân nặng bao nhiêu ki-lô-gam?`, visual: () => svgBalanceScale(item, [w1, w2]), ...mcq, explain: `Cân thăng bằng nên khối lượng bằng tổng 2 quả cân: ${w1} kg + ${w2} kg = ${ans} kg.` };
+        }
+        if (mode === 3) {
+          const meaningPool = [
+            { q: 'Một quả bí ngô nặng 3 kg. Số 3 kg cho biết điều gì?', ans: 'Khối lượng quả bí', wrong: ['Chiều dài quả bí', 'Dung tích quả bí', 'Thời gian thu hoạch bí'], exp: 'Đơn vị kg (ki-lô-gam) dùng để chỉ khối lượng của vật.' },
+            { q: 'Bình nước có dung tích 2 lít. Đơn vị lít dùng để đo:', ans: 'Dung tích', wrong: ['Khối lượng', 'Độ dài', 'Thời gian'], exp: 'Đơn vị lít (l) dùng để đo dung tích (sức chứa chất lỏng).' }
+          ];
+          const mp = pickRandom(meaningPool);
+          const mcq = buildShuffledMcq(mp.ans, mp.wrong);
+          return { id, skillKey, type: 'mcq', topic: 'Chủ đề 3 — Ý nghĩa đơn vị đo', text: `Câu ${num}. ${mp.q}`, ...mcq, explain: mp.exp };
+        }
+        if (mode === 4) {
           const total = randInt(18, 45), pour = randInt(7, 15), left = total - pour;
           return { id, skillKey, type: 'multi_fill', topic: 'Chủ đề 3 — Dung tích (Lít)', text: `Câu ${num}. Can lớn đựng ${total} lít nước, rót đầy sang can nhỏ ${pour} lít. Hỏi can lớn còn lại bao nhiêu lít nước?`, fields: [{ label: 'Còn lại (lít):', answer: String(left) }], explain: `Số lít còn lại: ${total} – ${pour} = ${left} lít.` };
         }
@@ -3155,7 +3174,7 @@
       }
 
       if (skillKey === 'dong_ho_24h') {
-        const mode = v % 6;
+        const mode = v % 8;
         // Dạng 0: Đọc giờ trực tiếp từ mặt đồng hồ kim (giờ đúng, :15, :30 / giờ rưỡi)
         if (mode === 0) {
           const hr = randInt(1, 11), min = pickRandom([0, 15, 30]);
@@ -3212,7 +3231,6 @@
             { left: '12 giờ đêm', right: '24 giờ (0:00)' }
           ];
           const chosen = shuffleArr(dayNightPool).slice(0, 4);
-          // Đảm bảo có ít nhất 1 mốc giờ đêm (22h/23h/24h)
           if (!chosen.some(x => x.left.includes('đêm'))) {
             chosen[3] = pickRandom(dayNightPool.slice(9));
           }
@@ -3268,22 +3286,52 @@
           };
         }
         // Dạng 5: Đọc giờ 24h (ngày/đêm) từ mặt đồng hồ kim gắn buổi
-        const slots = [
-          { h: 2, p: 'buổi chiều', h24: 14 },
-          { h: 4, p: 'buổi chiều', h24: 16 },
-          { h: 6, p: 'buổi chiều', h24: 18 },
-          { h: 8, p: 'buổi tối', h24: 20 },
-          { h: 9, p: 'buổi tối', h24: 21 },
-          { h: 10, p: 'buổi đêm', h24: 22 },
-          { h: 11, p: 'buổi đêm', h24: 23 }
+        if (mode === 5) {
+          const slots = [
+            { h: 2, p: 'buổi chiều', h24: 14 },
+            { h: 4, p: 'buổi chiều', h24: 16 },
+            { h: 6, p: 'buổi chiều', h24: 18 },
+            { h: 8, p: 'buổi tối', h24: 20 },
+            { h: 9, p: 'buổi tối', h24: 21 },
+            { h: 10, p: 'buổi đêm', h24: 22 },
+            { h: 11, p: 'buổi đêm', h24: 23 }
+          ];
+          const sl = pickRandom(slots);
+          const mcq = buildShuffledMcq(`${sl.h24} giờ`, [`${sl.h} giờ`, `${sl.h24 - 1} giờ`, `${sl.h24 + 1 > 24 ? sl.h24 - 2 : sl.h24 + 1} giờ`]);
+          return {
+            id, skillKey, type: 'mcq', topic: 'Chủ đề 6 — Đồng hồ kim & Giờ ngày/đêm',
+            text: `Câu ${num}. Vào ${sl.p}, mặt đồng hồ chỉ như hình vẽ. Hỏi lúc đó là mấy giờ trên đồng hồ 24 giờ?`,
+            visual: () => svgClock(sl.h, 0, sl.p.toUpperCase(), 110), ...mcq,
+            explain: `Đồng hồ kim chỉ ${sl.h} giờ vào ${sl.p} → cộng thêm 12 giờ: ${sl.h} + 12 = ${sl.h24} giờ!`
+          };
+        }
+        // Dạng 6: Kim phút chỉ vào số nào (giống Câu 15 Đề 1 BT Ôn Tập)
+        if (mode === 6) {
+          const hr = randInt(2, 10);
+          const cases = [
+            { txt: `${hr} giờ đúng`, ans: 'Chỉ số 12', exp: 'Khi chỉ giờ đúng, kim phút luôn chỉ vào số 12.' },
+            { txt: `${hr} giờ 15 phút`, ans: 'Chỉ số 3', exp: 'Khi chỉ 15 phút, kim phút luôn chỉ vào số 3.' },
+            { txt: `${hr} giờ 30 phút`, ans: 'Chỉ số 6', exp: 'Khi chỉ 30 phút (giờ rưỡi), kim phút luôn chỉ vào số 6.' }
+          ];
+          const c = pickRandom(cases);
+          const mcq = buildShuffledMcq(c.ans, ['Chỉ số 12', 'Chỉ số 3', 'Chỉ số 6', 'Chỉ số 9']);
+          return {
+            id, skillKey, type: 'mcq', topic: 'Chủ đề 6 — Vị trí kim đồng hồ (SGK Bài 30)',
+            text: `Câu ${num}. Lúc ${c.txt}, kim phút trên đồng hồ chỉ vào số nào?`, ...mcq, explain: c.exp
+          };
+        }
+        // Dạng 7: Tính khoảng thời gian (giống Câu 18 Đề 1 BT Ôn Tập)
+        const startH = randInt(7, 10);
+        const durCases = [
+          { end: `${startH} giờ 15 phút`, ans: '15 phút', wrong: ['20 phút', '30 phút', '60 phút'], exp: `Từ ${startH} giờ đến ${startH} giờ 15 phút là 15 phút.` },
+          { end: `${startH} giờ 30 phút`, ans: '30 phút', wrong: ['15 phút', '20 phút', '60 phút'], exp: `Từ ${startH} giờ đến ${startH} giờ 30 phút là 30 phút.` },
+          { end: `${startH + 1} giờ`, ans: '60 phút (1 giờ)', wrong: ['15 phút', '30 phút', '45 phút'], exp: `Từ ${startH} giờ đến ${startH + 1} giờ là 1 giờ = 60 phút.` }
         ];
-        const sl = pickRandom(slots);
-        const mcq = buildShuffledMcq(`${sl.h24} giờ`, [`${sl.h} giờ`, `${sl.h24 - 1} giờ`, `${sl.h24 + 1 > 24 ? sl.h24 - 2 : sl.h24 + 1} giờ`]);
+        const dc = pickRandom(durCases);
+        const mcq = buildShuffledMcq(dc.ans, dc.wrong);
         return {
-          id, skillKey, type: 'mcq', topic: 'Chủ đề 6 — Đồng hồ kim & Giờ ngày/đêm',
-          text: `Câu ${num}. Vào ${sl.p}, mặt đồng hồ chỉ như hình vẽ. Hỏi lúc đó là mấy giờ trên đồng hồ 24 giờ?`,
-          visual: () => svgClock(sl.h, 0, sl.p.toUpperCase(), 110), ...mcq,
-          explain: `Đồng hồ kim chỉ ${sl.h} giờ vào ${sl.p} → cộng thêm 12 giờ: ${sl.h} + 12 = ${sl.h24} giờ!`
+          id, skillKey, type: 'mcq', topic: 'Chủ đề 6 — Khoảng thời gian',
+          text: `Câu ${num}. Lan bắt đầu học bài lúc ${startH} giờ và kết thúc lúc ${dc.end}. Hỏi Lan học bài trong bao lâu?`, ...mcq, explain: dc.exp
         };
       }
 
@@ -3322,7 +3370,7 @@
         return { id, skillKey, type: 'multi_fill', topic: 'Chủ đề 4 — Lời văn (Tìm phần còn lại)', text: `Câu ${num}. Cửa hàng có ${total} quyển vở, buổi sáng đã bán ${part} quyển. Hỏi cửa hàng còn lại bao nhiêu quyển vở?`, fields: [{ label: 'Còn lại (quyển):', answer: String(left) }], explain: `Số quyển vở còn lại: ${total} – ${part} = ${left} quyển.` };
       }
 
-      // tinh_nhanh_tu_duy
+      // tinh_nhanh_tu_duy (bám sát Câu 26 Đề 1 & Bài 4 + Câu 4b Đề 2)
       const mode = v % 3;
       if (mode === 0) {
         const x = randInt(1, 8), y = randInt(1, 8);
@@ -3330,7 +3378,7 @@
         const b1 = randInt(4, 6) * 10 + x, b2 = randInt(2, 3) * 10 + y;
         const ansB = (b1 - x) + (b2 - y);
         return {
-          id, skillKey, type: 'multi_fill', topic: 'Chủ đề 7 — Tính nhanh',
+          id, skillKey, type: 'multi_fill', topic: 'Chủ đề 7 — Tính nhanh (Giống Câu 26 Đề 1)',
           text: `Câu ${num}. Tính nhanh bằng cách ghép cặp tròn chục:`,
           fields: [
             { label: `a) ${a1} + ${a2} + ${a3} + ${a4} =`, answer: '100' },
@@ -3340,32 +3388,47 @@
         };
       }
       if (mode === 1) {
-        const b = randInt(18, 44), sum = randInt(b + 16, 92), ans = sum - b;
-        const mcq = buildShuffledMcq(String(ans), [String(sum + b > 100 ? ans + 10 : sum + b), String(ans + 10), String(Math.max(1, ans - 10)), String(ans + 1)]);
-        return { id, skillKey, type: 'mcq', topic: 'Chủ đề 7 — Tìm số hạng ?', text: `Câu ${num}. Tìm số điền vào dấu ? để: ? + ${b} = ${sum}`, ...mcq, explain: `Muốn tìm số hạng chưa biết ta lấy Tổng trừ đi số hạng đã biết: ${sum} – ${b} = ${ans}.` };
+        const seqCases = [
+          { f1: 'a) 1 + 2 + 3 + 4 + 5 + 6 + 7 + 8 + 9 =', a1: '45', f2: 'b) 12 + 13 + 15 + 17 + 18 =', a2: '75', exp: 'a) (1+9)+(2+8)+(3+7)+(4+6)+5 = 45; b) (12+18)+(13+17)+15 = 75.' },
+          { f1: 'a) 1 + 3 + 5 + 7 + 9 =', a1: '25', f2: 'b) 2 + 4 + 6 + 8 + 10 =', a2: '30', exp: 'a) (1+9)+(3+7)+5 = 25; b) (2+8)+(4+6)+10 = 30.' },
+          { f1: 'a) 11 + 12 + 13 + 17 + 18 + 19 =', a1: '90', f2: 'b) 14 + 15 + 16 + 25 =', a2: '70', exp: 'a) (11+19)+(12+18)+(13+17) = 90; b) (14+16)+(15+25) = 70.' }
+        ];
+        const sc = pickRandom(seqCases);
+        return {
+          id, skillKey, type: 'multi_fill', topic: 'Chủ đề 7 — Tính nhanh dãy số (Giống Bài 4 Đề 2)',
+          text: `Câu ${num}. Tính nhanh các dãy số sau:`,
+          fields: [{ label: sc.f1, answer: sc.a1 }, { label: sc.f2, answer: sc.a2 }],
+          explain: sc.exp
+        };
       }
-      const st = randInt(16, 39), hieu = randInt(18, 48), ans = st + hieu;
-      const mcq = buildShuffledMcq(String(ans), [String(Math.abs(hieu - st)), String(ans - 10), String(ans + 10), String(ans - 1)]);
-      return { id, skillKey, type: 'mcq', topic: 'Chủ đề 7 — Tìm số bị trừ ?', text: `Câu ${num}. Tìm số điền vào dấu ? để: ? – ${st} = ${hieu}`, ...mcq, explain: `Muốn tìm số bị trừ ta lấy Hiệu cộng với Số trừ: ${hieu} + ${st} = ${ans}.` };
+      const subN = randInt(5, 19), ans = 99 - subN;
+      const mcq = buildShuffledMcq(String(ans), [String(ans - 1), String(ans + 1), String(ans - 10), String(100 - subN)]);
+      return {
+        id, skillKey, type: 'mcq', topic: 'Chủ đề 7 — Tư duy số (Giống Câu 4b Đề 2)',
+        text: `Câu ${num}. Lấy số lớn nhất có hai chữ số trừ đi ${subN} thì được kết quả là:`, ...mcq,
+        explain: `Số lớn nhất có hai chữ số là 99 → 99 – ${subN} = ${ans}.`
+      };
     }
 
     // Cấu hình sinh đề mới cho TẤT CẢ các đề:
-    // - Các đề tổng hợp: đúng 26 câu bám sát cấu trúc 2 đề ôn tập (BT Ôn Tập + Ôn Tập CKI Lần 1) & SGK KNTT
+    // - Các đề tổng hợp: đúng 26 câu theo đúng trình tự Phần I (Câu 1-20) & Phần II (Câu 21-26) của 2 đề ôn tập & SGK KNTT
     // - Các đề ôn theo bài/chủ đề: 12–14 câu (> 10 câu) bám sát đúng chủ đề của đề đó
     const COMPREHENSIVE_BLUEPRINT_26 = [
-      'so_cau_tao', 'so_cau_tao', 'so_cau_tao',
-      'thanh_phan', 'thanh_phan',
-      'cong_tru_qua10', 'cong_tru_qua10',
-      'don_vi_can_lit', 'don_vi_can_lit', 'don_vi_can_lit',
-      'dat_tinh_co_nho', 'dat_tinh_co_nho',
-      'so_sanh_bieu_thuc',
-      'dong_ho_24h', 'dong_ho_24h', 'dong_ho_24h', 'dong_ho_24h',
-      'lich_thang', 'lich_thang',
-      'doan_thang_gap_khuc', 'doan_thang_gap_khuc',
-      'dem_hinh', 'dem_hinh',
-      'loi_van', 'loi_van',
-      'tinh_nhanh_tu_duy'
-    ]; // 26 câu (gồm đủ đọc đồng hồ kim, nối giờ, giờ đêm/ngày, 4 mặt đồng hồ A/B/C/D)
+      // Phần I (Câu 1–20): Bám sát Trắc nghiệm & Nối giờ của Đề 1 (BT Ôn Tập) + Đề 2 (Ôn Tập CKI Lần 1)
+      'so_cau_tao', 'so_cau_tao', 'so_cau_tao',        // Câu 1-3: Cấu tạo số, đọc viết số, sắp xếp tăng/giảm
+      'thanh_phan', 'thanh_phan',                      // Câu 4-5: Số bị trừ, số trừ, hiệu, số hạng, tổng
+      'cong_tru_qua10', 'cong_tru_qua10',              // Câu 6-7: Cộng trừ qua 10 phạm vi 20 (SGK CĐ 2)
+      'don_vi_can_lit', 'don_vi_can_lit', 'don_vi_can_lit', 'don_vi_can_lit', // Câu 8-11: Bẫy đơn vị, đơn vị kg/lít/cm, cân đĩa, ý nghĩa đại lượng
+      'dong_ho_24h', 'dong_ho_24h', 'dong_ho_24h', 'dong_ho_24h', 'dong_ho_24h', // Câu 12-16: Đọc đồng hồ, nối đồng hồ, nối giờ ngày/đêm, giờ đêm 24h, 4 đồng hồ A/B/C/D
+      'lich_thang', 'lich_thang',                      // Câu 17-18: Tuần sau/trước, thứ trong tháng
+      'doan_thang_gap_khuc', 'doan_thang_gap_khuc',    // Câu 19-20: Thước đo cm & Đường gấp khúc / 3 điểm thẳng hàng
+      // Phần II (Câu 21–26): Tự luận chuẩn Đề 1 & Đề 2
+      'dat_tinh_co_nho',                               // Câu 21: Đặt tính rồi tính (4 phép tính có nhớ)
+      'so_sanh_bieu_thuc',                             // Câu 22: Điền dấu > ; < ; =
+      'dem_hinh',                                      // Câu 23: Đếm hình tam giác & tứ giác (có đánh số khi giải)
+      'loi_van', 'loi_van',                            // Câu 24-25: 2 Bài toán giải kẻ dòng chuẩn Word (nhiều hơn/ít hơn + còn lại)
+      'tinh_nhanh_tu_duy'                              // Câu 26: Tính nhanh ghép cặp tròn chục
+    ]; // Đúng 26 câu!
 
     const EXAM_GEN_CONFIG = {
       exam1: { isComprehensive: true, count: 26, blueprint: COMPREHENSIVE_BLUEPRINT_26 },
