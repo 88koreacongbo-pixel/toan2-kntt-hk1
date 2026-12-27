@@ -688,8 +688,8 @@
     <!-- TAB 3: KHO 10 ĐỀ ONLINE & SỬA LỖI -->
     <section id="tab-exam" class="tab-panel">
       <div class="card" style="margin-bottom:16px;">
-        <h2 style="font-size:19px; font-weight:800; color:var(--primary-dark);">📝 Kho 13 Bộ Đề Toán Lớp 2 HK1 (Bám Sát SGK KNTT & 2 File Ôn Tập)</h2>
-        <p style="font-size:13px; color:var(--muted);">Làm online <b>chấm theo thang điểm 10</b> ngay lập tức, giải thích rõ <b>tại sao sai</b> và yêu cầu bé <b>làm lại các câu sai đến khi đạt 10/10</b>!</p>
+        <h2 style="font-size:19px; font-weight:800; color:var(--primary-dark);">📝 Kho Đề Toán Lớp 2 HK1 (17+ Bộ Đề Chuẩn SGK KNTT & Tạo Đề Không Giới Hạn)</h2>
+        <p style="font-size:13px; color:var(--muted);">Làm online <b>chấm theo thang điểm 10</b> ngay lập tức, giải thích rõ <b>tại sao sai</b>, bấm <b>🎲 Tạo Đề Mới</b> để đổi câu hỏi hoặc <b>➕ Thêm Đề Mới</b> để lưu thêm đề mới không giới hạn!</p>
 
         <div class="exam-grid-btns" id="examPickerGrid"></div>
 
@@ -712,6 +712,7 @@
             <button class="btn btn-success" onclick="gradeExam()">✅ Nộp Cả Bài & Chấm Điểm</button>
             <button class="btn btn-warning" id="btnRetryWrong" style="display:none;" onclick="startRetryWrongOnly()">🔁 Làm Lại Các Câu Sai</button>
             <button class="btn btn-primary" id="btnRegenExam" onclick="regenerateCurrentExam()">🎲 Tạo Đề Mới Khác</button>
+            <button class="btn btn-warning" onclick="addNewExtraExam()" style="background:#7c3aed; color:#fff;">➕ Thêm Đề Mới (26 câu)</button>
             <button class="btn btn-outline btn-sm" id="btnRestoreOriginal" style="display:none;" onclick="restoreOriginalCurrentExam()">↩️ Về Đề Gốc</button>
             <button class="btn btn-outline btn-sm" onclick="resetCurrentExam()">🔄 Làm lại từ đầu</button>
           </div>
@@ -2845,8 +2846,28 @@
       },
 
       exam13: {
-        short: '🎲 Đề 13: Máy Tạo Đề Vô Hạn!', desc: 'Bấm để sinh đề mới toanh mỗi lần luyện',
-        title: 'Đề 13: Đề Thi Thử Ngẫu Nhiên (Mới Tạo)',
+        short: '🎲 Đề 13: Tổng Hợp Số 7 (26 câu)', desc: 'Đủ 7 chủ đề SGK KNTT — Bấm tạo đề mới vô hạn',
+        title: 'Đề 13: Đề Thi Thử Tổng Hợp HK1 Số 7 (26 câu)',
+        questions: []
+      },
+      exam14: {
+        short: '📝 Đề 14: Tổng Hợp Số 8 (26 câu)', desc: 'Bám sát Đề 1 & 2 — Có đồng hồ, đếm hình, lời văn',
+        title: 'Đề 14: Đề Thi Thử Tổng Hợp HK1 Số 8 (26 câu)',
+        questions: []
+      },
+      exam15: {
+        short: '📝 Đề 15: Tổng Hợp Số 9 (26 câu)', desc: 'Luyện kỹ phép tính có nhớ, kg/lít, giờ 24h',
+        title: 'Đề 15: Đề Thi Thử Tổng Hợp HK1 Số 9 (26 câu)',
+        questions: []
+      },
+      exam16: {
+        short: '📝 Đề 16: Tổng Hợp Số 10 (26 câu)', desc: 'Chuẩn cấu trúc 26 câu cuối HK1 KNTT',
+        title: 'Đề 16: Đề Thi Thử Tổng Hợp HK1 Số 10 (26 câu)',
+        questions: []
+      },
+      exam17: {
+        short: '🏆 Đề 17: Tổng Hợp Nâng Cao (26 câu)', desc: 'Full 26 câu tăng cường đồng hồ, hình phẳng & tư duy',
+        title: 'Đề 17: Đề Thi Thử Tổng Hợp HK1 Nâng Cao (26 câu)',
         questions: []
       }
     };
@@ -3443,9 +3464,14 @@
       exam10: { isComprehensive: true, count: 26, blueprint: COMPREHENSIVE_BLUEPRINT_26 },
       exam11: { isComprehensive: true, count: 26, blueprint: COMPREHENSIVE_BLUEPRINT_26 },
       exam12: { isComprehensive: true, count: 26, blueprint: COMPREHENSIVE_BLUEPRINT_26 },
-      exam13: { isComprehensive: true, count: 26, blueprint: COMPREHENSIVE_BLUEPRINT_26 }
+      exam13: { isComprehensive: true, count: 26, blueprint: COMPREHENSIVE_BLUEPRINT_26 },
+      exam14: { isComprehensive: true, count: 26, blueprint: COMPREHENSIVE_BLUEPRINT_26 },
+      exam15: { isComprehensive: true, count: 26, blueprint: COMPREHENSIVE_BLUEPRINT_26 },
+      exam16: { isComprehensive: true, count: 26, blueprint: COMPREHENSIVE_BLUEPRINT_26 },
+      exam17: { isComprehensive: true, count: 26, blueprint: COMPREHENSIVE_BLUEPRINT_26 }
     };
 
+    const EXTRA_EXAMS_STORAGE_KEY = 'toan2_kntt_extra_exams_v1';
     const ORIGINAL_EXAM_SNAPSHOT = {};
     const EXAM_IS_REGENERATED = {};
     let currentMistakeReviewSkills = [];
@@ -3454,13 +3480,73 @@
 
     function initOriginalExamSnapshots() {
       Object.keys(EXAMS).forEach(k => {
-        if (k !== 'exam13' && k !== 'mistake_review') {
+        if (EXAMS[k].questions && EXAMS[k].questions.length > 0 && k !== 'mistake_review' && !k.startsWith('extra_')) {
           ORIGINAL_EXAM_SNAPSHOT[k] = {
             title: EXAMS[k].title,
             questions: EXAMS[k].questions.slice()
           };
         }
       });
+    }
+
+    function ensureExamQuestions(key) {
+      const ex = EXAMS[key];
+      if (!ex) return;
+      if (!ex.questions || ex.questions.length === 0) {
+        const cfg = EXAM_GEN_CONFIG[key] || { isComprehensive: true, count: 26, blueprint: COMPREHENSIVE_BLUEPRINT_26 };
+        ex.questions = generateExamFromBlueprint(cfg.blueprint, key + '_' + Date.now());
+      }
+    }
+
+    function getExtraExamList() {
+      try { return JSON.parse(localStorage.getItem(EXTRA_EXAMS_STORAGE_KEY) || '[]'); } catch (e) { return []; }
+    }
+    function saveExtraExamList(list) {
+      try { localStorage.setItem(EXTRA_EXAMS_STORAGE_KEY, JSON.stringify(list)); } catch (e) {}
+    }
+    function loadSavedExtraExams() {
+      const list = getExtraExamList();
+      list.forEach(item => {
+        if (!item || !item.key) return;
+        EXAMS[item.key] = {
+          short: item.short,
+          desc: item.desc,
+          title: item.title,
+          isExtra: true,
+          questions: []
+        };
+        EXAM_GEN_CONFIG[item.key] = { isComprehensive: true, count: 26, blueprint: COMPREHENSIVE_BLUEPRINT_26 };
+      });
+    }
+    function addNewExtraExam() {
+      const list = getExtraExamList();
+      const nextNum = 18 + list.length;
+      const key = 'extra_' + Date.now();
+      const qs = generateExamFromBlueprint(COMPREHENSIVE_BLUEPRINT_26, key);
+      const item = {
+        key,
+        short: `✨ Đề ${nextNum}: Đề Tự Tạo Mới (26 câu)`,
+        desc: `Tạo mới lúc ${new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' })} — Chuẩn 26 câu SGK`,
+        title: `Đề ${nextNum}: Đề Thi Thử Tổng Hợp Tự Tạo (26 câu)`
+      };
+      list.push(item);
+      saveExtraExamList(list);
+      EXAMS[key] = { short: item.short, desc: item.desc, title: item.title, isExtra: true, questions: qs };
+      EXAM_GEN_CONFIG[key] = { isComprehensive: true, count: 26, blueprint: COMPREHENSIVE_BLUEPRINT_26 };
+      buildExamPicker();
+      loadExam(key);
+      renderPrintSheet();
+    }
+    function deleteExtraExam(key, ev) {
+      if (ev) ev.stopPropagation();
+      if (!confirm('Xóa đề tự tạo này khỏi danh sách trên máy?')) return;
+      const list = getExtraExamList().filter(x => x.key !== key);
+      saveExtraExamList(list);
+      delete EXAMS[key];
+      delete EXAM_GEN_CONFIG[key];
+      buildExamPicker();
+      if (currentExamKey === key) loadExam('exam1');
+      renderPrintSheet();
     }
 
     function generateExamFromBlueprint(blueprint, idPrefix) {
@@ -3474,7 +3560,7 @@
 
     function generateRandomExam(reloadUI = false) {
       EXAMS.exam13.questions = generateExamFromBlueprint(COMPREHENSIVE_BLUEPRINT_26, 'r13_' + Date.now());
-      EXAMS.exam13.title = 'Đề 13: Đề Thi Thử Tổng Hợp Ngẫu Nhiên (26 câu — Mới Tạo)';
+      EXAMS.exam13.title = 'Đề 13: Đề Thi Thử Tổng Hợp HK1 Số 7 (26 câu — Mới Tạo)';
       EXAM_IS_REGENERATED.exam13 = true;
       if (reloadUI) loadExam('exam13');
     }
@@ -3491,8 +3577,12 @@
       const cfg = EXAM_GEN_CONFIG[currentExamKey] || { isComprehensive: true, count: 26, blueprint: COMPREHENSIVE_BLUEPRINT_26 };
       const orig = ORIGINAL_EXAM_SNAPSHOT[currentExamKey];
       EXAMS[currentExamKey].questions = generateExamFromBlueprint(cfg.blueprint, `gen_${currentExamKey}_${Date.now()}`);
-      EXAMS[currentExamKey].title = `${orig ? orig.title.split(' (Đề Mới')[0] : EXAMS[currentExamKey].title} (Đề Mới Tạo — ${cfg.blueprint.length} câu)`;
+      EXAMS[currentExamKey].title = `${orig ? orig.title.split(' (Đề Mới')[0] : EXAMS[currentExamKey].title.split(' (Đề Mới')[0]} (Đề Mới Tạo — ${cfg.blueprint.length} câu)`;
       EXAM_IS_REGENERATED[currentExamKey] = true;
+      if (EXAMS[currentExamKey].isExtra) {
+        const list = getExtraExamList().map(x => x.key === currentExamKey ? { ...x, title: EXAMS[currentExamKey].title, questions: EXAMS[currentExamKey].questions } : x);
+        saveExtraExamList(list);
+      }
       loadExam(currentExamKey);
       renderPrintSheet();
     }
@@ -3896,13 +3986,23 @@
         const bestHtml = bestVal !== undefined
           ? `<div class="exam-best-badge${bestVal === 10 ? ' perfect' : ''}">${bestVal === 10 ? '🏆' : '📊'} Cao nhất: ${formatScore10(bestVal)}/10</div>`
           : '';
-        b.innerHTML = `<strong>${ex.short}</strong><span>${ex.desc}</span>${bestHtml}`;
+        const delHtml = ex.isExtra
+          ? `<span onclick="deleteExtraExam('${k}', event)" title="Xóa đề tự tạo" style="position:absolute; top:6px; right:8px; font-size:12px; color:#dc2626; font-weight:900; padding:0 4px;">✕</span>`
+          : '';
+        if (ex.isExtra) b.style.position = 'relative';
+        b.innerHTML = `${delHtml}<strong>${ex.short}</strong><span>${ex.desc}</span>${bestHtml}`;
         b.onclick = () => loadExam(k);
         grid.appendChild(b);
         const opt = document.createElement('option');
         opt.value = k; opt.textContent = ex.short;
         printSel.appendChild(opt);
       });
+      const addBtn = document.createElement('button');
+      addBtn.className = 'exam-pick';
+      addBtn.style.cssText = 'border:2px dashed #7c3aed; background:#f5f3ff; color:#5b21b6;';
+      addBtn.innerHTML = `<strong>➕ Tạo Thêm Đề Mới (26 câu)</strong><span>Sinh thêm Đề mới & lưu trên máy này</span>`;
+      addBtn.onclick = () => addNewExtraExam();
+      grid.appendChild(addBtn);
       const csOpt = document.createElement('option');
       csOpt.value = 'cheatsheet'; csOpt.textContent = '🔺 Phiếu Bí Kíp 7 Chủ Đề SGK & Đếm Hình';
       printSel.appendChild(csOpt);
@@ -3926,7 +4026,7 @@
     }
 
     function loadExam(key) {
-      if (key === 'exam13' && EXAMS.exam13.questions.length === 0) generateRandomExam(false);
+      ensureExamQuestions(key);
       currentExamKey = key; userAnswers = {}; userWordSolutions = {}; gradedState = {}; retryWrongMode = false; currentAttemptRecorded = false;
       resetTimer();
       document.querySelectorAll('.exam-pick').forEach(b => b.classList.remove('active'));
@@ -4427,7 +4527,7 @@
           <p style="text-align:center;"><b>Mẫu Câu 22:</b> 2 hình tam giác (1), (2) • 4 hình tứ giác (3), (1+2), (2+3), (1+2+3).</p>`;
         return;
       }
-      if (key === 'exam13' && EXAMS.exam13.questions.length === 0) generateRandomExam(false);
+      ensureExamQuestions(key);
       const exam = EXAMS[key];
       let html = `<div class="a4-header-box"><div><b>Họ và tên:</b> ............................................<br><b>Lớp:</b> 2......</div><div style="text-align:right;"><b>PHIẾU ÔN TẬP TOÁN LỚP 2 (KNTT)</b><br><b>Điểm:</b> ......... / 10</div></div>
         <h2 style="margin-bottom:4px;">${exam.title.toUpperCase()}</h2>
@@ -4482,6 +4582,7 @@
     window.addEventListener('DOMContentLoaded', () => {
       initOriginalExamSnapshots();
       generateRandomExam(false);
+      loadSavedExtraExams();
       buildExamPicker();
       initLessonUI();
       initShapeUI();
