@@ -338,6 +338,63 @@
       padding: 4px 10px; border-radius: 999px; font-size: 12.5px; font-weight: 800;
     }
 
+    /* Interactive Match Clock (Nối giờ) */
+    .match-wrap { margin-top: 8px; }
+    .match-hint { font-size: 12.5px; color: var(--muted); margin-bottom: 8px; font-weight: 700; }
+    .match-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: stretch; }
+    @media (max-width: 640px) { .match-grid { gap: 8px; } }
+    .match-col { display: flex; flex-direction: column; gap: 8px; }
+    .match-card {
+      position: relative; display: flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 8px 10px; border-radius: 12px; border: 2px solid var(--border);
+      background: #fff; cursor: pointer; font-family: inherit; font-size: 13.5px; font-weight: 800;
+      color: var(--text); text-align: center; min-height: 54px; transition: all 0.15s;
+    }
+    .match-card:hover { border-color: var(--primary); background: #f8fafc; }
+    .match-card.picking { border-color: #f59e0b; background: #fffbeb; box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.25); }
+    .match-card.pair-0 { border-color: #2563eb; background: #eff6ff; }
+    .match-card.pair-1 { border-color: #059669; background: #ecfdf5; }
+    .match-card.pair-2 { border-color: #9333ea; background: #faf5ff; }
+    .match-card.pair-3 { border-color: #ea580c; background: #fff7ed; }
+    .match-card.is-ok { border-color: var(--success) !important; background: #d1fae5 !important; }
+    .match-card.is-bad { border-color: var(--danger) !important; background: #fee2e2 !important; }
+    .match-pair-tag {
+      position: absolute; top: 4px; right: 6px; font-size: 11px; font-weight: 900;
+      padding: 1px 6px; border-radius: 999px; background: var(--primary); color: #fff;
+    }
+    .match-clock-label { font-size: 12px; font-weight: 800; color: #334155; margin-top: 2px; }
+    .a4-match-table { width: 100%; border-collapse: collapse; margin-top: 6px; }
+    .a4-match-table td { width: 50%; padding: 6px 10px; vertical-align: middle; text-align: center; }
+
+    /* Pin-to-review & Custom Topic Picker */
+    .btn-pin-review {
+      background: #fff; color: #475569; border: 1.5px dashed #94a3b8;
+      padding: 4px 9px; border-radius: 8px; font-family: inherit;
+      font-size: 12px; font-weight: 800; cursor: pointer; transition: all 0.15s;
+    }
+    .btn-pin-review:hover { border-color: #f59e0b; color: #b45309; background: #fffbeb; }
+    .btn-pin-review.pinned {
+      background: #fef3c7; color: #92400e; border: 1.5px solid #f59e0b;
+    }
+    .selected-review-bar {
+      display: none; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+      background: linear-gradient(135deg, #eef2ff, #fef3c7); border: 2px solid #f59e0b;
+      border-radius: 12px; padding: 10px 14px; margin-bottom: 14px;
+    }
+    .selected-review-bar.show { display: flex; }
+    .skill-pick-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 8px; margin: 10px 0 12px;
+    }
+    .skill-pick-chip {
+      display: flex; align-items: center; gap: 8px; padding: 8px 11px;
+      border-radius: 10px; border: 2px solid var(--border); background: #fff;
+      cursor: pointer; font-size: 12.5px; font-weight: 700; color: var(--text);
+    }
+    .skill-pick-chip:hover { border-color: var(--primary); }
+    .skill-pick-chip.checked { border-color: var(--primary); background: var(--primary-soft); color: var(--primary-dark); }
+    .skill-pick-chip input { width: 16px; height: 16px; accent-color: var(--primary); cursor: pointer; }
+
     .slider-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 8px 0; font-weight: 700; font-size: 13.5px; }
     .slider-row input[type=range] { flex: 1; accent-color: var(--primary); }
 
@@ -661,6 +718,14 @@
         </div>
       </div>
 
+      <div id="selectedReviewBar" class="selected-review-bar">
+        <div style="font-size:13.5px; font-weight:800; color:#78350f;" id="selectedReviewBarText">📌 Đã chọn 0 bài để thêm vào ôn tập</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-primary btn-sm" onclick="startPinnedQuestionsReview()">🚀 Tạo Đề Ôn Các Bài Đã Chọn (5–6 câu/dạng)</button>
+          <button class="btn btn-outline btn-sm" onclick="clearPinnedQuestions()">🗑️ Bỏ chọn hết</button>
+        </div>
+      </div>
+
       <div id="examSummaryArea"></div>
       <div id="examQuestionsContainer"></div>
     </section>
@@ -670,14 +735,36 @@
       <div class="card" style="margin-bottom:16px;">
         <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">
           <div>
-            <h2 style="font-size:19px; font-weight:800; color:var(--primary-dark);">🎯 Lịch Sử Làm Bài & Ôn Tập Lỗi Sai (Lưu Riêng Trên Máy Này)</h2>
-            <p style="font-size:13px; color:var(--muted);">Tự động ghi lại kết quả mọi lần làm bài, xem lại từng lỗi sai và sinh <b>đề ôn tập mới 5–6 câu cho mỗi dạng đã sai</b> bám sát SGK Toán 2 Tập 1 KNTT!</p>
+            <h2 style="font-size:19px; font-weight:800; color:var(--primary-dark);">🎯 Lịch Sử Làm Bài, Chọn Bài Ôn Tập & Ôn Lỗi Sai (Lưu Trên Máy Này)</h2>
+            <p style="font-size:13px; color:var(--muted);">Tích chọn các bài/dạng muốn luyện thêm (hoặc bấm <b>📌 Thêm vào ôn tập</b> ngay trên từng câu hỏi trong đề) để sinh ngay đề ôn <b>5–6 câu/dạng</b> bám sát SGK Toán 2 Tập 1 KNTT!</p>
           </div>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
             <button class="btn btn-primary" id="btnStartAllMistakeReview" onclick="startMistakeReviewExam(null)">🚀 Ôn Tất Cả Dạng Sai (5–6 câu/dạng)</button>
             <button class="btn btn-outline btn-sm" onclick="clearAllHistoryData()">🗑️ Xóa lịch sử máy này</button>
           </div>
         </div>
+      </div>
+
+      <div class="card" style="margin-bottom:16px; border:2px solid #93c5fd; background:#f8faff;">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px;">
+          <div>
+            <h3 style="font-size:16px; font-weight:800; color:var(--primary-dark);">📌 Chọn Bài / Dạng Bài Để Thêm Vào Ôn Tập</h3>
+            <p style="font-size:12.5px; color:var(--muted);">Tích chọn các bài muốn ôn (hoặc bấm nút <b>📌 Thêm vào ôn tập</b> ở từng câu trong Kho Đề Online) rồi bấm tạo đề luyện thêm!</p>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+            <label style="font-size:12.5px; font-weight:800; color:#1e293b;">
+              Số câu/dạng:
+              <select id="customPerSkillCount" style="padding:4px 8px; border-radius:8px; border:1.5px solid var(--border); font-weight:800;">
+                <option value="5">5 câu / dạng</option>
+                <option value="6" selected>6 câu / dạng</option>
+                <option value="8">8 câu / dạng</option>
+              </select>
+            </label>
+            <button class="btn btn-success btn-sm" onclick="startSelectedSkillsCustomExam()">🚀 Tạo Đề Ôn Các Bài Đã Chọn</button>
+            <button class="btn btn-outline btn-sm" onclick="clearPinnedQuestions()">🧹 Bỏ chọn hết</button>
+          </div>
+        </div>
+        <div class="skill-pick-grid" id="customSkillPickerGrid"></div>
       </div>
 
       <div class="history-grid">
@@ -735,6 +822,30 @@
         <div style="display:flex; flex-wrap:wrap; gap:10px; justify-content:flex-end;">
           <button class="btn btn-outline" onclick="closeMistakeModal()">⏳ Để sau (Đã lưu lỗi sai)</button>
           <button class="btn btn-primary" id="btnModalStartReview" onclick="startReviewFromModal()">🚀 Ôn Tập Ngay Bây Giờ!</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL DẠY RIÊNG TỪNG DẠNG BÀI NGAY KHI LÀM XONG CÂU -->
+    <div id="teachSkillModal" class="modal-backdrop no-print" onclick="if(event.target===this) closeTeachSkillModal()">
+      <div class="modal-card" style="max-width:620px; border-color:#4f46e5;">
+        <div style="display:flex; justify-content:space-between; align-items:start; gap:10px;">
+          <div>
+            <div style="font-size:12px; font-weight:800; color:var(--primary); text-transform:uppercase;">👩‍🏫 BÀI GIẢNG ONLINE DẠY RIÊNG THEO DẠNG (SGK TOÁN 2 KNTT)</div>
+            <h3 style="font-size:18px; font-weight:900; color:var(--primary-dark); margin-top:2px;" id="teachModalTitle">Dạng bài</h3>
+          </div>
+          <button class="btn btn-outline btn-sm" onclick="closeTeachSkillModal()" style="padding:3px 8px;">✕</button>
+        </div>
+        <div id="teachModalBody" style="margin:12px 0 14px; font-size:14px; line-height:1.55; max-height:58vh; overflow-y:auto;"></div>
+        <div style="display:flex; flex-wrap:wrap; gap:8px; justify-content:space-between; align-items:center; border-top:1px solid var(--border); padding-top:12px;">
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-warning btn-sm" id="btnTeachSpeak" onclick="speakCurrentTeachLesson()">🔊 Nghe Cô Giảng Dạng Này</button>
+            <button class="btn btn-outline btn-sm" id="btnTeach3D" onclick="open3DFromTeachModal()">🧊 Xem Mô Hình 3D</button>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-outline btn-sm" onclick="closeTeachSkillModal()">Đóng</button>
+            <button class="btn btn-success btn-sm" id="btnTeachPracticeNow" onclick="practiceFromTeachModal()">🎯 Ôn Tập Riêng Dạng Này (6 câu mới)</button>
+          </div>
         </div>
       </div>
     </div>
@@ -2565,7 +2676,9 @@
           { id:'e4_12', type:'multi_fill', topic:'SGK Bài 15 — Cân đồng hồ', text:'Câu 12. Trên cân đồng hồ có 1 quả dưa và 1 quả cân 2 kg, kim cân chỉ 7 kg. Quả dưa nặng mấy kg?', fields:[{label:'Quả dưa (kg):',answer:'5'}], explain:'7 – 2 = 5 kg.' },
           { id:'e4_13', type:'mcq', topic:'SGK Bài 29 — Giờ 24h', text:'Câu 13. 14 giờ còn gọi là mấy giờ chiều?', options:['1 giờ chiều','2 giờ chiều','3 giờ chiều','4 giờ chiều'], answer:1, explain:'14 – 12 = 2 giờ chiều.' },
           { id:'e4_14', type:'mcq', topic:'SGK Bài 30 — Đồng hồ', text:'Câu 14. Đồng hồ nào chỉ 8 giờ 30 phút?', visual:()=>svgClock(8,15,'A',86)+svgClock(8,30,'B',86)+svgClock(9,30,'C',86)+svgClock(6,40,'D',86), options:['Đồng hồ A','Đồng hồ B','Đồng hồ C','Đồng hồ D'], answer:1, explain:'Đồng hồ B có kim ngắn qua 8, kim dài chỉ 6 → 8 giờ 30 phút.' },
-          { id:'e4_15', type:'multi_fill', topic:'SGK Bài 16 — Lít', text:'Câu 15. Mẹ mua 12 lít mật ong, đã biếu ông bà 5 lít. Hỏi mẹ còn lại mấy lít mật ong?', fields:[{label:'Còn lại (lít):',answer:'7'}], explain:'12 – 5 = 7 lít.' }
+          { id:'e4_15', type:'multi_fill', topic:'SGK Bài 16 — Lít', text:'Câu 15. Mẹ mua 12 lít mật ong, đã biếu ông bà 5 lít. Hỏi mẹ còn lại mấy lít mật ong?', fields:[{label:'Còn lại (lít):',answer:'7'}], explain:'12 – 5 = 7 lít.' },
+          { id:'e4_16', skillKey:'dong_ho_24h', type:'match_clock', topic:'SGK Bài 30 — Nối đồng hồ với giờ đúng', text:'Câu 16. Em hãy nối mỗi mặt đồng hồ bên trái với giờ tương ứng ở bên phải:', pairs:[{leftType:'clock',hr:4,min:15,leftLabel:'Đồng hồ 1',rightLabel:'4 giờ 15 phút'},{leftType:'clock',hr:7,min:30,leftLabel:'Đồng hồ 2',rightLabel:'7 giờ 30 phút'},{leftType:'clock',hr:10,min:0,leftLabel:'Đồng hồ 3',rightLabel:'10 giờ đúng'}], rightItems:[{origIdx:1,text:'7 giờ 30 phút'},{origIdx:2,text:'10 giờ đúng'},{origIdx:0,text:'4 giờ 15 phút'}], explain:'Đồng hồ 1 → 4 giờ 15 phút; Đồng hồ 2 → 7 giờ 30 phút; Đồng hồ 3 → 10 giờ đúng.' },
+          { id:'e4_17', skillKey:'dong_ho_24h', type:'match_clock', topic:'SGK Bài 29 — Nối giờ ngày & giờ đêm (24h)', text:'Câu 17. Em hãy nối giờ buổi (ngày / đêm) ở bên trái với giờ trên đồng hồ 24 giờ ở bên phải:', pairs:[{leftType:'text',leftLabel:'3 giờ chiều',rightLabel:'15 giờ (15:00)'},{leftType:'text',leftLabel:'8 giờ tối',rightLabel:'20 giờ (20:00)'},{leftType:'text',leftLabel:'10 giờ đêm',rightLabel:'22 giờ (22:00)'},{leftType:'text',leftLabel:'12 giờ đêm',rightLabel:'24 giờ (0:00)'}], rightItems:[{origIdx:2,text:'22 giờ (22:00)'},{origIdx:0,text:'15 giờ (15:00)'},{origIdx:3,text:'24 giờ (0:00)'},{origIdx:1,text:'20 giờ (20:00)'}], explain:'3 giờ chiều = 15 giờ; 8 giờ tối = 20 giờ; 10 giờ đêm = 22 giờ; 12 giờ đêm = 24 giờ (0 giờ).' }
         ]
       },
 
@@ -3042,24 +3155,136 @@
       }
 
       if (skillKey === 'dong_ho_24h') {
-        const mode = v % 3;
+        const mode = v % 6;
+        // Dạng 0: Đọc giờ trực tiếp từ mặt đồng hồ kim (giờ đúng, :15, :30 / giờ rưỡi)
         if (mode === 0) {
           const hr = randInt(1, 11), min = pickRandom([0, 15, 30]);
-          const ans = min === 0 ? `${hr} giờ đúng` : `${hr} giờ ${min} phút`;
+          const ans = min === 0 ? `${hr} giờ đúng` : (min === 30 && randInt(0, 1) === 1 ? `${hr} giờ rưỡi (${hr} giờ 30 phút)` : `${hr} giờ ${min} phút`);
           const wrongMin = min === 30 ? 15 : 30;
-          const mcq = buildShuffledMcq(ans, [`${hr === 12 ? 1 : hr + 1} giờ ${min === 0 ? 'đúng' : min + ' phút'}`, `${hr} giờ ${wrongMin} phút`, `${hr === 1 ? 12 : hr - 1} giờ ${min === 0 ? 'đúng' : min + ' phút'}`]);
-          return { id, skillKey, type: 'mcq', topic: 'Chủ đề 6 — Xem đồng hồ', text: `Câu ${num}. Đồng hồ dưới đây chỉ mấy giờ?`, visual: () => svgClock(hr, min, '', 105), ...mcq, explain: `Kim ngắn chỉ giờ ${hr}, kim dài chỉ ${min === 0 ? 'số 12 (giờ đúng)' : (min === 15 ? 'số 3 (15 phút)' : 'số 6 (30 phút)')} → ${ans}.` };
+          const mcq = buildShuffledMcq(ans, [
+            `${hr === 12 ? 1 : hr + 1} giờ ${min === 0 ? 'đúng' : min + ' phút'}`,
+            `${hr} giờ ${wrongMin} phút`,
+            `${hr === 1 ? 12 : hr - 1} giờ ${min === 0 ? 'đúng' : min + ' phút'}`
+          ]);
+          return {
+            id, skillKey, type: 'mcq', topic: 'Chủ đề 6 — Đọc đồng hồ (SGK Bài 29–30)',
+            text: `Câu ${num}. Quan sát mặt đồng hồ dưới đây và cho biết đồng hồ chỉ mấy giờ?`,
+            visual: () => svgClock(hr, min, '', 112), ...mcq,
+            explain: `Kim ngắn chỉ giờ ${hr}, kim dài chỉ ${min === 0 ? 'số 12 (giờ đúng)' : (min === 15 ? 'số 3 (15 phút)' : 'số 6 (30 phút / giờ rưỡi)')} → ${ans}.`
+          };
         }
+        // Dạng 1: NỐI GIỜ — Nối 3 mặt đồng hồ kim với giờ tương ứng (SGK KNTT)
         if (mode === 1) {
-          const h24 = randInt(13, 22), h12 = h24 - 12;
-          const period = h24 < 18 ? 'chiều' : 'tối';
-          const ans = `${h12} giờ ${period}`;
-          const mcq = buildShuffledMcq(ans, [`${h12 + 1} giờ ${period}`, `${Math.max(1, h12 - 1)} giờ ${period}`, `${h12 + 2} giờ ${period}`]);
-          return { id, skillKey, type: 'mcq', topic: 'Chủ đề 6 — Giờ 24 giờ', text: `Câu ${num}. ${h24} giờ còn được gọi là mấy giờ?`, ...mcq, explain: `Đổi sang giờ chiều/tối ta trừ đi 12: ${h24} – 12 = ${h12} giờ ${period}.` };
+          const hrs = shuffleArr([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]).slice(0, 3);
+          const mins = shuffleArr([0, 15, 30]);
+          const pairs = hrs.map((h, i) => {
+            const m = mins[i];
+            const rLabel = m === 0 ? `${h} giờ đúng` : (m === 30 ? `${h} giờ 30 phút` : `${h} giờ 15 phút`);
+            return {
+              leftType: 'clock', hr: h, min: m, leftLabel: `Đồng hồ ${i + 1}`,
+              rightLabel: rLabel
+            };
+          });
+          const rightOrder = shuffleArr([0, 1, 2]);
+          const rightItems = rightOrder.map(origIdx => ({ origIdx, text: pairs[origIdx].rightLabel }));
+          const expParts = pairs.map((p, i) => `Đồng hồ ${i + 1} → <b>${p.rightLabel}</b>`);
+          return {
+            id, skillKey, type: 'match_clock', topic: 'Chủ đề 6 — Nối đồng hồ với giờ đúng',
+            text: `Câu ${num}. Em hãy nối mỗi mặt đồng hồ bên trái với giờ đúng ở bên phải:`,
+            pairs, rightItems,
+            explain: `Các cặp nối đúng: ${expParts.join(' ; ')}.`
+          };
         }
-        const h12 = randInt(2, 10), period = h12 <= 5 ? 'chiều' : 'tối', h24 = h12 + 12;
-        const mcq = buildShuffledMcq(`${h24} giờ`, [`${h24 - 1} giờ`, `${h24 + 1} giờ`, `${h24 - 2} giờ`]);
-        return { id, skillKey, type: 'mcq', topic: 'Chủ đề 6 — Giờ 24 giờ', text: `Câu ${num}. ${h12} giờ ${period} trên đồng hồ 24 giờ là mấy giờ?`, ...mcq, explain: `Đổi sang giờ 24 giờ ta cộng thêm 12: ${h12} + 12 = ${h24} giờ.` };
+        // Dạng 2: NỐI GIỜ NGÀY & ĐÊM — Nối giờ buổi sáng/chiều/tối/đêm với đồng hồ 24 giờ (SGK Bài 29)
+        if (mode === 2) {
+          const dayNightPool = [
+            { left: '8 giờ sáng', right: '8 giờ (8:00)' },
+            { left: '12 giờ trưa', right: '12 giờ (12:00)' },
+            { left: '2 giờ chiều', right: '14 giờ (14:00)' },
+            { left: '3 giờ chiều', right: '15 giờ (15:00)' },
+            { left: '5 giờ chiều', right: '17 giờ (17:00)' },
+            { left: '6 giờ chiều', right: '18 giờ (18:00)' },
+            { left: '7 giờ tối', right: '19 giờ (19:00)' },
+            { left: '8 giờ tối', right: '20 giờ (20:00)' },
+            { left: '9 giờ tối', right: '21 giờ (21:00)' },
+            { left: '10 giờ đêm', right: '22 giờ (22:00)' },
+            { left: '11 giờ đêm', right: '23 giờ (23:00)' },
+            { left: '12 giờ đêm', right: '24 giờ (0:00)' }
+          ];
+          const chosen = shuffleArr(dayNightPool).slice(0, 4);
+          // Đảm bảo có ít nhất 1 mốc giờ đêm (22h/23h/24h)
+          if (!chosen.some(x => x.left.includes('đêm'))) {
+            chosen[3] = pickRandom(dayNightPool.slice(9));
+          }
+          const pairs = chosen.map(item => ({ leftType: 'text', leftLabel: item.left, rightLabel: item.right }));
+          const rightOrder = shuffleArr([0, 1, 2, 3]);
+          const rightItems = rightOrder.map(origIdx => ({ origIdx, text: pairs[origIdx].rightLabel }));
+          const expParts = pairs.map(p => `<b>${p.leftLabel}</b> → <b>${p.rightLabel}</b>`);
+          return {
+            id, skillKey, type: 'match_clock', topic: 'Chủ đề 6 — Nối giờ ngày & giờ đêm (24h)',
+            text: `Câu ${num}. Em hãy nối giờ buổi (ngày / đêm) ở bên trái với giờ 24 giờ tương ứng ở bên phải:`,
+            pairs, rightItems,
+            explain: `Nhớ quy tắc SGK Bài 29 (chiều/tối/đêm cộng thêm 12): ${expParts.join(' ; ')}.`
+          };
+        }
+        // Dạng 3: Đọc giờ ngày – giờ đêm (chú trọng giờ đêm 22h, 23h, 24h và chiều/tối)
+        if (mode === 3) {
+          const nightOrDay = [
+            { q: '22 giờ còn được gọi là mấy giờ?', ans: '10 giờ đêm', wrong: ['8 giờ tối', '9 giờ tối', '11 giờ đêm'], exp: '22 – 12 = 10 → 22 giờ là 10 giờ đêm.' },
+            { q: '23 giờ còn được gọi là mấy giờ?', ans: '11 giờ đêm', wrong: ['9 giờ tối', '10 giờ đêm', '12 giờ đêm'], exp: '23 – 12 = 11 → 23 giờ là 11 giờ đêm.' },
+            { q: '12 giờ đêm trên đồng hồ 24 giờ được gọi là:', ans: '24 giờ (hoặc 0 giờ)', wrong: ['12 giờ trưa', '22 giờ', '23 giờ'], exp: 'Một ngày có 24 giờ, kết thúc lúc 12 giờ đêm = 24 giờ (hay 0 giờ).' },
+            { q: '10 giờ đêm trên đồng hồ 24 giờ là mấy giờ?', ans: '22 giờ', wrong: ['20 giờ', '21 giờ', '23 giờ'], exp: '10 giờ đêm: lấy 10 + 12 = 22 giờ.' },
+            { q: '11 giờ đêm trên đồng hồ 24 giờ là mấy giờ?', ans: '23 giờ', wrong: ['21 giờ', '22 giờ', '24 giờ'], exp: '11 giờ đêm: lấy 11 + 12 = 23 giờ.' },
+            { q: '15 giờ còn được gọi là mấy giờ?', ans: '3 giờ chiều', wrong: ['5 giờ chiều', '4 giờ chiều', '2 giờ chiều'], exp: '15 – 12 = 3 giờ chiều.' },
+            { q: '19 giờ còn được gọi là mấy giờ?', ans: '7 giờ tối', wrong: ['6 giờ chiều', '8 giờ tối', '9 giờ tối'], exp: '19 – 12 = 7 giờ tối.' },
+            { q: 'Một ngày có tất cả bao nhiêu giờ (tính cả ngày và đêm)?', ans: '24 giờ', wrong: ['12 giờ', '20 giờ', '60 giờ'], exp: 'Một ngày có 24 giờ (12 giờ từ 0h đến 12h trưa và 12 giờ từ 12h trưa đến 24h đêm).' }
+          ];
+          const item = pickRandom(nightOrDay);
+          const mcq = buildShuffledMcq(item.ans, item.wrong);
+          return {
+            id, skillKey, type: 'mcq', topic: 'Chủ đề 6 — Giờ ngày & Giờ đêm (SGK Bài 29)',
+            text: `Câu ${num}. ${item.q}`, ...mcq, explain: item.exp
+          };
+        }
+        // Dạng 4: Chọn 1 trong 4 mặt đồng hồ A, B, C, D (y hệt Câu 23 Đề 1 BT Ôn Tập)
+        if (mode === 4) {
+          const targetH = randInt(2, 10), targetM = pickRandom([15, 30]);
+          const combos = [{ h: targetH, m: targetM, isAns: true }];
+          const used = new Set([`${targetH}_${targetM}`]);
+          while (combos.length < 4) {
+            const dh = randInt(1, 11), dm = pickRandom([0, 15, 30]);
+            const k = `${dh}_${dm}`;
+            if (!used.has(k)) { used.add(k); combos.push({ h: dh, m: dm, isAns: false }); }
+          }
+          const shuf = shuffleArr(combos);
+          const labels = ['A', 'B', 'C', 'D'];
+          const ansIdx = shuf.findIndex(x => x.isAns);
+          return {
+            id, skillKey, type: 'mcq', topic: 'Chủ đề 6 — Chọn mặt đồng hồ đúng',
+            text: `Câu ${num}. Đồng hồ nào dưới đây chỉ ${targetH} giờ ${targetM} phút?`,
+            visual: () => shuf.map((c, i) => svgClock(c.h, c.m, labels[i], 86)).join(''),
+            options: labels.map(l => `Đồng hồ ${l}`), answer: ansIdx,
+            explain: `Đồng hồ ${labels[ansIdx]} có kim ngắn ở số ${targetH} và kim dài chỉ ${targetM === 15 ? 'số 3 (15 phút)' : 'số 6 (30 phút)'} → ${targetH} giờ ${targetM} phút.`
+          };
+        }
+        // Dạng 5: Đọc giờ 24h (ngày/đêm) từ mặt đồng hồ kim gắn buổi
+        const slots = [
+          { h: 2, p: 'buổi chiều', h24: 14 },
+          { h: 4, p: 'buổi chiều', h24: 16 },
+          { h: 6, p: 'buổi chiều', h24: 18 },
+          { h: 8, p: 'buổi tối', h24: 20 },
+          { h: 9, p: 'buổi tối', h24: 21 },
+          { h: 10, p: 'buổi đêm', h24: 22 },
+          { h: 11, p: 'buổi đêm', h24: 23 }
+        ];
+        const sl = pickRandom(slots);
+        const mcq = buildShuffledMcq(`${sl.h24} giờ`, [`${sl.h} giờ`, `${sl.h24 - 1} giờ`, `${sl.h24 + 1 > 24 ? sl.h24 - 2 : sl.h24 + 1} giờ`]);
+        return {
+          id, skillKey, type: 'mcq', topic: 'Chủ đề 6 — Đồng hồ kim & Giờ ngày/đêm',
+          text: `Câu ${num}. Vào ${sl.p}, mặt đồng hồ chỉ như hình vẽ. Hỏi lúc đó là mấy giờ trên đồng hồ 24 giờ?`,
+          visual: () => svgClock(sl.h, 0, sl.p.toUpperCase(), 110), ...mcq,
+          explain: `Đồng hồ kim chỉ ${sl.h} giờ vào ${sl.p} → cộng thêm 12 giờ: ${sl.h} + 12 = ${sl.h24} giờ!`
+        };
       }
 
       if (skillKey === 'lich_thang') {
@@ -3125,28 +3350,28 @@
     }
 
     // Cấu hình sinh đề mới cho TẤT CẢ các đề:
-    // - Các đề tổng hợp: đúng 26 câu bám sát cấu trúc đề tổng hợp HK1
+    // - Các đề tổng hợp: đúng 26 câu bám sát cấu trúc 2 đề ôn tập (BT Ôn Tập + Ôn Tập CKI Lần 1) & SGK KNTT
     // - Các đề ôn theo bài/chủ đề: 12–14 câu (> 10 câu) bám sát đúng chủ đề của đề đó
     const COMPREHENSIVE_BLUEPRINT_26 = [
       'so_cau_tao', 'so_cau_tao', 'so_cau_tao',
       'thanh_phan', 'thanh_phan',
-      'cong_tru_qua10', 'cong_tru_qua10', 'cong_tru_qua10',
+      'cong_tru_qua10', 'cong_tru_qua10',
       'don_vi_can_lit', 'don_vi_can_lit', 'don_vi_can_lit',
       'dat_tinh_co_nho', 'dat_tinh_co_nho',
       'so_sanh_bieu_thuc',
-      'dong_ho_24h', 'dong_ho_24h', 'dong_ho_24h',
+      'dong_ho_24h', 'dong_ho_24h', 'dong_ho_24h', 'dong_ho_24h',
       'lich_thang', 'lich_thang',
       'doan_thang_gap_khuc', 'doan_thang_gap_khuc',
       'dem_hinh', 'dem_hinh',
       'loi_van', 'loi_van',
       'tinh_nhanh_tu_duy'
-    ]; // 26 câu
+    ]; // 26 câu (gồm đủ đọc đồng hồ kim, nối giờ, giờ đêm/ngày, 4 mặt đồng hồ A/B/C/D)
 
     const EXAM_GEN_CONFIG = {
       exam1: { isComprehensive: true, count: 26, blueprint: COMPREHENSIVE_BLUEPRINT_26 },
       exam2: { isComprehensive: true, count: 26, blueprint: COMPREHENSIVE_BLUEPRINT_26 },
       exam3: { isComprehensive: false, count: 14, blueprint: ['so_cau_tao','so_cau_tao','so_cau_tao','thanh_phan','thanh_phan','thanh_phan','cong_tru_qua10','cong_tru_qua10','cong_tru_qua10','cong_tru_qua10','cong_tru_qua10','loi_van','loi_van','loi_van'] },
-      exam4: { isComprehensive: false, count: 14, blueprint: ['don_vi_can_lit','don_vi_can_lit','don_vi_can_lit','don_vi_can_lit','don_vi_can_lit','dong_ho_24h','dong_ho_24h','dong_ho_24h','dong_ho_24h','dong_ho_24h','lich_thang','lich_thang','lich_thang','lich_thang'] },
+      exam4: { isComprehensive: false, count: 14, blueprint: ['don_vi_can_lit','don_vi_can_lit','don_vi_can_lit','don_vi_can_lit','dong_ho_24h','dong_ho_24h','dong_ho_24h','dong_ho_24h','dong_ho_24h','dong_ho_24h','lich_thang','lich_thang','lich_thang','lich_thang'] },
       exam5: { isComprehensive: false, count: 12, blueprint: ['dat_tinh_co_nho','dat_tinh_co_nho','dat_tinh_co_nho','dat_tinh_co_nho','dat_tinh_co_nho','so_sanh_bieu_thuc','so_sanh_bieu_thuc','loi_van','loi_van','loi_van','loi_van','loi_van'] },
       exam6: { isComprehensive: false, count: 12, blueprint: ['doan_thang_gap_khuc','doan_thang_gap_khuc','doan_thang_gap_khuc','doan_thang_gap_khuc','doan_thang_gap_khuc','doan_thang_gap_khuc','dem_hinh','dem_hinh','dem_hinh','dem_hinh','dem_hinh','dem_hinh'] },
       exam7: { isComprehensive: false, count: 12, blueprint: Array(12).fill('dem_hinh') },
@@ -3240,16 +3465,33 @@
       try { localStorage.setItem(MISTAKES_STORAGE_KEY, JSON.stringify(bank)); } catch (e) {}
     }
 
+    function isQuestionCorrect(q) {
+      if (q.type === 'mcq') return userAnswers[q.id] === q.answer;
+      if (q.type === 'match_clock') {
+        const map = userAnswers[q.id] || {};
+        return q.pairs.every((_, i) => map[i] === i);
+      }
+      return q.fields.every((f, i) => ((userAnswers[q.id] || [])[i] || '').trim() === f.answer);
+    }
     function formatQuestionUserAnswer(q, ans) {
       if (q.type === 'mcq') {
         if (ans === undefined || ans === null) return '(Chưa chọn)';
         return `${String.fromCharCode(65 + ans)}. ${q.options[ans] || ''}`;
+      }
+      if (q.type === 'match_clock') {
+        const map = ans && typeof ans === 'object' ? ans : {};
+        return q.pairs.map((p, i) => {
+          const picked = map[i];
+          const rText = (picked !== undefined && q.pairs[picked]) ? q.pairs[picked].rightLabel : '(chưa nối)';
+          return `${p.leftLabel} → ${rText}`;
+        }).join(' | ');
       }
       const arr = Array.isArray(ans) ? ans : [];
       return q.fields.map((f, i) => `${f.label} ${arr[i] ? arr[i] : '(trống)'}`).join(' | ');
     }
     function formatQuestionCorrectAnswer(q) {
       if (q.type === 'mcq') return `${String.fromCharCode(65 + q.answer)}. ${q.options[q.answer]}`;
+      if (q.type === 'match_clock') return q.pairs.map(p => `${p.leftLabel} → ${p.rightLabel}`).join(' | ');
       return q.fields.map(f => `${f.label} ${f.answer}`).join(' | ');
     }
 
@@ -3650,19 +3892,284 @@
     }
     function resetCurrentExam() { loadExam(currentExamKey); }
 
+    /* =========================================================================
+       CHỌN VÀO BÀI ĐỂ THÊM ÔN TẬP + BÀI GIẢNG ONLINE DẠY RIÊNG TỪNG DẠNG (12 DẠNG)
+       ========================================================================= */
+    const PINNED_REVIEW_KEY = 'toan2_kntt_pinned_review_v1';
+    let matchPickState = {}; // qid -> leftIdx đang chọn để nối
+    let activeTeachSkillKey = null;
+
+    function getPinnedReview() {
+      try {
+        const d = JSON.parse(localStorage.getItem(PINNED_REVIEW_KEY) || '{}');
+        return { qids: Array.isArray(d.qids) ? d.qids : [], skills: Array.isArray(d.skills) ? d.skills : [] };
+      } catch (e) { return { qids: [], skills: [] }; }
+    }
+    function savePinnedReview(data) {
+      try { localStorage.setItem(PINNED_REVIEW_KEY, JSON.stringify(data)); } catch (e) {}
+    }
+
+    function togglePinQuestion(qid, skillKey) {
+      const data = getPinnedReview();
+      const idx = data.qids.indexOf(qid);
+      if (idx >= 0) {
+        data.qids.splice(idx, 1);
+      } else {
+        data.qids.push(qid);
+        if (skillKey && !data.skills.includes(skillKey)) data.skills.push(skillKey);
+      }
+      savePinnedReview(data);
+      renderSelectedReviewBar();
+      renderCustomSkillPicker();
+      renderExamQuestions();
+    }
+
+    function toggleCustomSkillCheck(skillKey) {
+      const data = getPinnedReview();
+      const idx = data.skills.indexOf(skillKey);
+      if (idx >= 0) data.skills.splice(idx, 1);
+      else data.skills.push(skillKey);
+      savePinnedReview(data);
+      renderSelectedReviewBar();
+      renderCustomSkillPicker();
+    }
+
+    function clearPinnedQuestions() {
+      savePinnedReview({ qids: [], skills: [] });
+      renderSelectedReviewBar();
+      renderCustomSkillPicker();
+      renderExamQuestions();
+    }
+
+    function renderSelectedReviewBar() {
+      const bar = document.getElementById('selectedReviewBar');
+      const txt = document.getElementById('selectedReviewBarText');
+      if (!bar || !txt) return;
+      const data = getPinnedReview();
+      const validSkills = data.skills.filter(k => SKILL_CATALOG[k]);
+      if (validSkills.length > 0) {
+        bar.classList.add('show');
+        const names = validSkills.map(k => SKILL_CATALOG[k].short).join(', ');
+        txt.innerHTML = `📌 Đã chọn <b>${validSkills.length} dạng bài</b> để thêm ôn tập: <span style="color:#4338ca;">${names}</span>`;
+      } else {
+        bar.classList.remove('show');
+      }
+    }
+
+    function renderCustomSkillPicker() {
+      const grid = document.getElementById('customSkillPickerGrid');
+      if (!grid) return;
+      const data = getPinnedReview();
+      grid.innerHTML = Object.keys(SKILL_CATALOG).map(sk => {
+        const checked = data.skills.includes(sk);
+        return `<label class="skill-pick-chip ${checked ? 'checked' : ''}">
+          <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleCustomSkillCheck('${sk}')" />
+          <span>${SKILL_CATALOG[sk].name}</span>
+        </label>`;
+      }).join('');
+    }
+
+    function startSelectedSkillsCustomExam(overrideSkills = null, overridePerSkill = null) {
+      const data = getPinnedReview();
+      const keys = (Array.isArray(overrideSkills) && overrideSkills.length > 0)
+        ? overrideSkills.filter(k => SKILL_CATALOG[k])
+        : data.skills.filter(k => SKILL_CATALOG[k]);
+      if (keys.length === 0) {
+        alert('Con hãy tích chọn ít nhất 1 dạng bài (hoặc bấm "📌 Thêm vào ôn tập" trên câu hỏi) rồi mới tạo đề ôn nhé!');
+        return;
+      }
+      const selEl = document.getElementById('customPerSkillCount');
+      const perSkill = overridePerSkill || (selEl ? parseInt(selEl.value, 10) : (keys.length <= 2 ? 6 : 5)) || 6;
+      const blueprint = [];
+      keys.forEach(k => { for (let i = 0; i < perSkill; i++) blueprint.push(k); });
+      currentMistakeReviewSkills = keys.slice();
+      const namesList = keys.map(k => SKILL_CATALOG[k].short).join(', ');
+      EXAMS.mistake_review = {
+        short: '📌 Đề Ôn Tự Chọn (' + blueprint.length + ' câu)',
+        desc: `Ôn theo bài đã chọn: ${namesList}`,
+        title: `Đề Ôn Tập Tự Chọn (${perSkill} câu/dạng × ${keys.length} dạng = ${blueprint.length} câu)`,
+        questions: generateExamFromBlueprint(blueprint, 'cus_' + Date.now())
+      };
+      const examNavBtn = document.querySelectorAll('.nav-btn')[2];
+      switchTab('tab-exam', examNavBtn);
+      buildExamPicker();
+      loadExam('mistake_review');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    function startPinnedQuestionsReview() { startSelectedSkillsCustomExam(null, null); }
+
+    const SKILL_LESSONS = {
+      so_cau_tao: {
+        ch: 'ch1',
+        html: `<ul><li><b>Cấu tạo số có 2 chữ số:</b> Chữ số bên trái là <b>hàng chục</b>, chữ số bên phải là <b>hàng đơn vị</b>. Ví dụ: 5 chục và 3 đơn vị viết là <b>53</b>.</li><li><b>Số liền trước / liền sau:</b> Liền trước = bớt 1 (<code>50 – 1 = 49</code>); Liền sau = thêm 1 (<code>89 + 1 = 90</code>).</li><li><b>Đọc viết số đặc biệt:</b> Hàng đơn vị là 1 (từ 21 trở đi) đọc là <i>mốt</i>; là 4 đọc là <i>tư</i> (ví dụ 84: Tám mươi tư); là 5 đọc là <i>lăm</i>.</li></ul>`,
+        voice: 'Bài giảng dạng cấu tạo số và tia số. Số có hai chữ số gồm hàng chục bên trái và hàng đơn vị bên phải. Muốn tìm số liền trước ta bớt 1 đơn vị, muốn tìm số liền sau ta thêm 1 đơn vị. Khi so sánh số có hai chữ số, ta so sánh hàng chục trước, rồi mới so sánh hàng đơn vị nhé!'
+      },
+      thanh_phan: {
+        ch: 'ch1',
+        html: `<ul><li><b>Phép cộng:</b> <code>Số hạng + Số hạng = Tổng</code> (Ví dụ: <code>25 + 36 = 61</code> → 25 và 36 là Số hạng, 61 là Tổng).</li><li><b>Phép trừ:</b> <code>Số bị trừ – Số trừ = Hiệu</code> (Ví dụ: <code>65 – 47 = 18</code> → 65 đứng đầu là Số bị trừ, 47 đứng sau dấu trừ là Số trừ, 18 là Hiệu).</li><li><b>Mẹo nhớ:</b> Hỏi "Tổng" thì làm phép <b>Cộng</b>, hỏi "Hiệu" thì làm phép <b>Trừ</b>!</li></ul>`,
+        voice: 'Bài giảng dạng thành phần phép tính. Trong phép cộng có số hạng cộng số hạng bằng tổng. Trong phép trừ, số đứng đầu tiên gọi là số bị trừ, số đứng sau dấu trừ gọi là số trừ, và kết quả gọi là hiệu. Hỏi tổng thì cộng, hỏi hiệu thì trừ!'
+      },
+      cong_tru_qua10: {
+        ch: 'ch2',
+        html: `<ul><li><b>Cộng qua 10 (Tách số cho đủ 10):</b> Ví dụ <code>9 + 6</code> → Tách <code>6 = 1 + 5</code> → <code>9 + 1 = 10</code>, rồi <code>10 + 5 = 15</code>.</li><li><b>Trừ qua 10 (Trừ để được 10):</b> Ví dụ <code>14 – 6</code> → Tách <code>6 = 4 + 2</code> → <code>14 – 4 = 10</code>, rồi <code>10 – 2 = 8</code>.</li><li><b>Chuỗi phép tính:</b> Luôn tính lần lượt từ <b>trái sang phải</b>!</li></ul>`,
+        voice: 'Bài giảng cộng trừ qua 10 trong phạm vi 20. Khi cộng qua 10, con tách số thứ hai để ghép với số thứ nhất cho đủ tròn 10 rồi cộng phần còn lại. Khi trừ qua 10, con trừ bớt để về tròn 10 trước rồi trừ tiếp phần còn lại nhé!'
+      },
+      don_vi_can_lit: {
+        ch: 'ch3',
+        html: `<ul><li><b>Ki-lô-gam (kg):</b> Dùng đo <b>khối lượng</b> (nặng hay nhẹ). <b>Lít (l):</b> Dùng đo <b>dung tích</b> (lượng nước, sữa, dầu).</li><li><b>Cân thăng bằng:</b> Cân nặng của vật = tổng các quả cân ở đĩa bên kia.</li><li><b>Cân đồng hồ có thêm quả cân:</b> Lấy số kim chỉ <b>TRỪ</b> đi quả cân!</li><li><b>Bẫy đơn vị sau dấu chấm:</b> Nếu đề đã ghi sẵn <code>.... kg</code> hoặc <code>.... l</code> thì chỉ chọn/điền <b>con số</b>, KHÔNG viết lặp lại đơn vị!</li></ul>`,
+        voice: 'Bài giảng đo khối lượng ki-lô-gam và dung tích lít. Ki-lô-gam đo nặng nhẹ, lít đo lượng chất lỏng. Khi cân đĩa thăng bằng, ta cộng các quả cân lại. Đặc biệt cẩn thận bẫy đơn vị: nếu sau dấu chấm đã ghi sẵn chữ ki-lô-gam hoặc chữ lít thì con chỉ chọn số thôi nhé!'
+      },
+      dat_tinh_co_nho: {
+        ch: 'ch4',
+        html: `<ul><li><b>Bước 1:</b> Đặt tính thẳng cột: hàng đơn vị thẳng hàng đơn vị, hàng chục thẳng hàng chục.</li><li><b>Bước 2:</b> Tính từ <b>phải sang trái</b> (hàng đơn vị trước).</li><li><b>Cộng có nhớ:</b> Ví dụ <code>47 + 39</code>: <code>7 + 9 = 16</code>, viết 6 <b>nhớ 1</b>; <code>4 + 3 = 7</code>, thêm 1 bằng 8 → <b>86</b>.</li><li><b>Trừ có nhớ:</b> Ví dụ <code>90 – 34</code>: 0 không trừ được 4, lấy <code>10 – 4 = 6</code> viết 6 <b>nhớ 1</b>; <code>3 + 1 = 4</code>, <code>9 – 4 = 5</code> → <b>56</b>.</li></ul>`,
+        voice: 'Bài giảng đặt tính cộng trừ có nhớ trong phạm vi 100. Con luôn đặt tính thẳng cột và tính từ phải sang trái. Khi cộng vượt quá 10 thì nhớ 1 sang hàng chục. Khi trừ số bé cho số lớn ở hàng đơn vị thì mượn 1 chục và nhớ trả 1 vào hàng chục của số trừ nhé!'
+      },
+      so_sanh_bieu_thuc: {
+        ch: 'ch4',
+        html: `<ul><li><b>Bước 1:</b> Tính kết quả của vế bên trái ra nháp (viết nhỏ ngay dưới phép tính).</li><li><b>Bước 2:</b> Tính kết quả của vế bên phải ra nháp.</li><li><b>Bước 3:</b> So sánh hai kết quả rồi mới điền dấu <code>&gt;</code>, <code>&lt;</code> hoặc <code>=</code>. Không đoán bằng mắt!</li></ul>`,
+        voice: 'Bài giảng so sánh biểu thức điền dấu lớn, bé, bằng. Quy tắc vàng là con không bao giờ đoán bằng mắt mà phải tính cẩn thận kết quả của vế trái và kết quả của vế phải trước, rồi mới so sánh hai số với nhau nhé!'
+      },
+      doan_thang_gap_khuc: {
+        ch: 'ch5',
+        html: `<ul><li><b>Đo đoạn thẳng trên thước kẻ:</b> Nếu điểm đầu <b>không ở vạch 0</b> thì lấy <code>Vạch cuối – Vạch đầu</code>! (Ví dụ A ở vạch 2, B ở vạch 9 → <code>9 – 2 = 7 cm</code>).</li><li><b>Độ dài đường gấp khúc:</b> Bằng <b>tổng độ dài</b> các đoạn thẳng cộng lại.</li><li><b>3 điểm thẳng hàng:</b> Cùng nằm trên một đường thẳng (đặt thước kẻ kiểm tra).</li></ul>`,
+        voice: 'Bài giảng đo đoạn thẳng và đường gấp khúc. Khi đo trên thước kẻ mà điểm đầu không nằm ở số 0, con phải lấy số ở vạch cuối trừ đi số ở vạch đầu. Còn độ dài đường gấp khúc thì bằng tổng độ dài tất cả các đoạn thẳng cộng lại!'
+      },
+      dem_hinh: {
+        ch: 'shapes',
+        html: `<ul><li><b>Hình tam giác:</b> Có đúng <b>3 cạnh thẳng</b> khép kín. <b>Hình tứ giác:</b> Có đúng <b>4 cạnh thẳng</b> khép kín.</li><li><b>Quy tắc 3 bước không bao giờ sót:</b> (1) Đánh số <code>1, 2, 3...</code> vào từng mảnh nhỏ → (2) Đếm <b>hình đơn</b> (1 mảnh) → (3) Ghép <b>2 mảnh</b>, <b>3 mảnh</b> và <b>cả hình to</b>!</li><li>Bấm nút <b>🧊 Xem Mô Hình 3D</b> bên dưới để xem từng mảnh ghép bay nổi lên trong Lò Đếm Hình 3D nhé!</li></ul>`,
+        voice: 'Bài giảng đếm hình tam giác và hình tứ giác. Hình tam giác có 3 cạnh, hình tứ giác có 4 cạnh. Con nhớ quy tắc 3 bước: đánh số 1, 2, 3 vào từng mảnh nhỏ, sau đó đếm hình đơn 1 mảnh, rồi ghép 2 mảnh, ghép 3 mảnh và đừng quên cả hình to ngoài cùng nhé!'
+      },
+      dong_ho_24h: {
+        ch: 'ch6',
+        html: `<ul>
+          <li><b>Đọc mặt đồng hồ kim (SGK Bài 30):</b> Kim ngắn chỉ <b>giờ</b>, kim dài chỉ <b>phút</b>: chỉ số 12 là <b>giờ đúng (:00)</b>, chỉ số 3 là <b>15 phút (:15)</b>, chỉ số 6 là <b>30 phút / giờ rưỡi (:30)</b>.</li>
+          <li><b>Giờ Ngày & Giờ Đêm (SGK Bài 29 — 1 ngày = 24 giờ):</b>
+            <br>• <b>Sáng:</b> 1h – 10h sáng • <b>Trưa:</b> 11h – 12h trưa
+            <br>• <b>Chiều:</b> 1h chiều = <b>13h</b>, 2h = <b>14h</b>, 3h = <b>15h</b>, 4h = <b>16h</b>, 5h = <b>17h</b>, 6h = <b>18h</b>
+            <br>• <b>Tối:</b> 7h tối = <b>19h</b>, 8h tối = <b>20h</b>, 9h tối = <b>21h</b>
+            <br>• <b>Đêm:</b> 10h đêm = <b>22h</b>, 11h đêm = <b>23h</b>, 12h đêm = <b>24h (hay 0h)</b>!
+          </li>
+          <li><b>Mẹo đổi nhanh:</b> Chiều / Tối / Đêm → <b>cộng 12</b>; từ 13h–24h đổi sang chiều/tối/đêm → <b>trừ 12</b>!</li>
+        </ul>`,
+        voice: 'Bài giảng đọc đồng hồ, nối giờ và giờ ngày, giờ đêm theo sách Toán 2 Kết nối tri thức. Kim ngắn chỉ giờ, kim dài chỉ số 12 là giờ đúng, số 3 là 15 phút, số 6 là 30 phút hay giờ rưỡi. Một ngày có 24 giờ. Giờ buổi chiều, tối và đêm con nhớ cộng thêm 12. Ví dụ: 3 giờ chiều là 15 giờ, 8 giờ tối là 20 giờ, 10 giờ đêm là 22 giờ, 11 giờ đêm là 23 giờ và 12 giờ đêm là 24 giờ hay 0 giờ!'
+      },
+      lich_thang: {
+        ch: 'ch6',
+        html: `<ul><li><b>1 tuần lễ có đúng 7 ngày:</b> Thứ Hai → Thứ Ba → Thứ Tư → Thứ Năm → Thứ Sáu → Thứ Bảy → Chủ nhật.</li><li><b>Tìm ngày tuần sau (cùng thứ):</b> Lấy ngày hiện tại <b>cộng 7</b>.</li><li><b>Tìm ngày tuần trước (cùng thứ):</b> Lấy ngày hiện tại <b>trừ 7</b>.</li><li><b>Tìm thứ của ngày khác:</b> Đếm từng ngày tiến lên hoặc lùi lại trên ngón tay để không bao giờ nhầm!</li></ul>`,
+        voice: 'Bài giảng xem lịch tuần và lịch tháng. Một tuần có đúng 7 ngày. Muốn tìm cùng thứ ở tuần sau ta cộng thêm 7 ngày, muốn tìm cùng thứ ở tuần trước ta trừ đi 7 ngày nhé!'
+      },
+      loi_van: {
+        ch: 'ch7',
+        html: `<ul><li><b>Bẫy ngược hay sai nhất HK1:</b> Đọc thật kỹ xem người được hỏi là người <b>nhiều hơn</b> hay <b>ít hơn</b>!
+          <br>• "An có 38 cây. An <b>nhiều hơn</b> Bình 19 cây. Hỏi Bình?" → Bình <b>ít hơn</b> An → Làm phép <b>TRỪ</b> (<code>38 – 19 = 19</code>).
+          <br>• "Mai có 27 sao. Mai <b>ít hơn</b> Lan 15 sao. Hỏi Lan?" → Lan <b>nhiều hơn</b> Mai → Làm phép <b>CỘNG</b> (<code>27 + 15 = 42</code>).</li>
+          <li><b>Trình bày bài giải 3 dòng chuẩn Word:</b> Dòng 1: Câu lời giải → Dòng 2: Phép tính (kèm đơn vị trong ngoặc) → Dòng 3: Đáp số.</li></ul>`,
+        voice: 'Bài giảng giải toán có lời văn. Con nhớ đọc thật kỹ câu hỏi xem bạn cần tìm là người nhiều hơn hay ít hơn. Nếu bạn cần tìm ít hơn thì làm phép trừ, nếu bạn cần tìm nhiều hơn thì làm phép cộng. Và nhớ trình bày đủ 3 dòng: lời giải, phép tính, đáp số nhé!'
+      },
+      tinh_nhanh_tu_duy: {
+        ch: 'ch7',
+        html: `<ul><li><b>Tính nhanh phép cộng:</b> Ghép các cặp số có hàng đơn vị cộng lại bằng 10 (<code>1+9, 2+8, 3+7, 4+6, 5+5</code>) thành số tròn chục trước!</li><li><b>Tính nhanh phép trừ:</b> Ghép các cặp có cùng hàng đơn vị (ví dụ <code>48 – 8 = 40</code>).</li><li><b>Tìm số ?:</b> <code>? + a = b</code> → <code>? = b – a</code>; <code>? – a = b</code> → <code>? = b + a</code>; <code>a – ? = b</code> → <code>? = a – b</code>.</li></ul>`,
+        voice: 'Bài giảng tính nhanh và tìm số còn thiếu. Với bài tính nhanh, con hãy tìm hai số có hàng đơn vị cộng lại bằng 10 để ghép thành số tròn chục trước. Còn với phép trừ thì ghép số có cùng chữ số tận cùng để trừ cho tròn chục nhé!'
+      }
+    };
+
+    function openTeachSkillModal(skillKey) {
+      const sk = SKILL_CATALOG[skillKey] ? skillKey : 'so_cau_tao';
+      activeTeachSkillKey = sk;
+      const cat = SKILL_CATALOG[sk];
+      const lesson = SKILL_LESSONS[sk] || SKILL_LESSONS.so_cau_tao;
+      document.getElementById('teachModalTitle').textContent = cat.name;
+      document.getElementById('teachModalBody').innerHTML = `<div class="tip-box" style="margin-bottom:10px;">${lesson.html}</div>`;
+      document.getElementById('teachSkillModal').classList.add('show');
+    }
+    function closeTeachSkillModal() {
+      stopVoice();
+      const m = document.getElementById('teachSkillModal');
+      if (m) m.classList.remove('show');
+    }
+    function speakCurrentTeachLesson() {
+      const lesson = SKILL_LESSONS[activeTeachSkillKey] || SKILL_LESSONS.so_cau_tao;
+      speakText(lesson.voice);
+    }
+    function open3DFromTeachModal() {
+      const sk = activeTeachSkillKey;
+      const lesson = SKILL_LESSONS[sk] || SKILL_LESSONS.so_cau_tao;
+      closeTeachSkillModal();
+      if (lesson.ch === 'shapes') {
+        switchTab('tab-shapes', document.querySelectorAll('.nav-btn')[1]);
+        setTimeout(() => autoPlayShapeDemo(), 300);
+      } else {
+        switchTab('tab-3d', document.querySelectorAll('.nav-btn')[0]);
+        const idxMap = { ch1:0, ch2:1, ch3:2, ch4:3, ch5:4, ch6:5, ch7:6 };
+        const items = document.querySelectorAll('#lessonMenu .lesson-item');
+        if (items[idxMap[lesson.ch]]) selectLesson(lesson.ch, items[idxMap[lesson.ch]]);
+        setTimeout(() => toggleLessonVideo3D(), 300);
+      }
+    }
+    function practiceFromTeachModal() {
+      const sk = activeTeachSkillKey;
+      closeTeachSkillModal();
+      if (sk) startSelectedSkillsCustomExam([sk], 6);
+    }
+
+    function speakQuestionLecture(qid) {
+      const exam = EXAMS[currentExamKey];
+      const q = exam && exam.questions.find(x => x.id === qid);
+      if (!q) return;
+      const st = gradedState[q.id];
+      const plainExplain = String(q.explain || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+      const correctTxt = formatQuestionCorrectAnswer(q);
+      let script = `Bài giảng cho câu này. `;
+      if (st === true) {
+        script += `Con đã trả lời chính xác! Đáp án đúng là ${correctTxt}. Giải thích: ${plainExplain}`;
+      } else if (st === false) {
+        const userTxt = formatQuestionUserAnswer(q, userAnswers[q.id]);
+        script += `Con đã chọn ${userTxt}, nhưng đáp án đúng là ${correctTxt}. Cô giải thích nhé: ${plainExplain}`;
+      } else {
+        script += `Đáp án đúng là ${correctTxt}. Giải thích: ${plainExplain}`;
+      }
+      speakText(script);
+    }
+
+    function selectMatchLeft(qid, leftIdx) {
+      if (!timerRunning && timerElapsed === 0) startTimer();
+      matchPickState[qid] = (matchPickState[qid] === leftIdx) ? undefined : leftIdx;
+      renderExamQuestions();
+    }
+    function selectMatchRight(qid, origIdx) {
+      if (!timerRunning && timerElapsed === 0) startTimer();
+      const leftIdx = matchPickState[qid];
+      if (!userAnswers[qid] || typeof userAnswers[qid] !== 'object') userAnswers[qid] = {};
+      if (leftIdx === undefined) {
+        // Nếu chưa chọn bên trái mà bấm vào ô phải đã nối → gỡ nối ô đó
+        Object.keys(userAnswers[qid]).forEach(k => { if (userAnswers[qid][k] === origIdx) delete userAnswers[qid][k]; });
+        renderExamQuestions();
+        return;
+      }
+      // Gỡ nếu origIdx đã được nối với ô trái khác
+      Object.keys(userAnswers[qid]).forEach(k => { if (userAnswers[qid][k] === origIdx) delete userAnswers[qid][k]; });
+      userAnswers[qid][leftIdx] = origIdx;
+      matchPickState[qid] = undefined;
+      renderExamQuestions();
+    }
+
     function renderExamQuestions() {
       const exam = EXAMS[currentExamKey];
       const container = document.getElementById('examQuestionsContainer');
       const qs = retryWrongMode ? exam.questions.filter(q => gradedState[q.id] === false) : exam.questions;
       const metrics = calcExamMetrics(exam);
       const ptsLabel = formatPts(metrics.ptsPerQ);
+      const pinnedData = getPinnedReview();
       document.getElementById('examProgressText').textContent = retryWrongMode
         ? `🔁 ĐANG LÀM LẠI CÂU SAI: Còn ${qs.length} câu để đạt 10/10!`
         : `Đang làm: ${exam.title} (${exam.questions.length} câu)`;
       updateExamScorePill();
+      renderSelectedReviewBar();
       container.innerHTML = '';
       qs.forEach(q => {
         const st = gradedState[q.id];
+        const sk = classifyQuestionSkill(q);
+        const isPinned = pinnedData.qids.includes(q.id);
         const card = document.createElement('div');
         card.className = 'q-card' + (st === true ? ' q-correct' : (st === false ? ' q-wrong' : '')) + (retryWrongMode ? ' q-retry-highlight' : '');
         card.id = 'card_' + q.id;
@@ -3676,6 +4183,35 @@
             if (st === false && sel && idx !== q.answer) cls += ' opt-wrong';
             return `<button class="${cls}" onclick="selectMcq('${q.id}', ${idx})"><span class="opt-letter">${String.fromCharCode(65 + idx)}</span><span>${opt}</span></button>`;
           }).join('') + `</div>`;
+        } else if (q.type === 'match_clock') {
+          const map = (userAnswers[q.id] && typeof userAnswers[q.id] === 'object') ? userAnswers[q.id] : {};
+          const picking = matchPickState[q.id];
+          const nums = ['①', '②', '③', '④'];
+          const leftHtml = q.pairs.map((p, lIdx) => {
+            const matchedRight = map[lIdx];
+            let cls = 'match-card';
+            if (picking === lIdx) cls += ' picking';
+            else if (matchedRight !== undefined) cls += ` pair-${lIdx % 4}`;
+            if (st !== undefined && matchedRight !== undefined) cls += (matchedRight === lIdx ? ' is-ok' : ' is-bad');
+            const badge = matchedRight !== undefined ? `<span class="match-pair-tag">Cặp ${nums[lIdx] || (lIdx + 1)}</span>` : '';
+            const content = p.leftType === 'clock'
+              ? `<div style="display:flex; flex-direction:column; align-items:center;">${svgClock(p.hr, p.min, '', 76)}<div class="match-clock-label">${p.leftLabel}</div></div>`
+              : `<span>🕒 ${p.leftLabel}</span>`;
+            return `<button type="button" class="${cls}" onclick="selectMatchLeft('${q.id}', ${lIdx})">${badge}${content}</button>`;
+          }).join('');
+          const rightHtml = q.rightItems.map(rItem => {
+            const matchedLeftStr = Object.keys(map).find(k => map[k] === rItem.origIdx);
+            const matchedLeft = matchedLeftStr !== undefined ? parseInt(matchedLeftStr, 10) : undefined;
+            let cls = 'match-card';
+            if (matchedLeft !== undefined) cls += ` pair-${matchedLeft % 4}`;
+            if (st !== undefined && matchedLeft !== undefined) cls += (matchedLeft === rItem.origIdx ? ' is-ok' : ' is-bad');
+            const badge = matchedLeft !== undefined ? `<span class="match-pair-tag">Cặp ${nums[matchedLeft] || (matchedLeft + 1)}</span>` : '';
+            return `<button type="button" class="${cls}" onclick="selectMatchRight('${q.id}', ${rItem.origIdx})">${badge}<span>${rItem.text}</span></button>`;
+          }).join('');
+          inputHtml = `<div class="match-wrap">
+            <div class="match-hint">👆 Cách làm: Bấm chọn 1 ô bên <b>trái</b>, sau đó bấm ô giờ tương ứng bên <b>phải</b> để nối cặp!</div>
+            <div class="match-grid"><div class="match-col">${leftHtml}</div><div class="match-col">${rightHtml}</div></div>
+          </div>`;
         } else if (q.type === 'multi_fill') {
           const vals = userAnswers[q.id] || [];
           if (isWordProblemQuestion(q)) {
@@ -3709,19 +4245,25 @@
           inputHtml = `<div class="fill-inputs">` + q.fields.map((f, idx) => `<div class="fill-group"><span>${f.label}</span><select onchange="setFillAns('${q.id}', ${idx}, this.value)"><option value="">?</option><option value=">" ${vals[idx]==='>'?'selected':''}>&gt;</option><option value="<" ${vals[idx]==='<'?'selected':''}>&lt;</option><option value="=" ${vals[idx]==='='?'selected':''}>=</option></select></div>`).join('') + `</div>`;
         }
         let feedbackHtml = '';
-        const btn3DExplain = `<button class="btn btn-primary btn-sm" style="margin-top:8px;" onclick="open3DExplanationForQuestion('${q.id}', '${q.topic.replace(/'/g,'')}')">🧊 Xem Giải Thích 3D + Giọng Đọc Cho Câu Này</button>`;
+        const actionBtnsHtml = `<div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:9px;">
+          <button class="btn btn-warning btn-sm" onclick="speakQuestionLecture('${q.id}')">🔊 Nghe Bài Giảng Đáp Án</button>
+          <button class="btn btn-primary btn-sm" onclick="openTeachSkillModal('${sk}')">👩‍🏫 Dạy Riêng Dạng Này Ngay</button>
+          <button class="btn btn-success btn-sm" onclick="startSelectedSkillsCustomExam(['${sk}'], 6)">🎯 Ôn Tập Dạng Này (6 câu mới)</button>
+          <button class="btn btn-outline btn-sm" onclick="open3DExplanationForQuestion('${q.id}', '${q.topic.replace(/'/g,'')}')">🧊 Xem Mô Hình 3D</button>
+        </div>`;
         const numVisualHtml = q.explainVisual ? `<div style="display:flex; flex-direction:column; align-items:center; margin:8px 0; background:#fff; padding:8px; border-radius:10px; border:1px solid #cbd5e1;"><div style="font-size:12px; font-weight:800; color:#4f46e5; margin-bottom:4px;">🔢 Hình đã đánh số mảnh ghép để bé dễ đối chiếu:</div>${q.explainVisual()}</div>` : '';
-        if (st === true) feedbackHtml = `<div class="explain-box ok">${numVisualHtml}<b>✅ Chính xác! (+${ptsLabel} điểm)</b> ${q.explain}<div>${btn3DExplain}</div></div>`;
+        if (st === true) feedbackHtml = `<div class="explain-box ok">${numVisualHtml}<b>✅ Chính xác! (+${ptsLabel} điểm)</b> ${q.explain}${actionBtnsHtml}</div>`;
         else if (st === false) {
           let specific = '';
           if (q.type === 'mcq' && q.wrongHints && q.wrongHints[userAnswers[q.id]]) specific = `<div style="color:#991b1b; margin-bottom:4px;"><b>🔍 Tại sao sai?</b> ${q.wrongHints[userAnswers[q.id]]}</div>`;
           else if (userAnswers[q.id] === undefined) specific = `<div style="color:#991b1b; margin-bottom:4px;"><b>⚠️ Con chưa làm câu này!</b></div>`;
-          feedbackHtml = `<div class="explain-box">${specific}${numVisualHtml}<div><b>💡 Giải thích chuẩn:</b> ${q.explain}</div><div style="margin-top:6px; font-weight:800; color:#b45309;">👉 Hãy xem mô hình 3D nếu chưa hiểu, rồi sửa lại đáp án và bấm "Chấm câu này" nhé!</div><div>${btn3DExplain}</div></div>`;
+          feedbackHtml = `<div class="explain-box">${specific}${numVisualHtml}<div><b>💡 Bài giảng & Đáp án chuẩn:</b> ${q.explain}</div><div style="margin-top:6px; font-weight:800; color:#b45309;">👉 Nếu thấy dạng này còn khó, bấm "👩‍🏫 Dạy Riêng Dạng Này Ngay" hoặc "🎯 Ôn Tập Dạng Này (6 câu mới)" nhé!</div>${actionBtnsHtml}</div>`;
         }
         const ptsBadgeHtml = st === true
           ? `<span class="q-pts-badge earned">+${ptsLabel}/${ptsLabel}đ</span>`
           : (st === false ? `<span class="q-pts-badge missed">0/${ptsLabel}đ</span>` : `<span class="q-pts-badge">${ptsLabel} điểm</span>`);
-        card.innerHTML = `<div class="q-meta"><div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;"><span class="q-tag">📌 ${q.topic}</span>${ptsBadgeHtml}</div><div style="display:flex; gap:6px; align-items:center;">${st===true?'<span class="q-status ok">✅ Đã hiểu</span>':(st===false?'<span class="q-status err">❌ Cần làm lại</span>':'')}<button class="btn btn-outline btn-sm" onclick="gradeSingleQuestion('${q.id}')">✔️ Chấm câu này</button></div></div><div class="q-title">${q.text}</div>${visualHtml}${inputHtml}${feedbackHtml}`;
+        const pinBtnHtml = `<button class="btn-pin-review ${isPinned ? 'pinned' : ''}" onclick="togglePinQuestion('${q.id}', '${sk}')" title="Chọn câu/dạng này để thêm vào đề ôn tập riêng">${isPinned ? '✅ Đã chọn ôn tập' : '📌 Thêm vào ôn tập'}</button>`;
+        card.innerHTML = `<div class="q-meta"><div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;"><span class="q-tag">📌 ${q.topic}</span>${ptsBadgeHtml}</div><div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">${pinBtnHtml}${st===true?'<span class="q-status ok">✅ Đã hiểu</span>':(st===false?'<span class="q-status err">❌ Cần làm lại</span>':'')}<button class="btn btn-outline btn-sm" onclick="gradeSingleQuestion('${q.id}')">✔️ Chấm câu này</button></div></div><div class="q-title">${q.text}</div>${visualHtml}${inputHtml}${feedbackHtml}`;
         container.appendChild(card);
       });
     }
@@ -3768,9 +4310,7 @@
       const exam = EXAMS[currentExamKey];
       const q = exam.questions.find(item => item.id === qid);
       if (!q) return;
-      let ok = false;
-      if (q.type === 'mcq') ok = userAnswers[q.id] === q.answer;
-      else ok = q.fields.every((f, i) => ((userAnswers[q.id] || [])[i] || '').trim() === f.answer);
+      const ok = isQuestionCorrect(q);
       if (ok && gradedState[q.id] !== true) addStars(1);
       gradedState[q.id] = ok;
       const m = calcExamMetrics(exam);
@@ -3786,9 +4326,7 @@
       const qs = retryWrongMode ? exam.questions.filter(q => gradedState[q.id] === false) : exam.questions;
       let gained = 0;
       qs.forEach(q => {
-        let ok = false;
-        if (q.type === 'mcq') ok = userAnswers[q.id] === q.answer;
-        else ok = q.fields.every((f, i) => ((userAnswers[q.id] || [])[i] || '').trim() === f.answer);
+        const ok = isQuestionCorrect(q);
         if (ok && gradedState[q.id] !== true) gained++;
         gradedState[q.id] = ok;
       });
@@ -3799,6 +4337,7 @@
     }
     function startRetryWrongOnly() {
       EXAMS[currentExamKey].questions.forEach(q => { if (gradedState[q.id] === false) delete userAnswers[q.id]; });
+      matchPickState = {};
       retryWrongMode = true; currentAttemptRecorded = false; renderExamQuestions();
     }
 
@@ -3818,7 +4357,7 @@
             <li><b>Chủ đề 3 (kg & lít):</b> kg đo khối lượng; lít (l) đo dung tích. Chú ý bẫy đơn vị sau dấu chấm!</li>
             <li><b>Chủ đề 4 (Có nhớ phạm vi 100):</b> Đặt tính thẳng cột, tính từ phải sang trái, không quên cộng/trừ số nhớ!</li>
             <li><b>Chủ đề 5 (Hình phẳng & Đếm hình):</b> Đánh số 1, 2, 3... từng mảnh nhỏ → đếm 1 mảnh → ghép 2 mảnh → ghép 3 mảnh!</li>
-            <li><b>Chủ đề 6 (Giờ & Lịch):</b> 18h = 6h chiều (trừ 12). 1 tuần = 7 ngày (tuần sau cộng 7).</li>
+            <li><b>Chủ đề 6 (Giờ ngày/đêm & Lịch):</b> Chiều/tối/đêm cộng 12 (18h = 6h chiều, 22h = 10h đêm, 24h = 12h đêm). 1 tuần = 7 ngày (tuần sau cộng 7).</li>
             <li><b>Chủ đề 7 (Lời văn & Tính nhanh):</b> Hỏi bạn ít hơn thì Trừ, nhiều hơn thì Cộng. Tính nhanh ghép cặp tròn chục!</li>
           </ol>
           <div style="text-align:center; margin:12px 0;">${svgCau22Shape(true)}</div>
@@ -3838,6 +4377,14 @@
           const longOpt = q.options.some(o => o.length > 16);
           html += `<div class="a4-opts ${longOpt ? 'cols-2' : ''}">` + q.options.map((o, i) => `<div><b>${String.fromCharCode(65 + i)}.</b> ${o}</div>`).join('') + `</div>`;
           ansList.push(`<b>${idx + 1}.</b> ${String.fromCharCode(65 + q.answer)} (${q.options[q.answer]}) — ${q.explain}`);
+        } else if (q.type === 'match_clock') {
+          const rows = q.pairs.map((p, rIdx) => {
+            const leftCell = p.leftType === 'clock' ? `${svgClock(p.hr, p.min, '', 72)}<div>${p.leftLabel}</div>` : `<b>${p.leftLabel}</b>`;
+            const rightItem = q.rightItems[rIdx];
+            return `<tr><td style="border:1px solid #cbd5e1;">${leftCell}</td><td style="border:1px solid #cbd5e1;"><b>${rightItem ? rightItem.text : ''}</b></td></tr>`;
+          }).join('');
+          html += `<table class="a4-match-table">${rows}</table>`;
+          ansList.push(`<b>${idx + 1}.</b> ${q.explain}`);
         } else if (isWordProblemQuestion(q)) {
           html += `<div class="a4-word-solution">
             <div class="a4-word-title">Bài giải</div>
@@ -3861,7 +4408,7 @@
     function downloadWordDoc() {
       const key = document.getElementById('printExamSelect').value;
       const content = document.getElementById('printSheetArea').innerHTML;
-      const docHtml = `<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'><head><meta charset='utf-8'><style>body{font-family:"Times New Roman",serif;font-size:13pt;line-height:1.45}.a4-header-box{border-bottom:1.5pt solid #000;padding-bottom:6pt;margin-bottom:10pt}.a4-q{margin-bottom:10pt}.oly-grid{border:1pt dashed #999;height:55pt;margin-top:5pt}.a4-word-solution{margin-top:6pt}.a4-word-title{text-align:center;font-weight:bold;text-decoration:underline;margin-bottom:4pt}.a4-dotted-line{border-bottom:1pt dotted #333;height:22pt;width:100%;margin-bottom:2pt}</style></head><body>${content}</body></html>`;
+      const docHtml = `<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'><head><meta charset='utf-8'><style>body{font-family:"Times New Roman",serif;font-size:13pt;line-height:1.45}.a4-header-box{border-bottom:1.5pt solid #000;padding-bottom:6pt;margin-bottom:10pt}.a4-q{margin-bottom:10pt}.oly-grid{border:1pt dashed #999;height:55pt;margin-top:5pt}.a4-word-solution{margin-top:6pt}.a4-word-title{text-align:center;font-weight:bold;text-decoration:underline;margin-bottom:4pt}.a4-dotted-line{border-bottom:1pt dotted #333;height:22pt;width:100%;margin-bottom:2pt}.a4-match-table{width:100%;border-collapse:collapse;margin-top:5pt}.a4-match-table td{width:50%;padding:5pt;border:1pt solid #999;text-align:center}</style></head><body>${content}</body></html>`;
       const blob = new Blob(['\ufeff', docHtml], { type: 'application/msword;charset=utf-8' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a'); a.href = url; a.download = `Toan2_KNTT_HK1_${key}.doc`;
@@ -3878,6 +4425,8 @@
       loadExam('exam1');
       renderPrintSheet();
       updateMistakeNavBadge();
+      renderCustomSkillPicker();
+      renderSelectedReviewBar();
       renderHistoryAndMistakesTab();
     });
   </script>
